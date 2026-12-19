@@ -60,11 +60,28 @@ import { readSession, saveSession } from "./session";
 import { player, preview } from "./audio";
 import "./style.css";
 
-const built = Object.values(
+const baseSongs = Object.values(
   import.meta.glob("./data/*.json", { eager: true, import: "default" }),
 ).map((v) => schema.parse(v));
 const localPack = document.getElementById("private-repertoire")?.textContent;
-if (localPack) built.push(...loadSongs(localPack));
+// Prefer the bundled score when an earlier import has the same ID and title.
+// Keep the original in storage, including any locally edited arrangement.
+function mergeSongs(base: Song[], imports: Song[]) {
+  const catalog = new Map(base.map((song) => [song.id, song]));
+  for (const song of imports) {
+    const existing = catalog.get(song.id);
+    if (!existing) catalog.set(song.id, song);
+    else if (existing.title !== song.title) {
+      let id = "local-" + song.id;
+      while (catalog.has(id)) id = "local-" + id;
+      catalog.set(id, { ...song, id });
+    }
+  }
+  return [...catalog.values()].sort((a, b) => a.id.localeCompare(b.id));
+}
+const built = localPack
+  ? mergeSongs(baseSongs, loadSongs(localPack))
+  : baseSongs;
 const toggle = <T,>(a: T[], v: T) =>
   a.includes(v) ? a.filter((x) => x !== v) : [...a, v];
 const range = (n: number, start = 0) =>
@@ -1421,12 +1438,11 @@ function PrintView({ songs, back }: { songs: Song[]; back: () => void }) {
 }
 export default function App() {
   const p = useStore(),
+    songs = useMemo(() => mergeSongs(built, p.songs), [p.songs]),
     [tab, T] = useState(0),
     [s, S] = useState<Song | undefined>(() => {
       const saved = p.resume ? readSession() : undefined;
-      return (
-        saved && [...built, ...p.songs].find((song) => song.id === saved.song)
-      );
+      return saved && songs.find((song) => song.id === saved.song);
     }),
     [batch, B] = useState<Song[]>([]),
     [auto, A] = useState(false);
@@ -1466,14 +1482,7 @@ export default function App() {
           print={() => print([s])}
         />
       ) : (
-        <Library
-          songs={[...built, ...p.songs].sort((a, b) =>
-            a.id.localeCompare(b.id),
-          )}
-          tab={tab}
-          open={open}
-          print={print}
-        />
+        <Library songs={songs} tab={tab} open={open} print={print} />
       )}
     </>
   );

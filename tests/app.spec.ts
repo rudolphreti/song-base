@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 const pack = "../song-base-sources/repertuar.private.json";
 test("library, private import, SVG, player and printing", async ({
   page: p,
@@ -358,4 +358,26 @@ test("practice reopens paused at the saved note and ends on returning to library
     .uncheck();
   await reopened.reload();
   await expect(reopened.locator(".library")).toBeVisible();
+});
+test("an earlier import doesn't duplicate a bundled song or lose favourites", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const cards = page.locator(".card");
+  await cards.first().waitFor();
+  const count = await cards.count();
+  await page.locator(".heart").first().click();
+  const old = JSON.parse(readFileSync("src/data/song-01.json", "utf8"));
+  await page.evaluate((song) => {
+    const key = "glockenspiel-v1";
+    const data = JSON.parse(localStorage.getItem(key)!);
+    data.state.songs = [song];
+    localStorage.setItem(key, JSON.stringify(data));
+  }, old);
+  await page.reload();
+  await expect(cards).toHaveCount(count);
+  await expect(page.locator(".heart").first()).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
 });
