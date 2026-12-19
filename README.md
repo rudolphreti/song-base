@@ -19,6 +19,8 @@ W bibliotece wybierz porę roku obok kategorii. „Cały rok” pokazuje melodie
 
 ## Ćwiczenie i druk
 
+W czterech melodiach świątecznych przełącznik z gitarą pokazuje akordy i włącza ich krótkie odtwarzanie przy każdej zmianie. Symbole trafiają też na wydruk. [Wykaz opracowań](docs/akordy.md) zawiera źródła i objaśnienia.
+
 Po zamknięciu karty aplikacja zapamiętuje melodię i ostatnią nutę w tej samej przeglądarce. Odtwarzanie wznawiasz przyciskiem Graj. Strzałka powrotu do biblioteki kończy sesję. Automatyczny powrót możesz wyłączyć w sekcji Ćwicz w ustawieniach.
 
 Domyślnie usłyszysz MIDI Glockenspiel (General MIDI, program 10). Na liście nad nutami możesz wybrać także fortepian, marimbę lub wibrafon. Próbki działają offline. Źródło i licencję znajdziesz w [public/credits.txt](public/credits.txt).

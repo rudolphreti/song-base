@@ -128,6 +128,7 @@ function draw(
     o.above ||
     o.numbers ||
     o.motif ||
+    song.daCapoAlFine ||
     song.phrases.some((f) => f.section) ||
     song.measures.some((b) => b.ending)
       ? 0
@@ -186,6 +187,8 @@ function draw(
         stave.addTimeSignature(b.meter);
       if (b.start) stave.setBegBarType(BarlineType.REPEAT_BEGIN);
       if (b.repeat) stave.setEndBarType(BarlineType.REPEAT_END);
+      else if (song.daCapoAlFine === i + 1)
+        stave.setEndBarType(BarlineType.DOUBLE);
       else if (i === song.measures.length - 1)
         stave.setEndBarType(BarlineType.END);
       stave.draw();
@@ -199,6 +202,15 @@ function draw(
         .filter(Boolean)
         .join(" · ");
       if (info) text(start + 17, 15, info, 14);
+      if (
+        song.daCapoAlFine &&
+        (i + 1 === song.daCapoAlFine || i + 1 === song.measures.length)
+      ) {
+        const direction = i + 1 === song.daCapoAlFine ? "Fine" : "D.C. al Fine";
+        const mark = text(x + w - 4, 15, direction, 15);
+        mark.setAttribute("text-anchor", "end");
+        mark.style.fontStyle = "italic";
+      }
       if (
         !print &&
         ph?.section &&

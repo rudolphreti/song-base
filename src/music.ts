@@ -173,6 +173,8 @@ export const schema = z
     verified: z.boolean(),
     publish: z.boolean(),
     measures: z.array(measure).min(1).max(1000),
+    // Number of opening measures to revisit once at the end of the piece.
+    daCapoAlFine: z.number().int().positive().optional(),
     phrases: z
       .array(
         z.object({
@@ -190,6 +192,8 @@ export const schema = z
     const check = (v: boolean, msg: string) => {
       if (!v) c.addIssue({ code: "custom", message: msg });
     };
+    if (s.daCapoAlFine !== undefined)
+      check(s.daCapoAlFine < s.measures.length, "daCapoAlFine");
     for (const a of [
       ...s.phrases,
       ...s.measures,
@@ -253,6 +257,9 @@ export function sequence(s: Song, from = 0, to = s.measures.length - 1) {
       ending = -1;
     }
   }
+  // Practising a selected range must never jump outside that range.
+  if (s.daCapoAlFine && from === 0 && to === s.measures.length - 1)
+    for (let i = 0; i < s.daCapoAlFine; i++) order.push(i);
   let time = 0;
   return order.flatMap((i, k) => {
     let tick = 0;

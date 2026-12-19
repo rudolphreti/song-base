@@ -447,7 +447,7 @@ test("guitar switch plays only on chord changes and persists", async ({
     };
   });
   await p.goto("/");
-  await p.locator(".card").first().click();
+  await p.locator(".card").filter({ hasText: "Jingle Bells" }).click();
   const toggle = p.getByRole("switch", { name: "Akkorde" });
   const first = p.locator('.hit[data-note="m0n0"]');
   await expect(toggle).not.toBeChecked();
@@ -470,20 +470,43 @@ test("guitar switch plays only on chord changes and persists", async ({
   await toggle.click();
   await expect(p.locator(".chord")).toHaveCount(0);
   await expect(p.locator(".play")).toHaveAttribute("title", "Pause");
+  await p.locator(".play").click();
+  await toggle.click();
+  await p.locator(".practice .heading button").first().click();
+  await p.locator(".card").filter({ hasText: "Ode an die Freude" }).click();
+  await expect(p.locator(".chord-switch, .chord")).toHaveCount(0);
+  const before = Number(await p.locator("body").getAttribute("data-attacks"));
+  await first.click();
+  await expect(p.locator("body")).toHaveAttribute(
+    "data-attacks",
+    String(before + 1),
+  );
 });
 
-test("chord roots align with the written notes without clipping or overlap", async ({
+test("only Christmas songs show the switch and aligned chord symbols", async ({
   page,
 }) => {
   await page.goto("/");
   const cards = page.locator(".card");
-  await cards.first().waitFor();
+  await cards.filter({ hasText: "Kling, Glöckchen" }).click();
+  await page.locator(".chord-switch").click();
+  await page.locator(".practice .heading button").first().click();
+  const counts = new Map([
+    ["Adeste fideles", 45],
+    ["Kling, Glöckchen, klingelingeling", 14],
+    ["In der Weihnachtsbäckerei", 28],
+    ["Jingle Bells", 21],
+  ]);
+  await expect(cards).toHaveCount(19);
   for (let i = 0; i < (await cards.count()); i++) {
     await cards.nth(i).click();
     await page.locator(".staff svg").first().waitFor();
-    if (i === 0) await page.locator(".chord-switch").click();
-    if (i !== 1) {
-      await page.locator("text.chord").first().waitFor();
+    const title = await page.locator(".song h2").innerText();
+    const count = counts.get(title) ?? 0;
+    await expect(page.locator(".chord-switch")).toHaveCount(count ? 1 : 0);
+    await expect(page.locator("text.chord")).toHaveCount(count);
+    if (count) {
+      await expect(page.locator(".chord-switch")).toBeChecked();
       const errors = await page.locator(".staff svg").evaluateAll((svgs) =>
         svgs.flatMap((svg) => {
           const width = (svg as SVGSVGElement).viewBox.baseVal.width;
@@ -505,8 +528,94 @@ test("chord roots align with the written notes without clipping or overlap", asy
           });
         }),
       );
-      expect(errors, "score " + (i + 1)).toEqual([]);
+      expect(errors, title).toEqual([]);
     }
     await page.locator(".practice .heading button").first().click();
   }
+});
+
+test("Kling, Glöckchen keeps the suspension and return in practice and print", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const cards = page.locator(".card");
+  await cards.filter({ hasText: "Kling, Glöckchen" }).click();
+  await page.locator(".chord-switch").click();
+  async function checkScore() {
+    await expect(page.locator('.chord[data-note="m10n2"]')).toHaveText("D");
+    await expect(page.locator('.chord[data-note="m10n3"]')).toHaveCount(0);
+    await expect(page.locator(".staff").first()).toContainText("Fine");
+    await expect(page.locator(".staff").last()).toContainText("D.C. al Fine");
+  }
+  await checkScore();
+  await page.locator('.hit[data-note="m11n1"]').click();
+  await page.locator('[title="Nächste Note"]').click();
+  await expect(page.locator(".hit.current")).toHaveAttribute(
+    "data-note",
+    "m0n0",
+  );
+  await page.locator(".practice .heading button").first().click();
+  await page.locator(".library .actions button").last().click();
+  await cards.filter({ hasText: "Alle meine Entchen" }).click();
+  await cards.filter({ hasText: "Kling, Glöckchen" }).click();
+  await page.locator(".library .primary").click();
+  await expect(page.locator(".paper")).toHaveCount(2);
+  const ducks = page
+    .locator(".paper")
+    .filter({ hasText: "Alle meine Entchen" });
+  await expect(ducks.locator(".chord")).toHaveCount(0);
+  await expect(ducks.locator(".staff")).toHaveCount(2);
+  const bells = page.locator(".paper").filter({ hasText: "Kling, Glöckchen" });
+  await expect(bells.locator(".chord")).toHaveCount(14);
+  await expect(bells.locator(".staff").first()).toContainText("Fine");
+  await expect(bells.locator(".staff").last()).toContainText("D.C. al Fine");
+});
+
+test("old practice ranges survive the repeat in Alle meine Entchen", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator(".card").first().waitFor();
+  await page.evaluate(() => {
+    const key = "glockenspiel-v1";
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{"state":{}}');
+    saved.version = 2;
+    saved.state.options = {
+      "song-04": { from: 0, to: 9, breaks: [] },
+      "song-17": { from: 5, to: 16, breaks: [9] },
+    };
+    localStorage.setItem(key, JSON.stringify(saved));
+    localStorage.setItem(
+      "glockenspiel-practice-v1",
+      JSON.stringify({
+        song: "song-04",
+        index: 11,
+        note: "m4n0",
+      }),
+    );
+  });
+  await page.reload();
+  await expect(page.locator(".hit.current")).toHaveAttribute(
+    "data-note",
+    "m2n0",
+  );
+  await expect(page.locator(".staff")).toHaveCount(2);
+  await expect(page.locator(".staff").first()).toHaveAttribute(
+    "data-measures",
+    "0,1,2,3",
+  );
+  await expect(page.locator(".staff").last()).toHaveAttribute(
+    "data-measures",
+    "4,5,6,7",
+  );
+  await page.locator('[title="Vorige Note"]').click();
+  await expect(page.locator(".hit.current")).toHaveAttribute(
+    "data-note",
+    "m3n0",
+  );
+  const opts = await page.evaluate(
+    () => JSON.parse(localStorage.getItem("glockenspiel-v1")!).state.options,
+  );
+  expect(opts["song-04"].to).toBe(7);
+  expect(opts["song-17"]).toEqual({ from: 5, to: 16, breaks: [9] });
 });

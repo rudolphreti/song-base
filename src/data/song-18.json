@@ -37,7 +37,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "Bm",
           "percussion": false
         },
         {
@@ -190,7 +189,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "G",
           "percussion": false
         },
         {
@@ -323,7 +321,6 @@
           "den": 8,
           "dots": 1,
           "tie": false,
-          "chord": "F#7",
           "percussion": false
         },
         {
@@ -358,7 +355,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "Bm",
           "percussion": false
         },
         {
@@ -525,7 +521,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "G",
           "percussion": false
         },
         {
@@ -658,7 +653,6 @@
           "den": 8,
           "dots": 1,
           "tie": false,
-          "chord": "F#7",
           "percussion": false
         },
         {
@@ -693,7 +687,6 @@
           "den": 8,
           "dots": 1,
           "tie": false,
-          "chord": "Bm",
           "percussion": false
         },
         {
@@ -838,7 +831,6 @@
           "den": 8,
           "dots": 1,
           "tie": false,
-          "chord": "G7",
           "percussion": false
         },
         {
@@ -935,7 +927,6 @@
           "den": 16,
           "dots": 0,
           "tie": false,
-          "chord": "Em",
           "percussion": false
         },
         {
@@ -984,7 +975,6 @@
           "den": 1,
           "dots": 0,
           "tie": false,
-          "chord": "Bm",
           "percussion": false
         }
       ]

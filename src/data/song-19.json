@@ -28,7 +28,6 @@
           "den": 8,
           "dots": 0,
           "tie": false,
-          "chord": "F",
           "percussion": false
         },
         {
@@ -391,7 +390,6 @@
           "den": 2,
           "dots": 0,
           "tie": false,
-          "chord": "Db6",
           "percussion": false
         },
         {
@@ -440,7 +438,6 @@
           "den": 2,
           "dots": 0,
           "tie": false,
-          "chord": "Eb",
           "percussion": false
         },
         {
@@ -489,7 +486,6 @@
           "den": 8,
           "dots": 0,
           "tie": false,
-          "chord": "F",
           "percussion": false
         },
         {

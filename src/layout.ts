@@ -12,9 +12,20 @@ export function staffRows(
 ) {
   const dense =
     song.measures.some((b) => b.notes.length >= 7) && song.measures.length > 12;
+  // With at most four attacks in a full bar, two pairs still fit on a
+  // portrait tablet. Keep each pair together on a phone when space allows.
+  const simple = song.measures.every(
+    (b) => !b.partial && b.notes.length <= 4 && capacity(b.meter) <= 4 * Q,
+  );
+  const pairWidth = simple ? 380 : 530;
+  const lineWidth = simple ? 760 : 855;
   const chunk =
     limit ||
-    (!print && screen < 530 ? 1 : (!print && screen < 855) || dense ? 2 : 4);
+    (!print && screen < pairWidth
+      ? 1
+      : (!print && screen < lineWidth) || dense
+        ? 2
+        : 4);
   return lines(song, limit, breaks).flatMap((row) => {
     // A short five-bar system (for example 3/8 with an opening rest)
     // can stay intact on wide paper or screens.

@@ -178,16 +178,45 @@ it("keeps every measure and justifies each system at phone, tablet and desktop w
   }
 });
 
+it("prints Alle meine Entchen as 4 + 4 while playing the repeated two bars", () => {
+  const song = songs.find((s) => s.id === "song-04")!;
+  for (const [screen, print] of [
+    [1366, false],
+    [768, false],
+    [390, true],
+  ] as const)
+    expect(staffRows(song, 0, [], screen, print)).toEqual([
+      [0, 1, 2, 3],
+      [4, 5, 6, 7],
+    ]);
+  expect(staffRows(song, 0, [], 390, false)).toEqual([
+    [0, 1],
+    [2, 3],
+    [4, 5],
+    [6, 7],
+  ]);
+  const events = sequence(song);
+  expect(events.filter((e) => !e.tick).map((e) => e.i)).toEqual([
+    0, 1, 2, 3, 2, 3, 4, 5, 6, 7,
+  ]);
+  expect(events.map((e) => name(e.n.pitches[0])).join("")).toBe(
+    "CDEFGG" + "AAAAG".repeat(2) + "FFFFEE" + "DDDDC",
+  );
+  expect(events.reduce((t, e) => t + e.n.ticks, 0)).toBe(40 * Q);
+});
+
 describe("chord checks", () => {
-  it("keeps all 18 harmonizations playable and the canon melody-only", () => {
+  it("only the four Christmas songs have chord events", () => {
+    expect(
+      songs
+        .filter((song) => sequence(song).some((e) => e.n.chord))
+        .map((song) => song.id),
+    ).toEqual(["song-07", "song-08", "song-09", "song-10"]);
+    expect(songs.find((s) => s.id === "song-05")!.title).toBe("Zum Geburtstag");
+  });
+  it("keeps the guitar in sync with the score in all keys", () => {
     for (const song of songs) {
       const changes = sequence(song).filter((e) => e.n.chord);
-      if (song.id === "song-02") {
-        expect(song.title).toBe("Bruder Jakob");
-        expect(changes).toHaveLength(0);
-        continue;
-      }
-      expect(changes.length, song.title).toBeGreaterThan(1);
       const symbols = new Set(changes.map(({ n }) => n.chord!));
       for (const symbol of symbols) {
         const pitches = chordNotes(symbol, 0);
@@ -206,42 +235,153 @@ describe("chord checks", () => {
       }
     }
   });
-  // Beat locations are in the local arrangements, including any pickup.
-  // A suspension must not move the harmony to the note of resolution.
-  it("keeps the first beat of Jingle Bells bars 6 and 7 under the suspensions", () => {
-    const s = songs.find((s) => s.id === "song-10")!;
-    expect(s.measures[5].notes[0].chord).toBe("C");
-    expect(s.measures[6].notes[0].chord).toBe("D7");
-    expect(s.measures[6].notes[1].chord).toBeUndefined();
-  });
-  it("preserves the birthday pickup and the C – G7 – C ending", () => {
-    const s = songs.find((s) => s.id === "song-05")!;
-    expect(s.title).toBe("Zum Geburtstag");
-    expect(
-      sequence(s)
-        .filter((e) => e.n.chord)
-        .map((e) => [e.i, e.tick / Q, e.n.chord]),
-    ).toEqual([
-      [1, 0, "C"],
-      [2, 2, "G7"],
-      [5, 2, "C"],
-      [9, 0, "F"],
-      [10, 0, "C"],
-      [11, 0, "G7"],
-      [11, 2, "C"],
+
+  // One entry per written measure (including pickups), using the edition's
+  // original key. Each number is the beat of a chord change in the local 4/4.
+  function chart(id: string, shift: number) {
+    const song = songs.find((s) => s.id === id)!;
+    return song.measures.map((m) => {
+      let beat = 1;
+      const changes: string[] = [];
+      for (const n of m.notes) {
+        if (n.chord)
+          changes.push(beat + chordLabel(n.chord, song.key, shift, true));
+        beat += n.ticks / Q;
+      }
+      return changes.join(" ");
+    });
+  }
+  it("Adeste follows the Musikpiraten chord durations across bar lines", () => {
+    expect(chart("song-07", -3)).toEqual([
+      "",
+      "1A",
+      "1E",
+      "1A 2E 3A 4D",
+      "1A 3E 4A",
+      "3E 4B",
+      "1E 2A 3E 4A",
+      "1E 3B",
+      "1E",
+      "1A",
+      "1D 3A",
+      "1E 2A 4E",
+      "4A",
+      "2E 3A 4E",
+      "1A",
+      "2E 3A 4D",
+      "1A 3E 4A",
+      "1D 2A 3E 4A",
+      "1E 3A 4D",
+      "1A 3E",
+      "1A",
     ]);
   });
-  it("keeps the Mozart development in F and the chromatic chords of the aria", () => {
-    const serenade = songs.find((s) => s.id === "song-12")!;
+  it("Kling, Glöckchen changes under G, before F sharp, and resolves on the return", () => {
+    expect(chart("song-08", 5)).toEqual([
+      "1F",
+      "",
+      "1C7",
+      "1F",
+      "1C7 3F",
+      "3C7",
+      "1B♭ 3C7",
+      "3F",
+      "1G",
+      "1C7",
+      "1Dm 3G",
+      "3C7",
+    ]);
+    const song = songs.find((s) => s.id === "song-08")!;
+    const events = sequence(song);
+    expect(events.filter((e) => !e.tick).map((e) => e.i)).toEqual([
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3,
+    ]);
     expect(
-      [59, 60, 61, 62, 63].map(
-        (i) => serenade.measures[i].notes.find((n) => n.chord)?.chord,
-      ),
-    ).toEqual(["F", "C7", "F", "C7", "F"]);
-    const aria = songs.find((s) => s.id === "song-13")!;
-    expect(
-      [58, 59, 60, 64, 65, 66].map((i) => aria.measures[i].notes[0].chord),
-    ).toEqual(["F#dim7", "D7", "Gm", "G#dim7", "E7", "A"]);
+      events
+        .filter((e) => e.i === 10 && e.tick >= 2 * Q)
+        .map(({ n }) => [midi(n.pitches[0]), n.chord]),
+    ).toEqual([
+      [67, "D"],
+      [66, undefined],
+    ]);
+    const changes = chordChanges(events);
+    expect([...changes.values()].slice(-4).map((c) => c.symbol)).toEqual([
+      "G7",
+      "C",
+      "G7",
+      "C",
+    ]);
+    expect(sequence(song, 8, 11).at(-1)?.i).toBe(11);
+    expect(sequence(song, 0, 3).filter((e) => !e.tick)).toHaveLength(4);
+    expect(() => schema.parse({ ...song, daCapoAlFine: 13 })).toThrow();
+  });
+  it("Weihnachtsbäckerei follows the G major chart, including both pickups", () => {
+    expect(chart("song-09", -5)).toEqual([
+      "1D",
+      "1G 3D",
+      "1Em",
+      "1C 3G",
+      "1D",
+      "1Am 3D",
+      "1Am 3D",
+      "1G 3D",
+      "1Am 3D",
+      "1G 3D",
+      "1Em 3C",
+      "1G 3D",
+      "1G",
+      "",
+      "",
+      "1Am",
+      "",
+      "1D",
+      "",
+      "1G",
+      "",
+      "",
+      "",
+      "1Am",
+      "",
+      "1D",
+      "",
+      "1G",
+    ]);
+  });
+  it("Jingle Bells follows both Chambers endings, including suspensions on beat one", () => {
+    expect(chart("song-10", -5)).toEqual([
+      "1G",
+      "",
+      "",
+      "1G7",
+      "1C",
+      "1G",
+      "1A7",
+      "1D7",
+      "1G",
+      "",
+      "",
+      "1G7",
+      "1C",
+      "1G",
+      "1D7",
+      "1G",
+      "",
+      "",
+      "",
+      "1C",
+      "1Am",
+      "1D7",
+      "",
+      "1G",
+      "",
+      "",
+      "",
+      "1C",
+      "1Am",
+      "1G",
+      "1D7",
+      "1G",
+    ]);
   });
   it("preserves the spelling of borrowed chords and the altered dominants", () => {
     expect(chordLabel("Bb7#11", "Am", 2, false)).toBe("C7♯11");

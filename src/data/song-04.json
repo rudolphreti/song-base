@@ -29,7 +29,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -126,7 +125,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "F",
           "percussion": false
         },
         {
@@ -171,7 +169,8 @@
           "tie": false,
           "percussion": false
         }
-      ]
+      ],
+      "start": true
     },
     {
       "id": "m3",
@@ -189,94 +188,10 @@
           "den": 1,
           "dots": 0,
           "tie": false,
-          "chord": "C",
           "percussion": false
         }
-      ]
-    },
-    {
-      "id": "m4",
-      "meter": "4/4",
-      "notes": [
-        {
-          "id": "m4n0",
-          "pitches": [
-            {
-              "step": 5,
-              "alter": 0
-            }
-          ],
-          "ticks": 5040,
-          "den": 4,
-          "dots": 0,
-          "tie": false,
-          "chord": "F",
-          "percussion": false
-        },
-        {
-          "id": "m4n1",
-          "pitches": [
-            {
-              "step": 5,
-              "alter": 0
-            }
-          ],
-          "ticks": 5040,
-          "den": 4,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m4n2",
-          "pitches": [
-            {
-              "step": 5,
-              "alter": 0
-            }
-          ],
-          "ticks": 5040,
-          "den": 4,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m4n3",
-          "pitches": [
-            {
-              "step": 5,
-              "alter": 0
-            }
-          ],
-          "ticks": 5040,
-          "den": 4,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        }
-      ]
-    },
-    {
-      "id": "m5",
-      "meter": "4/4",
-      "notes": [
-        {
-          "id": "m5n0",
-          "pitches": [
-            {
-              "step": 4,
-              "alter": 0
-            }
-          ],
-          "ticks": 20160,
-          "den": 1,
-          "dots": 0,
-          "tie": false,
-          "chord": "C",
-          "percussion": false
-        }
-      ]
+      ],
+      "repeat": true
     },
     {
       "id": "m6",
@@ -294,7 +209,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "G7",
           "percussion": false
         },
         {
@@ -357,7 +271,6 @@
           "den": 2,
           "dots": 0,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -392,7 +305,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "G7",
           "percussion": false
         },
         {
@@ -455,7 +367,6 @@
           "den": 1,
           "dots": 0,
           "tie": false,
-          "chord": "C",
           "percussion": false
         }
       ]
@@ -470,30 +381,10 @@
     },
     {
       "id": "p1",
-      "from": 2,
-      "section": "",
-      "motif": "B"
-    },
-    {
-      "id": "p2",
       "from": 4,
       "section": "",
       "motif": "B",
-      "related": "p1"
-    },
-    {
-      "id": "p3",
-      "from": 6,
-      "section": "",
-      "motif": "D",
       "related": "p0"
-    },
-    {
-      "id": "p4",
-      "from": 8,
-      "section": "",
-      "motif": "E",
-      "related": "p1"
     }
   ]
 }

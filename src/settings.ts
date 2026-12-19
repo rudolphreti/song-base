@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { black, type Song } from "./music";
+import { readSession, saveSession } from "./session";
 export function instrument(kind: number, low = 55) {
   const tones = Array.from(
     { length: [13, 25, 25, 36, 36][kind] },
@@ -66,12 +67,32 @@ export type Settings = typeof base;
 export const useStore = create<Settings>()(
   persist(() => base, {
     name: "glockenspiel-v1",
-    version: 2,
+    version: 3,
     migrate: (state, version) => {
       const saved = state as Settings;
+      // Alle meine Entchen now writes the second A-A-A-A | G as a repeat.
+      if (version < 3) {
+        const bars = [0, 1, 2, 3, 2, 3, 4, 5, 6, 7];
+        const ducks = saved.options?.["song-04"];
+        if (ducks) {
+          const range = bars.slice(ducks.from, ducks.to + 1);
+          saved.options["song-04"] = {
+            ...ducks,
+            from: Math.min(...range),
+            to: Math.max(...range),
+            breaks: [...new Set((ducks.breaks ?? []).map((i) => bars[i]))],
+          };
+        }
+        const last = readSession();
+        if (last?.song === "song-04")
+          saveSession({
+            ...last,
+            note: last.note.replace(/^m4n/, "m2n").replace(/^m5n/, "m3n"),
+          });
+      }
       // Three line breaks in the old Popcorn score split a single bar each.
       const popcorn = saved.options?.["song-17"];
-      if (popcorn) {
+      if (version < 2 && popcorn) {
         const bar = (i: number) => i - Math.floor(i / 5);
         saved.options["song-17"] = {
           ...popcorn,

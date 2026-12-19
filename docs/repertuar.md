@@ -39,4 +39,8 @@ Wszystkie 19 transkrypcji jest wbudowanych w aplikację. Dokument źródłowy i 
 
 Przejrzano 145 obrazów i porównano dane 19 melodii z ABC oraz transkrypcjami ręcznymi. Kontrola objęła 577 taktów i fragmentów oraz 2658 zdarzeń, łącznie z pauzami. Zgodność z transkrypcją roboczą nie przesądza o jej poprawności muzycznej. Pozostają wskazane powyżej niejednoznaczne fragmenty i ograniczenia wykonawcze.
 
+W „Alle meine Entchen” dwa identyczne odcinki z obrazów 12 i 13 zapisano jako repetycję taktów 3–4. Na wydruku i szerokim ekranie są dwie frazy po cztery takty. Odtwarzanie obejmuje dziesięć taktów.
+
+W „Kling, Glöckchen” po dwunastu taktach z dokumentu wracają pierwsze cztery takty zgodnie z [wydaniem z akordami](akordy.md). W nutach i na wydruku powrót oznaczono jako „D.C. al Fine”.
+
 W Adeste fideles obrazy 26–30 zawierają ćwierćnutowy przedtakt C, pięć wierszy po cztery takty i końcową półnutę C z kropką. Zachowano wysokości, rytm i granice fraz. Wyrównano kreski taktowe i oddzielono podpisy od dolnych linii dodanych. Testy sprawdzają układ na ekranie i w druku.
