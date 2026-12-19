@@ -72,6 +72,9 @@ test("library, private import, SVG, player and printing", async ({
   await cards.nth(1).click();
   await p.locator(".library .primary").click();
   await expect(p.locator(".paper")).toHaveCount(2);
+  await expect(p.locator(".printlayout")).not.toContainText(
+    /Üben|Druckbereich|Von Takt|Bis Takt/,
+  );
   for (const i of [1, 2]) {
     await p.locator("details select").nth(1).selectOption(String(i));
     await p.emulateMedia({ media: "print" });
@@ -122,7 +125,7 @@ test("sizes", async ({ page: p }, info) => {
     await p.locator(".practice button").first().click();
   }
 });
-test("teacher, note selection, fitting, transposition, local storage, partial print", async ({
+test("teacher, note selection, fitting, transposition, local storage, full score print", async ({
   page: p,
 }) => {
   await p.goto("/");
@@ -144,14 +147,26 @@ test("teacher, note selection, fitting, transposition, local storage, partial pr
   await expect(p.locator(".staff text[data-note]").first()).toHaveText("Fis");
   await key.locator("button.primary").click();
   await expect(p.locator(".staff text[data-note]").first()).toHaveText("E");
+  const practice = p
+    .locator("aside details")
+    .filter({ hasText: "Ćwicz" })
+    .first();
+  await practice.locator("select").nth(1).selectOption("1");
+  await practice.locator("select").nth(2).selectOption("2");
   await p.locator("aside .icon").first().click();
   await p.locator('[title="Drukuj"]').click();
-  await expect(p.getByText("Ćwicz", { exact: true })).toHaveCount(0);
-  const part = p.locator("details").filter({ hasText: "Zakres wydruku" });
-  await part.locator("select").nth(2).selectOption("1");
-  await part.locator("select").nth(3).selectOption("2");
-  await expect(p.locator(".paper .hit")).toHaveCount(8);
-  await expect(p.locator(".paper svg")).toHaveCount(1);
+  await expect(p.locator(".printlayout")).not.toContainText(
+    /Ćwicz|Zakres wydruku|Od taktu|Do taktu/,
+  );
+  await expect(p.locator(".paper svg")).toHaveCount(4);
+  await expect(p.locator(".paper .hit").first()).toHaveAttribute(
+    "data-note",
+    "m0n0",
+  );
+  await expect(p.locator(".paper .hit").last()).toHaveAttribute(
+    "data-note",
+    "m15n2",
+  );
 });
 test("ABC and MusicXML local imports", async ({ page: p }) => {
   await p.goto("/");

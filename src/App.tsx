@@ -569,29 +569,6 @@ function Panel({ s, o, edit, print, showRange }: PanelProps) {
     text: Word = k,
   ) => <Switch title={t(text)} value={o[k]} change={(v) => edit({ [k]: v })} />;
   const soundLabels = range(73, 36).map((n) => pitchName(n, p.en));
-  const bounds = (
-    <>
-      {" "}
-      <Choice
-        title={t("from")}
-        value={o.from}
-        items={range(count, 1)}
-        change={(from) => edit({ from, to: Math.max(from, o.to) })}
-      />
-      <Choice
-        title={t("to")}
-        value={o.to}
-        items={range(count, 1)}
-        change={(to) => edit({ to, from: Math.min(to, o.from) })}
-      />
-      {(o.from > 0 || o.to < count - 1) && (
-        <button onClick={() => edit({ from: 0, to: count - 1 })}>
-          <RotateCcw />
-          {t("all")}
-        </button>
-      )}
-    </>
-  );
   return (
     <div className="panel">
       {print && (
@@ -619,8 +596,6 @@ function Panel({ s, o, edit, print, showRange }: PanelProps) {
           {flag("title", "heading")}
           {flag("composer")}
           {flag("color")}
-          <h3>{t("printRange")}</h3>
-          {bounds}
         </details>
       )}
       {!print && (
@@ -655,26 +630,40 @@ function Panel({ s, o, edit, print, showRange }: PanelProps) {
               } else rangeEdit(i - 1 - sections.length, i - sections.length);
             }}
           />
-          {bounds}
-          {!print && (
-            <>
-              <Switch
-                title={t("resume")}
-                value={p.resume}
-                change={(resume) => set({ resume })}
-              />
-              <Switch
-                title={t("follow")}
-                value={p.follow}
-                change={(follow) => set({ follow })}
-              />
-              <Switch
-                title={t("highlight")}
-                value={p.highlight}
-                change={(highlight) => set({ highlight })}
-              />
-            </>
+          <Choice
+            title={t("from")}
+            value={o.from}
+            items={range(count, 1)}
+            change={(from) => edit({ from, to: Math.max(from, o.to) })}
+          />
+          <Choice
+            title={t("to")}
+            value={o.to}
+            items={range(count, 1)}
+            change={(to) => edit({ to, from: Math.min(to, o.from) })}
+          />
+          {(o.from > 0 || o.to < count - 1) && (
+            <button onClick={() => edit({ from: 0, to: count - 1 })}>
+              <RotateCcw />
+              {t("all")}
+            </button>
           )}
+
+          <Switch
+            title={t("resume")}
+            value={p.resume}
+            change={(resume) => set({ resume })}
+          />
+          <Switch
+            title={t("follow")}
+            value={p.follow}
+            change={(follow) => set({ follow })}
+          />
+          <Switch
+            title={t("highlight")}
+            value={p.highlight}
+            change={(highlight) => set({ highlight })}
+          />
         </details>
       )}
       <details open={showRange} className="key-panel">
@@ -1362,13 +1351,6 @@ function PrintView({ songs, back }: { songs: Song[]; back: () => void }) {
     t = useT(),
     [i, I] = useState(0),
     s = songs[i];
-  const [ranges, setRanges] = useState<
-    Record<string, { from: number; to: number }>
-  >({});
-  const printOptions = (song: Song) => ({
-    ...options(song, p),
-    ...(ranges[song.id] ?? { from: 0, to: song.measures.length - 1 }),
-  });
   const landscape =
     p.orientation === 2 ||
     (!p.orientation &&
@@ -1401,20 +1383,11 @@ function PrintView({ songs, back }: { songs: Song[]; back: () => void }) {
             value={i}
             change={I}
           />
-          <Panel
-            print
-            s={s}
-            o={printOptions(s)}
-            edit={(v) => {
-              if (v.from !== undefined && v.to !== undefined)
-                setRanges({ ...ranges, [s.id]: { from: v.from, to: v.to } });
-              else editSong(s, v);
-            }}
-          />
+          <Panel print s={s} o={options(s, p)} edit={(v) => editSong(s, v)} />
         </div>
         <div>
           {songs.map((a) => {
-            const o = printOptions(a);
+            const o = options(a, p);
             return (
               <section
                 className="paper"

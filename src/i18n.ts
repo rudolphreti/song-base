@@ -7,7 +7,6 @@ const words = {
   incompatible: "Fehlende Töne|Brakuje nut|Missing notes",
   scoreRange: "Melodie|Melodia|Melody",
   emptyBars: "Keine Klangstäbe|Brak sztabek|No bars",
-  printRange: "Druckbereich|Zakres wydruku|Print range",
   vibes: "Vibraphon|Wibrafon|Vibraphone",
   fitScore: "Ans Fenster anpassen|Dopasuj do ekranu|Fit to screen",
   library: "Bibliothek|Biblioteka|Library",

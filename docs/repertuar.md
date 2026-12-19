@@ -22,9 +22,9 @@
 | 16 | Axel F | 131–134 | ręczna | do korekty | prywatna |
 | 17 | Popcorn | 135–138 | ręczna | do korekty | prywatna |
 | 18 | Oxo la Terre | 139–142 | ręczna | do korekty | prywatna |
-| 19 | Universal Theme | 143–144 | ręczna | do korekty | prywatna |
+| 19 | Universal Theme | 143–145 | ręczna | do korekty | prywatna |
 
-Wersja bazowa zawiera proste jednogłosowe melodie tradycyjne i historyczne uznane na potrzeby projektu za domenę publiczną. Nie zawiera skanów, tekstów ani akompaniamentu. Flaga publish steruje pakowaniem, sama nie jest opinią prawną. Przed publicznym wdrożeniem sprawdź prawa do konkretnych opracowań w kraju dystrybucji. W prywatnym pakiecie pozostają także utwory klasyczne o nieustalonych prawach do aranżacji. Niczego nie opublikowano.
+Wersja bazowa zawiera proste jednogłosowe melodie tradycyjne i historyczne uznane na potrzeby projektu za domenę publiczną. Nie zawiera skanów, tekstów ani akompaniamentu. Flaga publish steruje pakowaniem, sama nie jest opinią prawną. Przed publicznym wdrożeniem sprawdź prawa do konkretnych opracowań w kraju dystrybucji. W prywatnym pakiecie pozostają także utwory klasyczne o nieustalonych prawach do aranżacji. Publiczna wersja zawiera osiem melodii. Pozostałe jedenaście można zaimportować lokalnie w trybie nauczyciela.
 
 ## Miejsca do kontroli
 
@@ -36,6 +36,6 @@ Wersja bazowa zawiera proste jednogłosowe melodie tradycyjne i historyczne uzna
 
 ## Kontrola składu
 
-Przejrzano 144 obrazy i porównano dane 19 melodii z ABC oraz transkrypcjami ręcznymi. Kontrola objęła 577 taktów i fragmentów oraz 2645 zdarzeń, łącznie z pauzami. Zgodność z transkrypcją roboczą nie przesądza o jej poprawności muzycznej. Pozostają wskazane powyżej niejednoznaczne fragmenty i ograniczenia wykonawcze.
+Przejrzano 145 obrazów i porównano dane 19 melodii z ABC oraz transkrypcjami ręcznymi. Kontrola objęła 580 taktów i fragmentów oraz 2658 zdarzeń, łącznie z pauzami. Zgodność z transkrypcją roboczą nie przesądza o jej poprawności muzycznej. Pozostają wskazane powyżej niejednoznaczne fragmenty i ograniczenia wykonawcze.
 
 W Adeste fideles obrazy 26–30 zawierają ćwierćnutowy przedtakt C, pięć wierszy po cztery takty i końcową półnutę C z kropką. Zachowano wysokości, rytm i granice fraz. Wyrównano kreski taktowe i oddzielono podpisy od dolnych linii dodanych. Testy sprawdzają układ na ekranie i w druku.

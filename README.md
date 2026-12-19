@@ -25,7 +25,7 @@ Wybierz kartę lub przycisk odtwarzania. Kliknięcie nuty ustawia pozycję i odt
 
 Na pasku kliknij znak zgodności lub ostrzeżenie, żeby porównać zakres melodii z instrumentem. Domyślne dzwonki mają 25 sztabek od g do g² (G3–G5). W panelu Tonacja możesz wybrać inny zestaw, odznaczyć brakujące sztabki i sprawdzić, w jakich tonacjach można zagrać melodię.
 
-Zakres wydruku jest niezależny od pętli ćwiczeń. W bibliotece kliknij Drukuj, zaznacz utwory i otwórz podgląd. Wybierz edytowany tytuł, zakres, układ i podpisy. Papier, orientacja i margines są wspólne dla zadania. Ostateczne podziały stron zależą od przeglądarki. Ustaw w niej ten sam papier i skalę 100%, wyłącz systemowe nagłówki i stopki. Aplikacja nie wysyła danych do drukarni.
+Wydruk zawsze obejmuje cały utwór, niezależnie od pętli ćwiczeń. W bibliotece kliknij Drukuj, zaznacz utwory i otwórz podgląd. Wybierz edytowany tytuł, układ i podpisy. Papier, orientacja i margines są wspólne dla zadania. Ostateczne podziały stron zależą od przeglądarki. Ustaw w niej ten sam papier i skalę 100%, wyłącz systemowe nagłówki i stopki. Aplikacja nie wysyła danych do drukarni.
 
 ## Dane i prywatność
 

@@ -46,10 +46,7 @@ function draw(
   const { bars, en, highlight } = useStore.getState();
   const key = keyAt(song.key, o.shift),
     sig = signature(key);
-  const rows = staffRows(song, o.width, o.breaks, screen, print);
-  const visible = rows
-    .map((r) => r.filter((i) => !print || (i >= o.from && i <= o.to)))
-    .filter((r) => r.length);
+  const visible = staffRows(song, o.width, o.breaks, screen, print);
   const slots: number[][] = [];
   const captions = new Map<string, string[]>(),
     seen = new Set<number>();
