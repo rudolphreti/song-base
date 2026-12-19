@@ -1,3 +1,4 @@
+import { chordNotes, chordLabel, chordChanges } from "../src/chords";
 import { describe, it, expect } from "vitest";
 import {
   schema,
@@ -175,4 +176,36 @@ it("keeps every measure and justifies each system at phone, tablet and desktop w
       }
     }
   }
+});
+
+describe("chord checks", () => {
+  it("all built-in changes include a sounding melody pitch", () => {
+    for (const song of songs) {
+      const changes = sequence(song).filter((e) => e.n.chord);
+      expect(changes.length, song.title).toBeGreaterThan(1);
+      for (const { n } of changes) {
+        const tones = chordNotes(n.chord!, 0).map((v) => mod(v));
+        expect(
+          n.pitches.some((p) => tones.includes(mod(midi(p)))),
+          song.title + " " + n.id,
+        ).toBe(true);
+      }
+    }
+  });
+  it("transposes guitar and localized labels together", () => {
+    expect(chordNotes("Am", 2)).toEqual([59, 62, 66]);
+    expect(chordLabel("Am", "Am", 2, false)).toBe("Hm");
+    expect(chordLabel("Am", "Am", 2, true)).toBe("Bm");
+    expect(chordLabel("C7", "C", -2, false)).toBe("B7");
+    expect(chordNotes("G7", 0)).toEqual([55, 59, 62, 65]);
+  });
+  it("skips unchanged harmonies including across a repeat", () => {
+    const events = ["C", undefined, "C", "G7", "C"].map((chord, time) => ({
+      n: { chord },
+      time,
+    }));
+    const changes = chordChanges(events);
+    expect([...changes.keys()]).toEqual([0, 3, 4]);
+    expect(changes.get(0)?.ticks).toBe(3);
+  });
 });

@@ -418,3 +418,42 @@ test("seasons combine with category and search, reset and persist teacher assign
     await expect(cards.first()).toContainText("Ode an die Freude");
   }
 });
+
+test("guitar switch plays only on chord changes and persists", async ({
+  page: p,
+}) => {
+  await p.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.buffer && this.buffer.duration > 0.5)
+        document.body.dataset.attacks = String(
+          Number(document.body.dataset.attacks || 0) + 1,
+        );
+      start.apply(this, args);
+    };
+  });
+  await p.goto("/");
+  await p.locator(".card").first().click();
+  const toggle = p.getByRole("switch", { name: "Akkorde" });
+  const first = p.locator('.hit[data-note="m0n0"]');
+  await expect(toggle).not.toBeChecked();
+  await expect(p.locator(".chord")).toHaveCount(0);
+  await toggle.click();
+  await expect(p.locator(".chord").first()).toHaveText("C");
+  await p.reload();
+  await expect(toggle).toBeChecked();
+  await first.click();
+  await expect(p.locator("body")).toHaveAttribute("data-attacks", "4");
+  await p.locator('.hit[data-note="m0n1"]').click();
+  await expect(p.locator("body")).toHaveAttribute("data-attacks", "5");
+  await toggle.click();
+  await first.click();
+  await expect(p.locator("body")).toHaveAttribute("data-attacks", "6");
+  await toggle.click();
+  await p.locator(".play").click();
+  await expect(p.locator("body")).toHaveAttribute("data-attacks", "10");
+  await expect(p.locator("body")).toHaveAttribute("data-attacks", "11");
+  await toggle.click();
+  await expect(p.locator(".chord")).toHaveCount(0);
+  await expect(p.locator(".play")).toHaveAttribute("title", "Pause");
+});

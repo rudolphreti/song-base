@@ -33,6 +33,7 @@
           "den": 4,
           "dots": 0,
           "tie": false,
+          "chord": "C",
           "percussion": false
         },
         {
@@ -253,6 +254,7 @@
           "den": 8,
           "dots": 0,
           "tie": false,
+          "chord": "G7",
           "percussion": false
         },
         {
@@ -309,6 +311,7 @@
           "den": 4,
           "dots": 0,
           "tie": false,
+          "chord": "C",
           "percussion": false
         },
         {
@@ -343,6 +346,7 @@
           "den": 8,
           "dots": 0,
           "tie": false,
+          "chord": "G7",
           "percussion": false
         },
         {
@@ -399,6 +403,7 @@
           "den": 4,
           "dots": 0,
           "tie": false,
+          "chord": "C",
           "percussion": false
         },
         {

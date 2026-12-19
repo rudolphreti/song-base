@@ -51,3 +51,5 @@ npm run test:e2e
 Playwright użyje systemowego Chromium, jeśli jest dostępny. Testy sprawdzają wszystkie 19 wbudowanych utworów, również po przejściu w tryb offline. Wyniki wizualne i wydruki testowe są w test-results. W katalogu dist znajdziesz statyczną witrynę. Vite używa względnych ścieżek, również dla /song-base/. W GitHub Settings → Pages wybierz GitHub Actions. Po kontroli praw oraz przesłaniu kodu na main workflow uruchamia testy i publikuje wyłącznie dist. Pull request tylko sprawdza projekt.
 
 Opcjonalnie po kompilacji można przygotować prywatny HTML przez `npm run bundle:private -- ../song-base-sources/repertuar.private.json`. Wynikiem jest ignorowany przez Git plik private/Glockenspiel.html. Otwórz pobraną kopię w aktualnej przeglądarce obsługującej moduły JavaScript. W tej wersji nie jest potrzebny service worker. Skrypt `node scripts/offline.mjs` sprawdza prywatną paczkę 19 melodii bez połączenia z siecią.
+
+[Akordy kontrolne i źródła opracowań](docs/akordy.md)

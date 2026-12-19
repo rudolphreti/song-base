@@ -119,8 +119,12 @@ export function label(
   ][mode];
 }
 const id = z.string().min(1).max(100);
+export const chordSchema = z
+  .string()
+  .regex(/^[A-G][b#]?(?:m7?|7|dim7?|sus4)?$/);
 const note = z.object({
   id,
+  chord: chordSchema.optional(),
   pitches: z.array(pitch).max(6),
   ticks: z.number().int().positive(),
   den: z.literal([1, 2, 4, 8, 16, 32, 64]),

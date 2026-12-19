@@ -1318,3 +1318,37 @@ summary {
     grid-column: 1/4;
   }
 }
+.navigation .chord-switch {
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+}
+.chord-switch span {
+  width: 23px;
+  height: 11px;
+  border-radius: 9px;
+  background: #64748b;
+  padding: 2px;
+}
+.chord-switch span::after {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: white;
+}
+.chord-switch[aria-checked="true"] {
+  background: #d9f6f0;
+  color: #00756d;
+}
+.chord-switch[aria-checked="true"] span {
+  background: currentColor;
+}
+.chord-switch[aria-checked="true"] span::after {
+  transform: translateX(12px);
+}
+.chord {
+  fill: #17435b;
+  cursor: pointer;
+}

@@ -1,4 +1,5 @@
 const words = {
+  chords: "Akkorde|Akordy|Chords",
   resume:
     "Beim Öffnen an der letzten Note fortsetzen|Po otwarciu wróć do ostatniej nuty|Resume at the last note on opening",
   barEditor: "Einzelne Klangstäbe|Wybierz sztabki|Individual bars",

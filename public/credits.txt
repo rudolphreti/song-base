@@ -4,7 +4,7 @@ https://github.com/gleitz/midi-js-soundfonts/tree/044fab8e1456bfafc5776e86dfd6bb
 Creative Commons Attribution 3.0 US
 https://creativecommons.org/licenses/by/3.0/us/
 Subset of unmodified MP3 recordings, C3 to C7 in minor thirds, for Glockenspiel,
-Acoustic Grand Piano, Marimba and Vibraphone. Playback uses pitch shifting,
+Acoustic Grand Piano, Marimba, Vibraphone and Acoustic Guitar (nylon, C3 to A4). Playback uses pitch shifting,
 gain envelopes and EQ. No endorsement is implied.
 Copyright (C) 2012 Benjamin Gleitzman (gleitz@mit.edu)
 

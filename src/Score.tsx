@@ -1,3 +1,4 @@
+import { chordLabel } from "./chords";
 import { useLayoutEffect, useRef, memo, useState } from "react";
 import {
   Renderer,
@@ -43,7 +44,9 @@ function draw(
   ratio: number,
   screen: number,
 ) {
-  const { bars, en, highlight } = useStore.getState();
+  const { bars, en, highlight, chords } = useStore.getState();
+  const harmony =
+    chords && song.measures.some((m) => m.notes.some((n) => n.chord));
   const key = keyAt(song.key, o.shift),
     sig = signature(key);
   const visible = staffRows(song, o.width, o.breaks, screen, print);
@@ -107,6 +110,7 @@ function draw(
     (Math.max(1, ...Array.from(captions.values(), (v) => v.length)) - 1) *
     (o.size + 2);
   const top =
+    (harmony ? 13 : 0) +
     Math.max(0, Math.max(...pitches) - 12) * 5 +
     (o.above ? o.size + 8 + extra : 0);
   const below = Math.max(0, -Math.min(...pitches)) * 5;
@@ -114,6 +118,7 @@ function draw(
     156 + (o.above ? 0 : extra) + top + below + (o.mode ? o.size - 12 : 0);
   root.replaceChildren();
   const crop =
+    harmony ||
     print ||
     o.above ||
     o.numbers ||
@@ -280,6 +285,12 @@ function draw(
         a = Math.max(k, a + 1);
       }
       notes.forEach(({ sn, n, left }, k) => {
+        if (harmony && n.chord) {
+          const label = chordLabel(n.chord, song.key, o.shift, en);
+          const mark = text(left + 6, 34, label, label.length > 4 ? 13 : 17);
+          mark.dataset.note = n.id;
+          mark.classList.add("chord");
+        }
         sn.draw();
         const g = sn.getSVGElement()!;
         g.dataset.note = n.id;
@@ -335,7 +346,7 @@ export const Score = memo(function Score({
   ratio = 1,
 }: Props) {
   const root = useRef<HTMLDivElement>(null);
-  const { bars, en, highlight, follow } = useStore();
+  const { bars, en, highlight, chords, follow } = useStore();
   const [screen, W] = useState(innerWidth);
   useLayoutEffect(() => {
     const resize = () => W(innerWidth);
@@ -345,12 +356,12 @@ export const Score = memo(function Score({
   const config = JSON.stringify({ ...o, tempo: 0, zoom: print ? o.zoom : 100 });
   useLayoutEffect(() => {
     draw(root.current!, song, JSON.parse(config), print, ratio, screen);
-  }, [song, config, print, bars, en, highlight, ratio, screen]);
+  }, [song, config, print, bars, en, highlight, chords, ratio, screen]);
   useZoom(
     root,
     zoomChange,
     o.zoom,
-    config + JSON.stringify([bars, en, highlight, song.id]),
+    config + JSON.stringify([bars, en, highlight, chords, song.id]),
     screen,
   );
   useLayoutEffect(() => {
@@ -363,7 +374,7 @@ export const Score = memo(function Score({
         '[data-note="' + CSS.escape(active) + '"]',
       );
       items.forEach((a) => a.classList.add("current"));
-      const item = items[0];
+      const item = items[items.length - 1];
       if (item) {
         const note = item.getBoundingClientRect(),
           box = el.getBoundingClientRect();
@@ -373,7 +384,7 @@ export const Score = memo(function Score({
           el.scrollLeft += note.left - box.left - box.width * 0.25;
       }
     }
-  }, [active, follow, config, bars, en, highlight, screen]);
+  }, [active, follow, config, bars, en, highlight, chords, screen]);
   return (
     <div
       ref={root}

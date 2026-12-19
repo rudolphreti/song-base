@@ -23,6 +23,7 @@ import {
   SkipBack,
   Square,
   Metronome,
+  Guitar,
   Piano,
   RotateCcw,
   Check,
@@ -1315,6 +1316,20 @@ function Practice({
                     set({ click: !(p.click || p.alone), alone: false })
                   }
                 />
+                {s.measures.some((m) => m.notes.some((n) => n.chord)) && (
+                  <button
+                    type="button"
+                    className="icon chord-switch"
+                    role="switch"
+                    aria-checked={p.chords}
+                    aria-label={t("chords")}
+                    title={t("chords")}
+                    onClick={() => set({ chords: !p.chords })}
+                  >
+                    <Guitar />
+                    <span aria-hidden="true" />
+                  </button>
+                )}
                 <Icon
                   icon={Piano}
                   title={t("instrument")}
@@ -1380,7 +1395,12 @@ function Practice({
               const n = s.measures
                 .flatMap((b) => b.notes)
                 .find((n) => n.id === id);
-              if (n) preview(n.pitches.map((q) => midi(q) + o.shift));
+              if (n)
+                preview(
+                  n.pitches.map((q) => midi(q) + o.shift),
+                  n.chord,
+                  o.shift,
+                );
             }
           }}
         />

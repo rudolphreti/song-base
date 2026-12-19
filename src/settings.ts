@@ -50,6 +50,7 @@ export const base = {
   palette: 0,
   voice: 0,
   volume: 65,
+  chords: false,
   click: false,
   clickVol: 50,
   count: 0,

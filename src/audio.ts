@@ -1,13 +1,17 @@
 import { Context, start, getContext } from "tone";
 import { sequence, midi, Q, type Song, capacity, sum } from "./music";
 import { useStore, options } from "./settings";
-import { prepare, strike } from "./soundfont";
+import { chordChanges, chordNotes } from "./chords";
+import { guitar, prepare, strike } from "./soundfont";
 let context: AudioContext;
 export async function unlock() {
   await start();
   context = (getContext() as Context).rawContext as AudioContext;
   if (context.state === "suspended") await context.resume();
-  await prepare(context, useStore.getState().voice);
+  await Promise.all([
+    prepare(context, useStore.getState().voice),
+    prepare(context, guitar),
+  ]);
 }
 const scheduled = new Map<AudioScheduledSourceNode, number>();
 let bus: GainNode;
@@ -72,8 +76,31 @@ function hit(n: number, time: number, len: number) {
       p.voice === 1 ? 1 : 0,
     );
 }
-export async function preview(ns: number[]) {
+const guitarNotes = new Set<AudioBufferSourceNode>();
+useStore.subscribe((p, previous) => {
+  if (!p.chords && previous.chords) for (const note of guitarNotes) note.stop();
+});
+function playChord(symbol: string, shift: number, when: number, length = 0.68) {
+  const p = useStore.getState();
+  if (!p.chords || !p.volume) return;
+  if (!bus) reset();
+  for (const pitch of chordNotes(symbol, shift)) {
+    const node = strike(context, bus, guitar, pitch, when, length, p.volume);
+    if (!node) {
+      tone(440 * 2 ** ((pitch - 69) / 12), when, length, p.volume / 3, 1);
+      continue;
+    }
+    guitarNotes.add(node);
+    scheduled.set(node, when);
+    node.onended = () => {
+      scheduled.delete(node);
+      guitarNotes.delete(node);
+    };
+  }
+}
+export async function preview(ns: number[], chord?: string, shift = 0) {
   await unlock();
+  if (chord) playChord(chord, shift, context.currentTime);
   ns.forEach((n) => hit(n, context.currentTime, 0.6));
 }
 export function pulses(meter: string, division: number) {
@@ -99,6 +126,7 @@ export type Cursor = {
 export function player(song: Song, update: (s: Cursor) => void) {
   const { from, to } = options(song, useStore.getState());
   const events = sequence(song, from, to);
+  const changes = chordChanges(events);
   const total = events.at(-1)!.time + events.at(-1)!.n.ticks;
   let progress = 0,
     at = 0,
@@ -138,12 +166,14 @@ export function player(song: Song, update: (s: Cursor) => void) {
     const e = events[Math.max(0, Math.min(events.length - 1, index))];
     progress = e.time;
     report(indexAt(progress));
-    if (listen)
+    if (listen) {
+      const { shift } = options(song, useStore.getState());
       preview(
-        e.n.pitches.map(
-          (p) => midi(p) + options(song, useStore.getState()).shift,
-        ),
+        e.n.pitches.map((p) => midi(p) + shift),
+        e.n.chord,
+        shift,
       );
+    }
   }
   let firstTick = 0;
   let clicks: { time: number; accent: boolean }[] = [];
@@ -174,6 +204,15 @@ export function player(song: Song, update: (s: Cursor) => void) {
     for (const [j, e] of events.entries()) {
       if (e.time >= end) break;
       if (e.time < next || p.alone) continue;
+      const when = Math.max(now, now + (e.time - progress) / rate);
+      const change = changes.get(e.time);
+      if (change)
+        playChord(
+          change.symbol,
+          o.shift,
+          when,
+          Math.min(0.68, change.ticks / rate),
+        );
       if (
         j &&
         events[j - 1].n.tie &&
@@ -184,7 +223,6 @@ export function player(song: Song, update: (s: Cursor) => void) {
       let len = e.n.ticks;
       for (let k = j; events[k]?.n.tie && events[k + 1]; k++)
         len += events[k + 1].n.ticks;
-      const when = Math.max(now, now + (e.time - progress) / rate);
       if (e.n.percussion) tone(350, when, 0.06, p.volume, 2);
       e.n.pitches.forEach((q) => hit(midi(q) + o.shift, when, len / rate));
     }
