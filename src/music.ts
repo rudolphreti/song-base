@@ -121,7 +121,7 @@ export function label(
 const id = z.string().min(1).max(100);
 export const chordSchema = z
   .string()
-  .regex(/^[A-G][b#]?(?:m7?|7|dim7?|sus4)?$/);
+  .regex(/^[A-G][b#]?(?:m7?|m7b5|6|7|7#11|9|dim7?|sus4)?$/);
 const note = z.object({
   id,
   chord: chordSchema.optional(),

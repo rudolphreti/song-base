@@ -156,7 +156,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "F",
           "percussion": false
         },
         {
@@ -191,7 +190,7 @@
           "den": 1,
           "dots": 0,
           "tie": false,
-          "chord": "C",
+          "chord": "C7",
           "percussion": false
         }
       ]
@@ -275,6 +274,7 @@
           "den": 4,
           "dots": 0,
           "tie": false,
+          "chord": "C",
           "percussion": false
         },
         {
@@ -289,7 +289,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -352,6 +351,7 @@
           "den": 4,
           "dots": 0,
           "tie": false,
+          "chord": "D7",
           "percussion": false
         },
         {
@@ -366,7 +366,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "D7",
           "percussion": false
         },
         {
@@ -575,7 +574,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "F",
           "percussion": false
         },
         {
@@ -610,7 +608,7 @@
           "den": 1,
           "dots": 0,
           "tie": false,
-          "chord": "C",
+          "chord": "C7",
           "percussion": false
         }
       ]
@@ -694,6 +692,7 @@
           "den": 4,
           "dots": 0,
           "tie": false,
+          "chord": "C",
           "percussion": false
         },
         {
@@ -708,7 +707,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -1471,7 +1469,7 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "G7",
+          "chord": "C",
           "percussion": false
         },
         {
@@ -1534,6 +1532,7 @@
           "den": 4,
           "dots": 0,
           "tie": false,
+          "chord": "G7",
           "percussion": false
         },
         {

@@ -272,7 +272,6 @@
           "dots": 0,
           "ticks": 2520,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -392,7 +391,7 @@
           "dots": 0,
           "ticks": 2520,
           "tie": false,
-          "chord": "Am",
+          "chord": "F",
           "percussion": false
         },
         {
@@ -435,7 +434,6 @@
           "dots": 0,
           "ticks": 2520,
           "tie": false,
-          "chord": "F",
           "percussion": false
         },
         {
@@ -707,7 +705,6 @@
           "dots": 0,
           "ticks": 2520,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -827,7 +824,7 @@
           "dots": 0,
           "ticks": 2520,
           "tie": false,
-          "chord": "Am",
+          "chord": "F",
           "percussion": false
         },
         {

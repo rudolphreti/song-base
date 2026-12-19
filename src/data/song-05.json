@@ -1,8 +1,11 @@
 {
   "version": 1,
   "id": "song-05",
-  "title": "Happy Birthday",
-  "aliases": [],
+  "title": "Zum Geburtstag",
+  "aliases": [
+    "Happy Birthday",
+    "Zum Geburtstag viel Glück"
+  ],
   "composer": "Patty & Mildred Hill",
   "category": 0,
   "difficulty": 2,
@@ -47,7 +50,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -82,6 +84,7 @@
           "den": 2,
           "dots": 0,
           "tie": false,
+          "chord": "C",
           "percussion": false
         },
         {

@@ -1,4 +1,4 @@
-import { keyAt, keys, mod, signature, tonic } from "./music";
+import { chromatic, letters, mod, tonic, transpose } from "./music";
 
 // Stored with international pitch names. Only the displayed spelling is localized.
 const intervals = {
@@ -6,6 +6,11 @@ const intervals = {
   m: [0, 3, 7],
   "7": [0, 4, 7, 10],
   m7: [0, 3, 7, 10],
+  m7b5: [0, 3, 6, 10],
+  "6": [0, 4, 7, 9],
+  // Omit the fifth in the four-note guitar voicings of extended dominants.
+  "9": [0, 4, 10, 14],
+  "7#11": [0, 4, 10, 18],
   dim: [0, 3, 6],
   dim7: [0, 3, 6, 9],
   sus4: [0, 5, 7],
@@ -13,6 +18,7 @@ const intervals = {
 function parts(symbol: string, shift: number) {
   const root = symbol.match(/^[A-G][b#]?/)![0];
   return {
+    root,
     pitch: mod(tonic(root) + shift),
     quality: symbol.slice(root.length) as keyof typeof intervals,
   };
@@ -27,19 +33,25 @@ export function chordLabel(
   shift: number,
   en: boolean,
 ) {
-  const { pitch, quality } = parts(symbol, shift);
-  const target = keyAt(key, shift);
-  const sharp = signature(target).some((n) => n > 0) || target === "Am";
-  const roots = sharp
-    ? ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
-    : keys;
-  let root =
-    shift % 12 === 0
-      ? symbol.slice(0, symbol.length - quality.length)
-      : roots[pitch];
-  if (!en && root === "B") root = "H";
-  else if (!en && root === "Bb") root = "B";
-  return root.replace("#", "♯").replace("b", "♭") + quality;
+  // Transpose the scale degree with the staff, including borrowed chords.
+  const { root, pitch, quality } = parts(symbol, shift);
+  const written = transpose(
+    {
+      step: letters.indexOf(root[0]),
+      alter: root.endsWith("#") ? 1 : root.endsWith("b") ? -1 : 0,
+    },
+    key,
+    shift,
+  );
+  // Prefer a simple enharmonic spelling to double accidentals on chord charts.
+  const p = Math.abs(written.alter) > 1 ? chromatic(60 + pitch) : written;
+  let letter = letters[mod(p.step, 7)];
+  let accidental = ["♭", "", "♯"][p.alter + 1];
+  if (!en && letter === "B") {
+    if (p.alter === -1) accidental = "";
+    else letter = "H";
+  }
+  return letter + accidental + quality.replace("#", "♯").replace("b", "♭");
 }
 
 // Follow playback order, including repeats and alternate endings.

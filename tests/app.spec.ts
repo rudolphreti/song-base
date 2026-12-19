@@ -366,18 +366,24 @@ test("an earlier import doesn't duplicate a bundled song or lose favourites", as
   await page.locator(".heart").first().click();
   const old = JSON.parse(readFileSync("src/data/song-19.json", "utf8"));
   const canon = JSON.parse(readFileSync("src/data/song-02.json", "utf8"));
+  const birthday = JSON.parse(readFileSync("src/data/song-05.json", "utf8"));
+  birthday.title = "Happy Birthday";
   canon.title = "Bruder Jakob / Panie Janie";
   canon.measures[0].notes[0].chord = "C";
-  await page.evaluate((songs) => {
-    const key = "glockenspiel-v1";
-    const data = JSON.parse(localStorage.getItem(key)!);
-    data.state.songs = songs;
-    data.state.chords = true;
-    localStorage.setItem(key, JSON.stringify(data));
-  }, [old, canon]);
+  await page.evaluate(
+    (songs) => {
+      const key = "glockenspiel-v1";
+      const data = JSON.parse(localStorage.getItem(key)!);
+      data.state.songs = songs;
+      data.state.chords = true;
+      localStorage.setItem(key, JSON.stringify(data));
+    },
+    [old, canon, birthday],
+  );
   await page.reload();
   await expect(cards).toHaveCount(count);
-  await expect(page.getByText(/Panie Janie/)).toHaveCount(0);
+  await expect(page.getByText(/Panie Janie|Happy Birthday/)).toHaveCount(0);
+  await expect(cards.filter({ hasText: "Zum Geburtstag" })).toHaveCount(1);
   await expect(page.locator(".heart").first()).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -464,4 +470,43 @@ test("guitar switch plays only on chord changes and persists", async ({
   await toggle.click();
   await expect(p.locator(".chord")).toHaveCount(0);
   await expect(p.locator(".play")).toHaveAttribute("title", "Pause");
+});
+
+test("chord roots align with the written notes without clipping or overlap", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const cards = page.locator(".card");
+  await cards.first().waitFor();
+  for (let i = 0; i < (await cards.count()); i++) {
+    await cards.nth(i).click();
+    await page.locator(".staff svg").first().waitFor();
+    if (i === 0) await page.locator(".chord-switch").click();
+    if (i !== 1) {
+      await page.locator("text.chord").first().waitFor();
+      const errors = await page.locator(".staff svg").evaluateAll((svgs) =>
+        svgs.flatMap((svg) => {
+          const width = (svg as SVGSVGElement).viewBox.baseVal.width;
+          let edge = 0;
+          return Array.from(
+            svg.querySelectorAll<SVGTextElement>("text.chord"),
+          ).flatMap((mark) => {
+            const box = mark.getBBox();
+            const hit = svg.querySelector<SVGRectElement>(
+              '.hit[data-note="' + mark.dataset.note + '"]',
+            )!;
+            const invalid =
+              box.x < edge ||
+              box.x + box.width > width ||
+              Math.abs(mark.x.baseVal[0].value - hit.x.baseVal.value - 11) >
+                0.1;
+            edge = box.x + box.width;
+            return invalid ? [mark.dataset.note] : [];
+          });
+        }),
+      );
+      expect(errors, "score " + (i + 1)).toEqual([]);
+    }
+    await page.locator(".practice .heading button").first().click();
+  }
 });

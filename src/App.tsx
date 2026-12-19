@@ -72,6 +72,7 @@ function sameSong(existing: Song, imported: Song) {
   return (
     existing.id === imported.id &&
     (existing.title === imported.title ||
+      (existing.id === "song-05" && imported.title === "Happy Birthday") ||
       (existing.id === "song-02" &&
         existing.title === "Bruder Jakob" &&
         imported.title === "Bruder Jakob / Panie Janie"))

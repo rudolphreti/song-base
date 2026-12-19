@@ -167,7 +167,6 @@
           "den": 2,
           "dots": 1,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -197,7 +196,6 @@
           "den": 8,
           "dots": 0,
           "tie": false,
-          "chord": "F",
           "percussion": false
         },
         {
@@ -336,7 +334,6 @@
           "den": 2,
           "dots": 1,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -366,7 +363,6 @@
           "den": 8,
           "dots": 0,
           "tie": false,
-          "chord": "F",
           "percussion": false
         },
         {
@@ -395,7 +391,7 @@
           "den": 2,
           "dots": 0,
           "tie": false,
-          "chord": "Eb",
+          "chord": "Db6",
           "percussion": false
         },
         {
@@ -444,7 +440,7 @@
           "den": 2,
           "dots": 0,
           "tie": false,
-          "chord": "C7",
+          "chord": "Eb",
           "percussion": false
         },
         {
@@ -459,7 +455,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "F",
           "percussion": false
         }
       ]
@@ -480,7 +475,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "Bb",
           "percussion": false
         },
         {
@@ -495,6 +489,7 @@
           "den": 8,
           "dots": 0,
           "tie": false,
+          "chord": "F",
           "percussion": false
         },
         {
@@ -509,7 +504,6 @@
           "den": 8,
           "dots": 0,
           "tie": false,
-          "chord": "F",
           "percussion": false
         },
         {
@@ -586,7 +580,6 @@
           "den": 8,
           "dots": 0,
           "tie": false,
-          "chord": "C7",
           "percussion": false
         },
         {
@@ -615,7 +608,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "F",
           "percussion": false
         }
       ]

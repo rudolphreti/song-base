@@ -179,7 +179,7 @@ it("keeps every measure and justifies each system at phone, tablet and desktop w
 });
 
 describe("chord checks", () => {
-  it("all built-in changes include a sounding melody pitch", () => {
+  it("keeps all 18 harmonizations playable and the canon melody-only", () => {
     for (const song of songs) {
       const changes = sequence(song).filter((e) => e.n.chord);
       if (song.id === "song-02") {
@@ -188,14 +188,68 @@ describe("chord checks", () => {
         continue;
       }
       expect(changes.length, song.title).toBeGreaterThan(1);
-      for (const { n } of changes) {
-        const tones = chordNotes(n.chord!, 0).map((v) => mod(v));
-        expect(
-          n.pitches.some((p) => tones.includes(mod(midi(p)))),
-          song.title + " " + n.id,
-        ).toBe(true);
+      const symbols = new Set(changes.map(({ n }) => n.chord!));
+      for (const symbol of symbols) {
+        const pitches = chordNotes(symbol, 0);
+        for (let shift = -12; shift <= 12; shift++) {
+          const label = chordLabel(symbol, song.key, shift, true);
+          const root = label
+            .match(/^[A-G][♭♯]?/)![0]
+            .replace("♯", "#")
+            .replace("♭", "b");
+          const tones = chordNotes(symbol, shift);
+          expect(tonic(root), song.title + " " + label).toBe(mod(tones[0]));
+          expect(tones.map((n) => mod(n - shift))).toEqual(
+            pitches.map((n) => mod(n)),
+          );
+        }
       }
     }
+  });
+  // Beat locations are in the local arrangements, including any pickup.
+  // A suspension must not move the harmony to the note of resolution.
+  it("keeps the first beat of Jingle Bells bars 6 and 7 under the suspensions", () => {
+    const s = songs.find((s) => s.id === "song-10")!;
+    expect(s.measures[5].notes[0].chord).toBe("C");
+    expect(s.measures[6].notes[0].chord).toBe("D7");
+    expect(s.measures[6].notes[1].chord).toBeUndefined();
+  });
+  it("preserves the birthday pickup and the C – G7 – C ending", () => {
+    const s = songs.find((s) => s.id === "song-05")!;
+    expect(s.title).toBe("Zum Geburtstag");
+    expect(
+      sequence(s)
+        .filter((e) => e.n.chord)
+        .map((e) => [e.i, e.tick / Q, e.n.chord]),
+    ).toEqual([
+      [1, 0, "C"],
+      [2, 2, "G7"],
+      [5, 2, "C"],
+      [9, 0, "F"],
+      [10, 0, "C"],
+      [11, 0, "G7"],
+      [11, 2, "C"],
+    ]);
+  });
+  it("keeps the Mozart development in F and the chromatic chords of the aria", () => {
+    const serenade = songs.find((s) => s.id === "song-12")!;
+    expect(
+      [59, 60, 61, 62, 63].map(
+        (i) => serenade.measures[i].notes.find((n) => n.chord)?.chord,
+      ),
+    ).toEqual(["F", "C7", "F", "C7", "F"]);
+    const aria = songs.find((s) => s.id === "song-13")!;
+    expect(
+      [58, 59, 60, 64, 65, 66].map((i) => aria.measures[i].notes[0].chord),
+    ).toEqual(["F#dim7", "D7", "Gm", "G#dim7", "E7", "A"]);
+  });
+  it("preserves the spelling of borrowed chords and the altered dominants", () => {
+    expect(chordLabel("Bb7#11", "Am", 2, false)).toBe("C7♯11");
+    expect(chordLabel("F7#11", "Am", 5, false)).toBe("B7♯11");
+    expect(chordLabel("Bb", "C", 2, true)).toBe("C");
+    expect(chordLabel("Eb", "C", 7, true)).toBe("B♭");
+    expect(chordNotes("F7#11", 0)).toEqual([53, 57, 63, 71]);
+    expect(chordNotes("Em7b5", 0)).toEqual([52, 55, 58, 62]);
   });
   it("transposes guitar and localized labels together", () => {
     expect(chordNotes("Am", 2)).toEqual([59, 62, 66]);

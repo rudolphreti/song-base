@@ -51,6 +51,7 @@ function draw(
     sig = signature(key);
   const visible = staffRows(song, o.width, o.breaks, screen, print);
   const slots: number[][] = [];
+  const symbols = new Map<string, string>();
   const captions = new Map<string, string[]>(),
     seen = new Set<number>();
   visible.forEach((row) =>
@@ -81,8 +82,12 @@ function draw(
           return visible ? label(q, o.mode, key, bars, en) : "";
         });
         captions.set(n.id, n.percussion ? ["×"] : names);
+        const symbol =
+          harmony && n.chord ? chordLabel(n.chord, song.key, o.shift, en) : "";
+        if (symbol) symbols.set(n.id, symbol);
         axis.push(
           Math.max(
+            symbol.length * 10 + 8,
             Math.max(0, ...names.map((a) => a.length)) * o.size * 0.68 + 14,
             n.den < 8 ? 42 : 36,
             n.pitches.some((p) => {
@@ -110,7 +115,7 @@ function draw(
     (Math.max(1, ...Array.from(captions.values(), (v) => v.length)) - 1) *
     (o.size + 2);
   const top =
-    (harmony ? 13 : 0) +
+    (harmony ? 16 : 0) +
     Math.max(0, Math.max(...pitches) - 12) * 5 +
     (o.above ? o.size + 8 + extra : 0);
   const below = Math.max(0, -Math.min(...pitches)) * 5;
@@ -285,9 +290,20 @@ function draw(
         a = Math.max(k, a + 1);
       }
       notes.forEach(({ sn, n, left }, k) => {
-        if (harmony && n.chord) {
-          const label = chordLabel(n.chord, song.key, o.shift, en);
-          const mark = text(left + 6, 34, label, label.length > 4 ? 13 : 17);
+        const symbol = symbols.get(n.id);
+        if (symbol) {
+          // Anchor the root to the note head even for longer extensions.
+          const base = symbol.match(/^\D+/)![0];
+          const extension = symbol.slice(base.length);
+          const mark = text(left, 37, base, 21);
+          mark.setAttribute("text-anchor", "start");
+          if (extension) {
+            const suffix = document.createElementNS(ns, "tspan");
+            suffix.setAttribute("font-size", "15");
+            suffix.setAttribute("dy", "-6");
+            suffix.textContent = extension;
+            mark.append(suffix);
+          }
           mark.dataset.note = n.id;
           mark.classList.add("chord");
         }

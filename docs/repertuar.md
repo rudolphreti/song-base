@@ -8,7 +8,7 @@
 | 2 | Bruder Jakob | 5–8 | ABC | porównano | bazowa |
 | 3 | O du lieber Augustin | 9–10 | ABC | porównano | bazowa |
 | 4 | Alle meine Entchen | 11–15 | ABC | porównano | bazowa |
-| 5 | Happy Birthday | 16–19 | ABC | porównano | bazowa |
+| 5 | Zum Geburtstag | 16–19 | ABC | porównano | bazowa |
 | 6 | Hallo du! | 20–25 | ręczna | do korekty | bazowa |
 | 7 | Adeste fideles | 26–30 | ABC | porównano | bazowa |
 | 8 | Kling, Glöckchen, klingelingeling | 31–33 | ABC | porównano | bazowa |
