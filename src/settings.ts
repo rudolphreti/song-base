@@ -29,6 +29,7 @@ export const defaults = {
   paperZoom: 100,
   from: 0,
   to: 0,
+  ab: undefined as [string, string] | undefined,
   title: true,
   composer: false,
   color: false,

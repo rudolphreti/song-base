@@ -681,8 +681,10 @@ function Panel({ s, o, edit, print, showRange }: PanelProps) {
               ...s.phrases.map(
                 (f, i) => t("phrase") + " " + (i + 1) + " · " + (f.from + 1),
               ),
+              ...(o.ab ? [t("loopAB")] : []),
             ]}
             value={(() => {
+              if (o.ab) return sections.length + s.phrases.length + 1;
               if (!o.from && o.to === count - 1) return 0;
               const idx = s.phrases.findIndex((f) => f.from === o.from);
               if (idx < 0) return 0;
@@ -714,7 +716,7 @@ function Panel({ s, o, edit, print, showRange }: PanelProps) {
             items={range(count, 1)}
             change={(to) => edit({ to, from: Math.min(to, o.from) })}
           />
-          {(o.from > 0 || o.to < count - 1) && (
+          {(o.ab || o.from > 0 || o.to < count - 1) && (
             <button onClick={() => edit({ from: 0, to: count - 1 })}>
               <RotateCcw />
               {t("all")}
@@ -1028,6 +1030,8 @@ function Panel({ s, o, edit, print, showRange }: PanelProps) {
   );
 }
 function editSong(s: Song, v: Partial<Options>) {
+  // An explicit choice of bars or phrase takes over from the note selection.
+  if ("from" in v || "to" in v) v = { ...v, ab: undefined };
   set((p) => ({
     options: { ...p.options, [s.id]: { ...options(s, p), ...v } },
   }));
@@ -1101,8 +1105,25 @@ function Practice({
     [more, setMore] = useState(false),
     [full, F] = useState(false);
   const [cursor, U] = useState({ index: 0, beat: 0, playing: false, count: 0 });
-  const engine = useMemo(() => player(s, U), [s, o.from, o.to, p.division]);
+  // null = normal practice, "" = waiting for A, otherwise the first note ID.
+  const [anchor, pick] = useState<string | null>(null);
+  const engine = useMemo(
+    () => player(s, U),
+    [s, o.from, o.to, o.ab, p.division],
+  );
+  const fragment = engine.fragment;
+  const first = fragment?.[0].n.id;
+  const last = fragment?.at(-1)?.n.id;
   const once = useRef(auto);
+  function toggleAB() {
+    if (fragment) {
+      editSong(s, { ab: undefined });
+      return;
+    }
+    engine.stop(false);
+    setMore(false);
+    pick("");
+  }
   useEffect(() => {
     const saved = useStore.getState().resume ? readSession() : undefined;
     // Prefer the exact occurrence. Editing rests can move a note's index.
@@ -1161,6 +1182,12 @@ function Practice({
       wake(false);
     }
     function keys(e: KeyboardEvent) {
+      if (anchor !== null) {
+        if (e.key === "Escape") pick(null);
+        if (e.code === "Space" && !(e.target instanceof HTMLButtonElement))
+          e.preventDefault();
+        return;
+      }
       if (e.key === "Escape" && more) {
         setMore(false);
         return;
@@ -1201,7 +1228,7 @@ function Practice({
       document.removeEventListener("fullscreenchange", sync);
       document.removeEventListener("keydown", keys);
     };
-  }, [full, side, more, cursor.playing, engine]);
+  }, [full, side, more, cursor.playing, engine, anchor]);
   useEffect(() => () => clearTimeout(idle.current), []);
   const e = engine.events[cursor.index] ?? engine.events[0],
     tones = analyze(s).tones.map((n) => n + o.shift);
@@ -1234,6 +1261,7 @@ function Practice({
     />
   );
   const notFound = tones.filter((n) => !p.bars.includes(n));
+  const abTitle = t(fragment ? "clearAB" : "loopAB");
   return (
     <main
       className={
@@ -1249,7 +1277,17 @@ function Practice({
         if (!(e.target as Element).closest(".extras,.more")) setMore(false);
       }}
     >
+      {anchor !== null && (
+        <div className="loop-picker">
+          <strong role="status">
+            <span>{anchor ? "B" : "A"}</span>
+            {t(anchor ? "chooseB" : "chooseA")}
+          </strong>
+          <Icon icon={X} title={t("cancel")} action={() => pick(null)} />
+        </div>
+      )}
       <div
+        hidden={anchor !== null}
         className="navigation"
         onClick={(event) => {
           // A pointer click must not redirect the next Space to e.g. +5.
@@ -1305,6 +1343,15 @@ function Practice({
               />
               {!compact && next}{" "}
               <Icon icon={Square} title="Stop" action={() => engine.stop()} />
+              <button
+                className="loop-ab"
+                aria-pressed={!!fragment}
+                aria-label={abTitle}
+                title={abTitle}
+                onClick={toggleAB}
+              >
+                A–B
+              </button>
             </div>
           </div>
           <button
@@ -1350,8 +1397,11 @@ function Practice({
                 <Icon
                   icon={Repeat}
                   title={t("loop")}
-                  on={p.loop}
-                  action={() => set({ loop: !p.loop })}
+                  on={!fragment && p.loop}
+                  action={() => {
+                    if (fragment) editSong(s, { ab: undefined });
+                    set({ loop: !!fragment || !p.loop });
+                  }}
                 />
                 <Icon
                   icon={Metronome}
@@ -1433,15 +1483,37 @@ function Practice({
       <div className="sheet">
         <Score
           song={s}
-          o={o}
+          o={
+            fragment || anchor !== null
+              ? {
+                  ...o,
+                  from: 0,
+                  to: s.measures.length - 1,
+                  ab: first && last ? [first, last] : undefined,
+                }
+              : o
+          }
+          loopStart={anchor || first}
+          loopEnd={anchor || last}
           zoomChange={(zoom) => editSong(s, { zoom })}
-          active={cursor.count ? undefined : e.n.id}
+          active={cursor.count || anchor !== null ? undefined : e.n.id}
           onNote={(id) => {
+            if (anchor !== null) {
+              if (!anchor) pick(id);
+              else {
+                // Start a new selection at its own beginning, not the old bookmark.
+                saveSession();
+                once.current = true;
+                editSong(s, { ab: [anchor, id] });
+                pick(null);
+              }
+              return;
+            }
             const index = engine.events.findIndex((a) => a.n.id === id);
             if (index >= 0) {
               engine.jump(index, !playing);
               if (playing) engine.play();
-            } else {
+            } else if (!fragment) {
               const n = s.measures
                 .flatMap((b) => b.notes)
                 .find((n) => n.id === id);
@@ -1468,7 +1540,11 @@ function Practice({
             <Panel
               showRange={side === "range"}
               s={s}
-              o={o}
+              o={
+                fragment
+                  ? { ...o, from: fragment[0].i, to: fragment.at(-1)!.i }
+                  : { ...o, ab: undefined }
+              }
               edit={(v) => editSong(s, v)}
             />
           </aside>

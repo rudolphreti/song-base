@@ -1,5 +1,13 @@
 import { Context, start, getContext } from "tone";
-import { sequence, midi, Q, type Song, capacity, sum } from "./music";
+import {
+  sequence,
+  loopSequence,
+  midi,
+  Q,
+  type Song,
+  capacity,
+  sum,
+} from "./music";
 import { useStore, options } from "./settings";
 import { chordChanges, chordNotes } from "./chords";
 import { guitar, prepare, strike } from "./soundfont";
@@ -124,8 +132,9 @@ export type Cursor = {
   playing: boolean;
 };
 export function player(song: Song, update: (s: Cursor) => void) {
-  const { from, to } = options(song, useStore.getState());
-  const events = sequence(song, from, to);
+  const { from, to, ab } = options(song, useStore.getState());
+  const fragment = ab && loopSequence(song, ab);
+  const events = fragment ?? sequence(song, from, to);
   const changes = chordChanges(events);
   const total = events.at(-1)!.time + events.at(-1)!.n.ticks;
   let progress = 0,
@@ -137,7 +146,7 @@ export function player(song: Song, update: (s: Cursor) => void) {
     generation = 0,
     playing = false,
     beat = 0;
-  const meter = song.measures[from].meter;
+  const meter = song.measures[events[0].i].meter;
   const report = (index: number, count = 0) => {
     const key = [index, count, beat, playing].join("/");
     if (key !== last) {
@@ -184,12 +193,12 @@ export function player(song: Song, update: (s: Cursor) => void) {
     progress = position(progress, now - at, bpm, song.unit);
     at = now;
     if (progress >= total) {
-      if (!p.loop && !p.alone) {
+      if (!fragment && !p.loop && !p.alone) {
         stop();
         return;
       }
+      next = Math.max(0, next - Math.floor(progress / total) * total);
       progress %= total;
-      next = 0;
       firstTick = 0;
     }
     const idx = indexAt(progress);
@@ -201,10 +210,39 @@ export function player(song: Song, update: (s: Cursor) => void) {
     }
     const rate = (bpm * song.unit) / 60,
       end = progress + 0.09 * rate;
+    // Schedule across the seam before reaching B. At 400 BPM several
+    // passes of a short selection can fit inside the lookahead window.
+    schedule(next, end, now, rate, 0);
+    if (fragment)
+      for (let offset = total; offset < end; offset += total)
+        schedule(Math.max(0, next - offset), end - offset, now, rate, offset);
+    next = fragment ? end : Math.min(end, total);
+    beat = clicks.findLastIndex((c) => c.time <= progress);
+    report(
+      idx,
+      Math.max(
+        0,
+        Math.ceil(-progress / (capacity(meter) / pulses(meter, 1).length)),
+      ),
+    );
+    frame = requestAnimationFrame(step);
+  }
+  function schedule(
+    start: number,
+    end: number,
+    now: number,
+    rate: number,
+    offset: number,
+  ) {
+    if (start >= total || start >= end) return;
+    const p = useStore.getState();
+    const o = options(song, p);
+    const whenAt = (time: number) =>
+      now + Math.max(0, (offset + time - progress) / rate);
     for (const [j, e] of events.entries()) {
       if (e.time >= end) break;
-      if (e.time < next || p.alone) continue;
-      const when = Math.max(now, now + (e.time - progress) / rate);
+      if (e.time < start || p.alone) continue;
+      const when = whenAt(e.time);
       const change = changes.get(e.time);
       if (change)
         playChord(
@@ -217,7 +255,7 @@ export function player(song: Song, update: (s: Cursor) => void) {
         j &&
         events[j - 1].n.tie &&
         events[j - 1].i + 1 >= e.i &&
-        firstTick !== e.time
+        (offset !== 0 || firstTick !== e.time)
       )
         continue;
       let len = e.n.ticks;
@@ -228,25 +266,9 @@ export function player(song: Song, update: (s: Cursor) => void) {
     }
     for (const c of clicks) {
       if (c.time >= end) break;
-      if (c.time >= next && (c.time < 0 || p.click || p.alone))
-        tone(
-          c.accent ? 1320 : 820,
-          Math.max(now, now + (c.time - progress) / rate),
-          0.045,
-          p.clickVol,
-          2,
-        );
+      if (c.time >= start && (c.time < 0 || p.click || p.alone))
+        tone(c.accent ? 1320 : 820, whenAt(c.time), 0.045, p.clickVol, 2);
     }
-    next = end;
-    beat = clicks.findLastIndex((c) => c.time <= progress);
-    report(
-      idx,
-      Math.max(
-        0,
-        Math.ceil(-progress / (capacity(meter) / pulses(meter, 1).length)),
-      ),
-    );
-    frame = requestAnimationFrame(step);
   }
   async function play() {
     const g = ++generation;
@@ -266,18 +288,20 @@ export function player(song: Song, update: (s: Cursor) => void) {
         clicks.push({ time: t - a * capacity(meter), accent: t === 0 }),
       );
     for (const e of events)
-      if (!e.tick) {
+      if (!e.tick || e === events[0]) {
         const b = song.measures[e.i],
           offset = e.i === 0 ? capacity(b.meter) - sum(b) : 0;
         pulses(b.meter, p.division).forEach((t) => {
-          if (t >= offset && t - offset < sum(b))
-            clicks.push({ time: e.time + t - offset, accent: t === 0 });
+          const time = e.time + t - offset - e.tick;
+          if (time >= 0 && time < total && t >= offset && t - offset < sum(b))
+            clicks.push({ time, accent: t === 0 });
         });
       }
     step();
   }
   return {
     events,
+    fragment,
     play,
     stop,
     jump,

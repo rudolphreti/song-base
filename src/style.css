@@ -1352,3 +1352,53 @@ summary {
   fill: #17435b;
   cursor: pointer;
 }
+
+.navigation .loop-ab {
+  flex: none;
+  padding: 0 7px;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.navigation .loop-ab[aria-pressed="true"],
+.loop-picker span {
+  color: #fff;
+  background: #2555a4;
+}
+.loop-picker {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 54px;
+  background: #edf4ff;
+  color: #183e7a;
+  border-bottom: 1px solid #c1d5f7;
+  font-size: 15px;
+}
+.loop-picker strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.loop-picker span {
+  text-align: center;
+  width: 26px;
+  line-height: 26px;
+  border-radius: 6px;
+}
+.loop-band {
+  fill: #e6efff;
+  stroke: #6592d9;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .loop-picker {
+    height: 48px;
+  }
+  .navigation .loop-ab {
+    padding: 0 4px;
+  }
+}

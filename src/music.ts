@@ -262,6 +262,26 @@ export function sequence(s: Song, from = 0, to = s.measures.length - 1) {
   // Practising a selected range must never jump outside that range.
   if (s.daCapoAlFine && from === 0 && to === s.measures.length - 1)
     for (let i = 0; i < s.daCapoAlFine; i++) order.push(i);
+  return eventsFor(s, order);
+}
+
+// A–B follows the written notes once per pass, even across a repeat sign.
+export function loopSequence(s: Song, [a, b]: [string, string]) {
+  const written = eventsFor(
+    s,
+    s.measures.map((_, i) => i),
+  );
+  const first = written.findIndex((e) => e.n.id === a);
+  const last = written.findIndex((e) => e.n.id === b);
+  if (first < 0 || last < 0) return;
+  const start = Math.min(first, last);
+  const { time, k } = written[start];
+  return written
+    .slice(start, Math.max(first, last) + 1)
+    .map((e) => ({ ...e, time: e.time - time, k: e.k - k }));
+}
+
+function eventsFor(s: Song, order: number[]) {
   let time = 0;
   return order.flatMap((i, k) => {
     let tick = 0;

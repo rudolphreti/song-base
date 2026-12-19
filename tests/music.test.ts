@@ -3,6 +3,7 @@ import { describe, it, expect } from "vitest";
 import {
   schema,
   sequence,
+  loopSequence,
   lines,
   signature,
   midi,
@@ -164,6 +165,28 @@ it("pickup, tuplets, repeat endings and validation", () => {
   expect(loadSongs(JSON.stringify(s))).toEqual([s]);
   s.measures[1].notes.pop();
   expect(() => schema.parse(s)).toThrow();
+});
+it("A–B includes both endpoints and preserves beat positions inside bars", () => {
+  const loop = loopSequence(songs[0], ["m0n2", "m1n1"])!;
+  expect(loop.map(({ n, time, tick, k }) => [n.id, time, tick, k])).toEqual([
+    ["m0n2", 0, 2 * Q, 0],
+    ["m0n3", Q, 3 * Q, 0],
+    ["m1n0", 2 * Q, 0, 1],
+    ["m1n1", 3 * Q, Q, 1],
+  ]);
+  expect(loopSequence(songs[0], ["m1n1", "m0n2"])).toEqual(loop);
+  expect(loopSequence(songs[0], ["m1n1", "deleted"])).toBeUndefined();
+});
+it("A–B loops written notes and rests without taking repeat jumps", () => {
+  const s = readABC("X:1\nT:Test\nL:1/4\nM:4/4\nK:C\n|:CDEF|G2z2:|D4|");
+  const rest = s.measures[1].notes[1].id;
+  const last = s.measures[2].notes[0].id;
+  expect(loopSequence(s, [rest, last])?.map((e) => [e.n.id, e.time])).toEqual([
+    [rest, 0],
+    [last, 2 * Q],
+  ]);
+  expect(loopSequence(s, [last, last])?.[0].n.ticks).toBe(4 * Q);
+  expect(loopSequence(s, [last, last])).toHaveLength(1);
 });
 it("clock and tempo", () => {
   expect(schema.parse({ ...songs[0], tempo: 400 }).tempo).toBe(400);

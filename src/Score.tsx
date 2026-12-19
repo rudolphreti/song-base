@@ -30,6 +30,8 @@ type Props = {
   song: Song;
   o: Options;
   active?: string;
+  loopStart?: string;
+  loopEnd?: string;
   onNote?: (id: string) => void;
   print?: boolean;
   zoomChange?: (value: number) => void;
@@ -338,7 +340,9 @@ function draw(
           new StaveTie({ firstNote: sn }).setContext(ctx).draw();
         prev = sn;
         // A tie continues the same strike unless practice starts on this note.
-        const attack = !ended.has(n.id) || (!print && i === o.from && k === 0);
+        const attack =
+          !ended.has(n.id) ||
+          (!print && (o.ab ? n.id === o.ab[0] : i === o.from && k === 0));
         const words = attack ? captions.get(n.id)!.filter(Boolean) : [];
         words.forEach((v, a) => {
           const word = text(
@@ -374,6 +378,8 @@ export const Score = memo(function Score({
   song,
   o,
   active,
+  loopStart,
+  loopEnd,
   onNote,
   zoomChange,
   print = false,
@@ -391,6 +397,51 @@ export const Score = memo(function Score({
   useLayoutEffect(() => {
     draw(root.current!, song, JSON.parse(config), print, ratio, screen);
   }, [song, config, print, bars, en, highlight, chords, ratio, screen]);
+  // Keep the band behind the notation. It can span several systems and must
+  // follow reflow without replacing the SVG when the first note is picked.
+  useLayoutEffect(() => {
+    const el = root.current!;
+    el.querySelectorAll(".loop-band").forEach((band) => band.remove());
+    if (!loopStart || !loopEnd || print) return;
+    let inside = false;
+    for (const svg of el.querySelectorAll<SVGSVGElement>(".staff svg")) {
+      let left: SVGRectElement | undefined, right: SVGRectElement | undefined;
+      for (const hit of svg.querySelectorAll<SVGRectElement>(".hit")) {
+        if (hit.dataset.note === loopStart) inside = true;
+        if (inside) {
+          left ??= hit;
+          right = hit;
+        }
+        if (hit.dataset.note === loopEnd) inside = false;
+      }
+      if (!left || !right) continue;
+      const band = document.createElementNS(ns, "rect");
+      const box = svg.viewBox.baseVal;
+      const x = left.x.baseVal.value - 2;
+      band.setAttribute("x", String(x));
+      band.setAttribute(
+        "width",
+        String(right.x.baseVal.value + right.width.baseVal.value + 2 - x),
+      );
+      band.setAttribute("y", String(box.y + 2));
+      band.setAttribute("height", String(box.height - 4));
+      band.setAttribute("rx", "8");
+      band.classList.add("loop-band");
+      svg.prepend(band);
+    }
+  }, [
+    loopStart,
+    loopEnd,
+    song,
+    config,
+    print,
+    bars,
+    en,
+    highlight,
+    chords,
+    ratio,
+    screen,
+  ]);
   useZoom(
     root,
     zoomChange,

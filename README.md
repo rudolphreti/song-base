@@ -23,6 +23,8 @@ W czterech melodiach świątecznych przełącznik z gitarą pokazuje akordy i w�
 
 Spacja uruchamia i wstrzymuje odtwarzanie w widoku nut oraz na pełnym ekranie. Suwak i przyciski pozwalają ustawić tempo od 30 do 400 BPM.
 
+**Pętla A–B** pozwala ćwiczyć dowolny fragment. Wybierz A–B obok przycisku Stop, a potem kliknij lub dotknij pierwszej i ostatniej nuty. Niebieskie zaznaczenie od razu zagra w pętli, łącznie z obiema nutami i pauzami po drodze. Możesz wskazać tę samą nutę dwa razy. Stop wraca do początku fragmentu. Ponowne wybranie A–B usuwa zaznaczenie i przywraca poprzedni zakres taktów. Przeglądarka pamięta pętlę osobno dla każdej melodii.
+
 W tej samej przeglądarce aplikacja pamięta zakładkę, wyszukiwanie, filtry, układ i pozycję przewijania biblioteki. Dla każdej melodii zachowuje ostatnią nutę, tempo, tonację, powiększenie i zakres ćwiczenia. Po zamknięciu karty wracasz do otwartej partytury z wstrzymanym odtwarzaniem. Strzałka powrotu pozostawia aplikację w bibliotece. Przycisk Stop ustawia kursor na początku ćwiczenia. Zapamiętywanie ostatniej nuty możesz wyłączyć w Ustawienia → Ćwicz.
 
 Domyślnie usłyszysz MIDI Glockenspiel (General MIDI, program 10). Na liście nad nutami możesz wybrać także fortepian, marimbę lub wibrafon. Próbki działają offline. Źródło i licencję znajdziesz w [public/credits.txt](public/credits.txt).

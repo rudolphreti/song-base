@@ -787,3 +787,100 @@ test("Axel F shows the upper voice above the lower and plays through tied notes 
   expect(await attacksAt(page, "m0n2-tie")).toBe(3);
   expect(await attacksAt(page, "m0n3")).toBe(4);
 });
+
+test("A–B plays just the two selected notes repeatedly and remembers the selection", async ({
+  page,
+}) => {
+  await countSamples(page);
+  await page.goto("/");
+  await page.locator(".card").first().click();
+  const loop = page.locator(".loop-ab");
+  const notes = await page.locator(".hit").count();
+  await loop.click();
+  await page.locator('.hit[data-note="m0n3"]').click();
+  await expect(page.locator(".loop-band")).toHaveCount(1);
+  await page.locator('.hit[data-note="m1n0"]').click();
+  await expect(loop).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".play")).toHaveAttribute("title", "Pause");
+  expect(await attacksAt(page, "m1n0")).toBe(2);
+  expect(await attacksAt(page, "m0n3")).toBe(3);
+  expect(await attacksAt(page, "m1n0")).toBe(4);
+  await page.locator('[title="Stop"]').click();
+  await expect(page.locator(".hit.current")).toHaveAttribute(
+    "data-note",
+    "m0n3",
+  );
+  await page.reload();
+  await expect(page.locator(".play")).toHaveAttribute("title", "Abspielen");
+  await expect(loop).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".loop-band")).toHaveCount(1);
+  await page.keyboard.press("Space");
+  expect(await attacksAt(page, "m1n0")).toBe(2);
+  await page.keyboard.press("Space");
+  await page.locator('[title="Drucken"]').click();
+  await expect(page.locator(".paper .hit")).toHaveCount(notes);
+  await expect(page.locator(".paper .loop-band")).toHaveCount(0);
+});
+
+test.describe("touch A–B", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 780 } });
+  test("accepts either order across systems, reflows and clears", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.locator(".card").first().tap();
+    const loop = page.locator(".loop-ab");
+    await loop.tap();
+    await page.locator('.hit[data-note="m1n0"]').tap();
+    await page.locator(".loop-picker button").tap();
+    await expect(page.locator(".loop-band")).toHaveCount(0);
+    await loop.tap();
+    await page.locator('.hit[data-note="m1n0"]').tap();
+    await page.locator('.hit[data-note="m0n3"]').tap();
+    await expect(page.locator(".play")).toHaveAttribute("title", "Pause");
+    await page.locator('[title="Stop"]').tap();
+    await expect(page.locator(".hit.current")).toHaveAttribute(
+      "data-note",
+      "m0n3",
+    );
+    await expect(page.locator(".loop-band")).toHaveCount(2);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await expect(page.locator(".loop-band")).toHaveCount(1);
+    await loop.tap();
+    await expect(page.locator(".loop-band")).toHaveCount(0);
+    await page.reload();
+    await expect(loop).toHaveAttribute("aria-pressed", "false");
+  });
+});
+
+test("A–B temporarily overrides the selected bars", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".card").first().click();
+  const settings = page.locator('.navigation [title="Einstellungen"]');
+  const from = page.getByLabel("Von Takt");
+  const to = page.getByLabel("Bis Takt");
+  await settings.click();
+  await from.selectOption({ label: "5" });
+  await to.selectOption({ label: "6" });
+  await page.keyboard.press("Escape");
+  const loop = page.locator(".loop-ab");
+  await loop.click();
+  await page.locator('.hit[data-note="m0n2"]').click();
+  await page.locator('.hit[data-note="m2n1"]').click();
+  await settings.click();
+  await expect(
+    page.getByLabel("Abschnitt", { exact: true }).locator("option:checked"),
+  ).toContainText("A–B");
+  await expect(from).toHaveValue("0");
+  await expect(to).toHaveValue("2");
+  await page.keyboard.press("Escape");
+  await loop.click();
+  await page.locator('[title="Stop"]').click();
+  await expect(page.locator(".hit.current")).toHaveAttribute(
+    "data-note",
+    "m4n0",
+  );
+  await settings.click();
+  await expect(from).toHaveValue("4");
+  await expect(to).toHaveValue("5");
+});
