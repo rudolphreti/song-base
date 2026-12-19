@@ -20,7 +20,7 @@
 | 14 | He’s a Pirate | 110–125 | ręczna | do korekty | bazowa |
 | 15 | The Pink Panther | 126–130 | ręczna | do korekty | bazowa |
 | 16 | Axel F | 131–134 | ręczna | do korekty | bazowa |
-| 17 | Popcorn | 135–138 | ręczna | do korekty | bazowa |
+| 17 | Popcorn | 135–138 | ręczna | porównano | bazowa |
 | 18 | Oxo la Terre | 139–142 | ręczna | do korekty | bazowa |
 | 19 | Universal Theme | 143–145 | ręczna | do korekty | bazowa |
 
@@ -32,10 +32,11 @@ Wszystkie 19 transkrypcji jest wbudowanych w aplikację. Dokument źródłowy i 
 - Jingle Bells ma dwie części. Powroty do refrenu wykonuje się wyborem części lub pętli.
 - Hallo du! ma uproszczone dźwięki perkusyjne. Nie rozróżniamy klaśnięcia i uderzenia w uda. Oznaczenie Fine wymaga ręcznego zakończenia.
 - W Eine kleine Nachtmusik i Der Hölle Rache sprawdzić szczególnie szybkie grupy, znaki przygodne i oktawy. W He’s a Pirate obraz 115 kończy się niepełnym taktem. Nie uzupełniano go domyślną pauzą.
-- W The Pink Panther i Popcorn granice niektórych obrazów dzielą takt. W danych zachowano krótkie fragmenty, co wpływa na numerację i akcenty. W Axel F należy zweryfikować rytm synkop i dwudźwięków.
+- W Popcorn poprawiono cztery wystąpienia motywu A4–E4–C4–E4–A3 i połączono takty przecięte na granicach obrazów. Po przedtakcie jest 16 pełnych taktów 4/4.
+- W The Pink Panther granice niektórych obrazów dzielą takt. W danych zachowano krótkie fragmenty, co wpływa na numerację i akcenty. W Axel F należy zweryfikować rytm synkop i dwudźwięków.
 
 ## Kontrola składu
 
-Przejrzano 145 obrazów i porównano dane 19 melodii z ABC oraz transkrypcjami ręcznymi. Kontrola objęła 580 taktów i fragmentów oraz 2658 zdarzeń, łącznie z pauzami. Zgodność z transkrypcją roboczą nie przesądza o jej poprawności muzycznej. Pozostają wskazane powyżej niejednoznaczne fragmenty i ograniczenia wykonawcze.
+Przejrzano 145 obrazów i porównano dane 19 melodii z ABC oraz transkrypcjami ręcznymi. Kontrola objęła 577 taktów i fragmentów oraz 2658 zdarzeń, łącznie z pauzami. Zgodność z transkrypcją roboczą nie przesądza o jej poprawności muzycznej. Pozostają wskazane powyżej niejednoznaczne fragmenty i ograniczenia wykonawcze.
 
 W Adeste fideles obrazy 26–30 zawierają ćwierćnutowy przedtakt C, pięć wierszy po cztery takty i końcową półnutę C z kropką. Zachowano wysokości, rytm i granice fraz. Wyrównano kreski taktowe i oddzielono podpisy od dolnych linii dodanych. Testy sprawdzają układ na ekranie i w druku.

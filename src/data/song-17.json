@@ -24,9 +24,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -38,9 +38,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
@@ -59,9 +59,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -69,13 +69,13 @@
           "id": "m1n1",
           "pitches": [
             {
-              "step": 4,
+              "step": 2,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -83,13 +83,13 @@
           "id": "m1n2",
           "pitches": [
             {
-              "step": 2,
+              "step": 0,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -97,13 +97,13 @@
           "id": "m1n3",
           "pitches": [
             {
-              "step": 0,
+              "step": 2,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -111,13 +111,13 @@
           "id": "m1n4",
           "pitches": [
             {
-              "step": 2,
+              "step": -2,
               "alter": 0
             }
           ],
-          "ticks": 5040,
           "den": 4,
           "dots": 0,
+          "ticks": 5040,
           "tie": false,
           "percussion": false
         },
@@ -129,9 +129,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -143,9 +143,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
@@ -163,9 +163,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -173,13 +173,13 @@
           "id": "m2n1",
           "pitches": [
             {
-              "step": 4,
+              "step": 2,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -187,13 +187,13 @@
           "id": "m2n2",
           "pitches": [
             {
-              "step": 2,
+              "step": 0,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -201,13 +201,13 @@
           "id": "m2n3",
           "pitches": [
             {
-              "step": 0,
+              "step": 2,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -215,13 +215,13 @@
           "id": "m2n4",
           "pitches": [
             {
-              "step": 2,
+              "step": -2,
               "alter": 0
             }
           ],
-          "ticks": 5040,
           "den": 4,
           "dots": 0,
+          "ticks": 5040,
           "tie": false,
           "percussion": false
         },
@@ -233,9 +233,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -247,9 +247,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
@@ -267,9 +267,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -281,9 +281,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -295,9 +295,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -309,9 +309,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -323,9 +323,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -337,9 +337,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -351,9 +351,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -365,9 +365,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
@@ -385,9 +385,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -399,9 +399,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -413,9 +413,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -427,9 +427,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -441,14 +441,41 @@
               "alter": 0
             }
           ],
-          "ticks": 5040,
           "den": 4,
           "dots": 0,
+          "ticks": 5040,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m4n5",
+          "pitches": [
+            {
+              "step": 5,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m4n6",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
-      ],
-      "partial": true
+      ]
     },
     {
       "id": "m5",
@@ -462,9 +489,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -472,18 +499,87 @@
           "id": "m5n1",
           "pitches": [
             {
+              "step": 2,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m5n2",
+          "pitches": [
+            {
+              "step": 0,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m5n3",
+          "pitches": [
+            {
+              "step": 2,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m5n4",
+          "pitches": [
+            {
+              "step": -2,
+              "alter": 0
+            }
+          ],
+          "den": 4,
+          "dots": 0,
+          "ticks": 5040,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m5n5",
+          "pitches": [
+            {
+              "step": 5,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m5n6",
+          "pitches": [
+            {
               "step": 4,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
-      ],
-      "partial": true
+      ]
     },
     {
       "id": "m6",
@@ -497,9 +593,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -507,13 +603,13 @@
           "id": "m6n1",
           "pitches": [
             {
-              "step": 4,
+              "step": 2,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -521,13 +617,13 @@
           "id": "m6n2",
           "pitches": [
             {
-              "step": 2,
+              "step": 0,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -535,13 +631,13 @@
           "id": "m6n3",
           "pitches": [
             {
-              "step": 0,
+              "step": 2,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -549,13 +645,13 @@
           "id": "m6n4",
           "pitches": [
             {
-              "step": 2,
+              "step": -2,
               "alter": 0
             }
           ],
-          "ticks": 5040,
           "den": 4,
           "dots": 0,
+          "ticks": 5040,
           "tie": false,
           "percussion": false
         },
@@ -567,9 +663,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -577,13 +673,13 @@
           "id": "m6n6",
           "pitches": [
             {
-              "step": 4,
+              "step": 6,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
@@ -597,13 +693,13 @@
           "id": "m7n0",
           "pitches": [
             {
-              "step": 5,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -611,13 +707,13 @@
           "id": "m7n1",
           "pitches": [
             {
-              "step": 4,
+              "step": 6,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -625,13 +721,13 @@
           "id": "m7n2",
           "pitches": [
             {
-              "step": 2,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -639,13 +735,13 @@
           "id": "m7n3",
           "pitches": [
             {
-              "step": 0,
+              "step": 5,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -653,13 +749,13 @@
           "id": "m7n4",
           "pitches": [
             {
-              "step": 2,
+              "step": 6,
               "alter": 0
             }
           ],
-          "ticks": 5040,
-          "den": 4,
+          "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -671,9 +767,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -685,9 +781,23 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m7n7",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
@@ -701,13 +811,13 @@
           "id": "m8n0",
           "pitches": [
             {
-              "step": 7,
+              "step": 5,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -715,13 +825,13 @@
           "id": "m8n1",
           "pitches": [
             {
-              "step": 6,
+              "step": 4,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -729,13 +839,13 @@
           "id": "m8n2",
           "pitches": [
             {
-              "step": 7,
+              "step": 5,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -743,13 +853,13 @@
           "id": "m8n3",
           "pitches": [
             {
-              "step": 5,
+              "step": 6,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -757,13 +867,13 @@
           "id": "m8n4",
           "pitches": [
             {
-              "step": 6,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "den": 4,
           "dots": 0,
+          "ticks": 5040,
           "tie": false,
           "percussion": false
         },
@@ -771,13 +881,13 @@
           "id": "m8n5",
           "pitches": [
             {
-              "step": 5,
+              "step": 9,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -785,27 +895,13 @@
           "id": "m8n6",
           "pitches": [
             {
-              "step": 6,
+              "step": 8,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m8n7",
-          "pitches": [
-            {
-              "step": 4,
-              "alter": 0
-            }
-          ],
           "ticks": 2520,
-          "den": 8,
-          "dots": 0,
           "tie": false,
           "percussion": false
         }
@@ -819,13 +915,13 @@
           "id": "m9n0",
           "pitches": [
             {
-              "step": 5,
+              "step": 9,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -833,13 +929,13 @@
           "id": "m9n1",
           "pitches": [
             {
-              "step": 4,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -847,13 +943,13 @@
           "id": "m9n2",
           "pitches": [
             {
-              "step": 5,
+              "step": 4,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -861,13 +957,13 @@
           "id": "m9n3",
           "pitches": [
             {
-              "step": 6,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -875,18 +971,45 @@
           "id": "m9n4",
           "pitches": [
             {
-              "step": 7,
+              "step": 2,
               "alter": 0
             }
           ],
-          "ticks": 5040,
           "den": 4,
           "dots": 0,
+          "ticks": 5040,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m9n5",
+          "pitches": [
+            {
+              "step": 9,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m9n6",
+          "pitches": [
+            {
+              "step": 8,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
-      ],
-      "partial": true
+      ]
     },
     {
       "id": "m10",
@@ -900,9 +1023,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -910,18 +1033,87 @@
           "id": "m10n1",
           "pitches": [
             {
-              "step": 8,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m10n2",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m10n3",
+          "pitches": [
+            {
+              "step": 7,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m10n4",
+          "pitches": [
+            {
+              "step": 2,
+              "alter": 0
+            }
+          ],
+          "den": 4,
+          "dots": 0,
+          "ticks": 5040,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m10n5",
+          "pitches": [
+            {
+              "step": 9,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m10n6",
+          "pitches": [
+            {
+              "step": 10,
+              "alter": 1
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
-      ],
-      "partial": true
+      ]
     },
     {
       "id": "m11",
@@ -931,13 +1123,13 @@
           "id": "m11n0",
           "pitches": [
             {
-              "step": 9,
+              "step": 11,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -945,13 +1137,13 @@
           "id": "m11n1",
           "pitches": [
             {
-              "step": 7,
-              "alter": 0
+              "step": 10,
+              "alter": 1
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -959,13 +1151,13 @@
           "id": "m11n2",
           "pitches": [
             {
-              "step": 4,
+              "step": 11,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -973,13 +1165,13 @@
           "id": "m11n3",
           "pitches": [
             {
-              "step": 7,
+              "step": 9,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -987,13 +1179,13 @@
           "id": "m11n4",
           "pitches": [
             {
-              "step": 2,
-              "alter": 0
+              "step": 10,
+              "alter": 1
             }
           ],
-          "ticks": 5040,
-          "den": 4,
+          "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1005,9 +1197,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1015,13 +1207,27 @@
           "id": "m11n6",
           "pitches": [
             {
+              "step": 10,
+              "alter": 1
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m11n7",
+          "pitches": [
+            {
               "step": 8,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
@@ -1039,9 +1245,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1049,13 +1255,13 @@
           "id": "m12n1",
           "pitches": [
             {
-              "step": 7,
+              "step": 8,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1063,13 +1269,13 @@
           "id": "m12n2",
           "pitches": [
             {
-              "step": 4,
+              "step": 9,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1081,9 +1287,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1091,13 +1297,13 @@
           "id": "m12n4",
           "pitches": [
             {
-              "step": 2,
+              "step": 9,
               "alter": 0
             }
           ],
-          "ticks": 5040,
           "den": 4,
           "dots": 0,
+          "ticks": 5040,
           "tie": false,
           "percussion": false
         },
@@ -1109,9 +1315,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1119,13 +1325,13 @@
           "id": "m12n6",
           "pitches": [
             {
-              "step": 10,
-              "alter": 1
+              "step": 8,
+              "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
@@ -1139,13 +1345,13 @@
           "id": "m13n0",
           "pitches": [
             {
-              "step": 11,
+              "step": 9,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1153,13 +1359,13 @@
           "id": "m13n1",
           "pitches": [
             {
-              "step": 10,
-              "alter": 1
+              "step": 7,
+              "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1167,13 +1373,13 @@
           "id": "m13n2",
           "pitches": [
             {
-              "step": 11,
+              "step": 4,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1181,13 +1387,13 @@
           "id": "m13n3",
           "pitches": [
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1195,13 +1401,13 @@
           "id": "m13n4",
           "pitches": [
             {
-              "step": 10,
-              "alter": 1
+              "step": 2,
+              "alter": 0
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "den": 4,
           "dots": 0,
+          "ticks": 5040,
           "tie": false,
           "percussion": false
         },
@@ -1213,9 +1419,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1223,27 +1429,13 @@
           "id": "m13n6",
           "pitches": [
             {
-              "step": 10,
-              "alter": 1
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m13n7",
-          "pitches": [
-            {
               "step": 8,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
@@ -1261,9 +1453,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1271,13 +1463,13 @@
           "id": "m14n1",
           "pitches": [
             {
-              "step": 8,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1285,13 +1477,13 @@
           "id": "m14n2",
           "pitches": [
             {
-              "step": 9,
+              "step": 4,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1303,9 +1495,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1313,18 +1505,45 @@
           "id": "m14n4",
           "pitches": [
             {
+              "step": 2,
+              "alter": 0
+            }
+          ],
+          "den": 4,
+          "dots": 0,
+          "ticks": 5040,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m14n5",
+          "pitches": [
+            {
               "step": 9,
               "alter": 0
             }
           ],
-          "ticks": 5040,
-          "den": 4,
+          "den": 8,
           "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m14n6",
+          "pitches": [
+            {
+              "step": 10,
+              "alter": 1
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
-      ],
-      "partial": true
+      ]
     },
     {
       "id": "m15",
@@ -1334,13 +1553,13 @@
           "id": "m15n0",
           "pitches": [
             {
-              "step": 9,
+              "step": 11,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1348,18 +1567,101 @@
           "id": "m15n1",
           "pitches": [
             {
+              "step": 10,
+              "alter": 1
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m15n2",
+          "pitches": [
+            {
+              "step": 11,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m15n3",
+          "pitches": [
+            {
+              "step": 9,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m15n4",
+          "pitches": [
+            {
+              "step": 10,
+              "alter": 1
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m15n5",
+          "pitches": [
+            {
+              "step": 9,
+              "alter": 0
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m15n6",
+          "pitches": [
+            {
+              "step": 10,
+              "alter": 1
+            }
+          ],
+          "den": 8,
+          "dots": 0,
+          "ticks": 2520,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m15n7",
+          "pitches": [
+            {
               "step": 8,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         }
-      ],
-      "partial": true
+      ]
     },
     {
       "id": "m16",
@@ -1373,9 +1675,9 @@
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1383,13 +1685,13 @@
           "id": "m16n1",
           "pitches": [
             {
-              "step": 7,
+              "step": 8,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1397,13 +1699,13 @@
           "id": "m16n2",
           "pitches": [
             {
-              "step": 4,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1411,13 +1713,13 @@
           "id": "m16n3",
           "pitches": [
             {
-              "step": 7,
+              "step": 8,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1425,13 +1727,13 @@
           "id": "m16n4",
           "pitches": [
             {
-              "step": 2,
+              "step": 9,
               "alter": 0
             }
           ],
-          "ticks": 5040,
           "den": 4,
           "dots": 0,
+          "ticks": 5040,
           "tie": false,
           "percussion": false
         },
@@ -1439,13 +1741,13 @@
           "id": "m16n5",
           "pitches": [
             {
-              "step": 9,
+              "step": 5,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
+          "ticks": 2520,
           "tie": false,
           "percussion": false
         },
@@ -1453,339 +1755,13 @@
           "id": "m16n6",
           "pitches": [
             {
-              "step": 8,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        }
-      ]
-    },
-    {
-      "id": "m17",
-      "meter": "4/4",
-      "notes": [
-        {
-          "id": "m17n0",
-          "pitches": [
-            {
-              "step": 9,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m17n1",
-          "pitches": [
-            {
-              "step": 7,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m17n2",
-          "pitches": [
-            {
               "step": 4,
               "alter": 0
             }
           ],
-          "ticks": 2520,
           "den": 8,
           "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m17n3",
-          "pitches": [
-            {
-              "step": 7,
-              "alter": 0
-            }
-          ],
           "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m17n4",
-          "pitches": [
-            {
-              "step": 2,
-              "alter": 0
-            }
-          ],
-          "ticks": 5040,
-          "den": 4,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m17n5",
-          "pitches": [
-            {
-              "step": 9,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m17n6",
-          "pitches": [
-            {
-              "step": 10,
-              "alter": 1
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        }
-      ]
-    },
-    {
-      "id": "m18",
-      "meter": "4/4",
-      "notes": [
-        {
-          "id": "m18n0",
-          "pitches": [
-            {
-              "step": 11,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m18n1",
-          "pitches": [
-            {
-              "step": 10,
-              "alter": 1
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m18n2",
-          "pitches": [
-            {
-              "step": 11,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m18n3",
-          "pitches": [
-            {
-              "step": 9,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m18n4",
-          "pitches": [
-            {
-              "step": 10,
-              "alter": 1
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m18n5",
-          "pitches": [
-            {
-              "step": 9,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m18n6",
-          "pitches": [
-            {
-              "step": 10,
-              "alter": 1
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m18n7",
-          "pitches": [
-            {
-              "step": 8,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        }
-      ]
-    },
-    {
-      "id": "m19",
-      "meter": "4/4",
-      "notes": [
-        {
-          "id": "m19n0",
-          "pitches": [
-            {
-              "step": 9,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m19n1",
-          "pitches": [
-            {
-              "step": 8,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m19n2",
-          "pitches": [
-            {
-              "step": 7,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m19n3",
-          "pitches": [
-            {
-              "step": 8,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m19n4",
-          "pitches": [
-            {
-              "step": 9,
-              "alter": 0
-            }
-          ],
-          "ticks": 5040,
-          "den": 4,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m19n5",
-          "pitches": [
-            {
-              "step": 5,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
-          "tie": false,
-          "percussion": false
-        },
-        {
-          "id": "m19n6",
-          "pitches": [
-            {
-              "step": 4,
-              "alter": 0
-            }
-          ],
-          "ticks": 2520,
-          "den": 8,
-          "dots": 0,
           "tie": false,
           "percussion": false
         }
@@ -1803,21 +1779,21 @@
       "id": "p1",
       "from": 5,
       "section": "",
-      "motif": "B",
-      "related": "p0"
+      "motif": "B"
     },
     {
       "id": "p2",
-      "from": 10,
+      "from": 9,
       "section": "",
       "motif": "C",
-      "related": "p0"
+      "related": "p1"
     },
     {
       "id": "p3",
-      "from": 15,
+      "from": 13,
       "section": "",
-      "motif": "D"
+      "motif": "D",
+      "related": "p1"
     }
   ]
 }

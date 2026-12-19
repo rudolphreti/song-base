@@ -65,11 +65,23 @@ export type Settings = typeof base;
 export const useStore = create<Settings>()(
   persist(() => base, {
     name: "glockenspiel-v1",
-    version: 1,
-    migrate: (state) => {
+    version: 2,
+    migrate: (state, version) => {
       const saved = state as Settings;
+      // Three line breaks in the old Popcorn score split a single bar each.
+      const popcorn = saved.options?.["song-17"];
+      if (popcorn) {
+        const bar = (i: number) => i - Math.floor(i / 5);
+        saved.options["song-17"] = {
+          ...popcorn,
+          from: bar(popcorn.from),
+          to: bar(popcorn.to),
+          breaks: [...new Set((popcorn.breaks ?? []).map(bar))],
+        };
+      }
       // Only replace the previous factory preset. Retain custom instruments.
       if (
+        version === 0 &&
         saved.kind === 3 &&
         saved.low === 55 &&
         saved.bars.join() === instrument(3).join()

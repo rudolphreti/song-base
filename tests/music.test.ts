@@ -26,6 +26,18 @@ const songs = Object.values(
   import.meta.glob("../src/data/*.json", { eager: true, import: "default" }),
 ).map((v) => schema.parse(v));
 describe("repertoire", () => {
+  it("Popcorn keeps the pickup, low A and full bars across source lines", () => {
+    const s = songs.find((song) => song.id === "song-17")!;
+    expect(s.phrases.map((p) => p.from)).toEqual([0, 5, 9, 13]);
+    expect(s.measures.map(sum)).toEqual([Q, ...Array(16).fill(4 * Q)]);
+    for (const i of [1, 2, 5, 6]) {
+      const notes = s.measures[i].notes;
+      expect(notes.slice(0, 5).map((n) => midi(n.pitches[0]))).toEqual([
+        69, 64, 60, 64, 57,
+      ]);
+      expect(notes[4].ticks).toBe(Q);
+    }
+  });
   for (const s of songs)
     it(s.title, () => {
       expect(lines(s).flat()).toEqual(s.measures.map((_, i) => i));
