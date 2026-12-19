@@ -97,6 +97,20 @@ test("sizes", async ({ page: p }, info) => {
     await p.setViewportSize({ width, height });
     for (const view of ["library", "practice"]) {
       if (view === "practice") await p.locator(".card").first().click();
+      if (view === "practice") {
+        expect(
+          await p
+            .locator(".navigation")
+            .evaluate((e) => e.getBoundingClientRect().height),
+        ).toBeLessThanOrEqual(56);
+        await expect(p.locator("header")).toHaveCount(0);
+        if (width === 390) {
+          await p.locator(".more").click();
+          await expect(p.locator(".voice")).toBeVisible();
+          await p.keyboard.press("Escape");
+          await expect(p.locator(".voice")).toBeHidden();
+        }
+      }
       await p.screenshot({ path: info.outputPath(view + width + ".png") });
       expect
         .soft(
@@ -125,17 +139,17 @@ test("teacher, note selection, fitting, transposition, local storage, partial pr
   await expect(p.locator(".hit.current")).toHaveAttribute("data-note", "m0n3");
   await p.locator('[title="Ustawienia"]').click();
   const key = p.locator("details").filter({ hasText: "Tonacja" }).first();
-  await key.locator("summary").click();
+  await key.locator(":scope > summary").click();
   await key.locator("select").first().selectOption("2");
   await expect(p.locator(".staff text[data-note]").first()).toHaveText("Fis");
   await key.locator("button.primary").click();
   await expect(p.locator(".staff text[data-note]").first()).toHaveText("E");
   await p.locator("aside .icon").first().click();
   await p.locator('[title="Drukuj"]').click();
-  const part = p.locator("details").filter({ hasText: "Ćwicz" });
-  await part.locator("summary").click();
-  await part.locator("select").nth(1).selectOption("1");
-  await part.locator("select").nth(2).selectOption("2");
+  await expect(p.getByText("Ćwicz", { exact: true })).toHaveCount(0);
+  const part = p.locator("details").filter({ hasText: "Zakres wydruku" });
+  await part.locator("select").nth(2).selectOption("1");
+  await part.locator("select").nth(3).selectOption("2");
   await expect(p.locator(".paper .hit")).toHaveCount(8);
   await expect(p.locator(".paper svg")).toHaveCount(1);
 });
@@ -218,7 +232,7 @@ test("GM samples, scrolling, Ctrl+wheel, pinch and fullscreen controls", async (
   await expect(p.locator("body")).toHaveAttribute("data-sample", /\d+/);
   await p.locator(".play").click();
   await voice.selectOption({ label: "Marimba" });
-  await p.setViewportSize({ width: 1280, height: 580 });
+  await p.setViewportSize({ width: 1280, height: 435 });
   const rows = p.locator(".score .staff");
   const groups = () =>
     rows.evaluateAll((els) => els.map((e) => e.getAttribute("data-measures")));
@@ -269,4 +283,33 @@ test("GM samples, scrolling, Ctrl+wheel, pinch and fullscreen controls", async (
   expect(await groups()).toEqual(mobile);
   await expect(p.locator(".navigation")).toBeVisible();
   await expect(p.locator(".navigation")).toBeHidden();
+});
+test("instrument range, inner missing bar and playable keys", async ({
+  page: p,
+}) => {
+  await p.goto("/");
+  await p.locator(".card").filter({ hasText: "Adeste" }).click();
+  const status = p.locator(".compat");
+  await expect(status).toHaveText("g–g²");
+  await status.click();
+  const panel = p.locator(".key-panel");
+  await expect(panel.locator(".comparison")).toContainText("Spielbar");
+  await expect(panel.locator(".comparison")).toContainText("g–g¹");
+  await expect(panel.getByRole("button", { name: /^[+-]?\d+$/ })).toHaveCount(
+    0,
+  );
+  await panel.locator(".bar-editor summary").click();
+  await panel
+    .locator(".bar-editor")
+    .getByRole("button", { name: "c¹", exact: true })
+    .click();
+  await expect(panel.locator(".comparison.warning")).toContainText("c¹");
+  await expect(status).toHaveClass(/warning/);
+  await panel.locator(".primary").click();
+  await expect(status).not.toHaveClass(/warning/);
+  await panel.locator(".restore").click();
+  await expect(status).toHaveClass(/warning/);
+  await p.reload();
+  await p.locator(".card").filter({ hasText: "Adeste" }).click();
+  await expect(status).toHaveClass(/warning/);
 });

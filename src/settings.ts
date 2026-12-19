@@ -38,9 +38,9 @@ export const base = {
   recent: [] as string[],
   songs: [] as Song[],
   options: {} as Partial<Record<string, Options>>,
-  kind: 3,
+  kind: 2,
   low: 55,
-  bars: instrument(3),
+  bars: instrument(2),
   oct: 0,
   follow: true,
   keys: false,
@@ -61,7 +61,21 @@ export const base = {
 };
 export type Settings = typeof base;
 export const useStore = create<Settings>()(
-  persist(() => base, { name: "glockenspiel-v1" }),
+  persist(() => base, {
+    name: "glockenspiel-v1",
+    version: 1,
+    migrate: (state) => {
+      const saved = state as Settings;
+      // Only replace the previous factory preset. Retain custom instruments.
+      if (
+        saved.kind === 3 &&
+        saved.low === 55 &&
+        saved.bars.join() === instrument(3).join()
+      )
+        return { ...saved, kind: 2, bars: instrument(2) };
+      return saved;
+    },
+  }),
 );
 export const set = useStore.setState;
 export function options(s: Song, p: Settings): Options {

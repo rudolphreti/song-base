@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  Ellipsis,
+  TriangleAlert,
   BookOpen,
   Heart,
   History,
@@ -171,6 +173,14 @@ function Badge({ level }: { level: number }) {
 }
 const toneName = (n: number, en: boolean) =>
   label(chromatic(n), 3, "C", [], en);
+const pitchName = (n: number, en: boolean) =>
+  label(chromatic(n), 2, "C", [], en);
+function pitchRange(ns: number[], en: boolean) {
+  if (!ns.length) return "—";
+  const low = pitchName(ns[0], en),
+    high = pitchName(ns[ns.length - 1], en);
+  return low === high ? low : low + "–" + high;
+}
 function keyName(key: string, en: boolean, t: ReturnType<typeof translate>) {
   const k = key.replace(/m$/, "");
   return (
@@ -518,16 +528,19 @@ type PanelProps = {
   o: Options;
   edit: (v: Partial<Options>) => void;
   print?: boolean;
+  showRange?: boolean;
 };
-function Panel({ s, o, edit, print }: PanelProps) {
+function Panel({ s, o, edit, print, showRange }: PanelProps) {
   const p = useStore(),
     t = useT(),
     a = analyze(s),
     count = s.measures.length;
-  const playable = fits(a.tones, p.bars),
-    missing = a.tones
-      .map((n) => n + o.shift)
-      .filter((n) => !p.bars.includes(n));
+  const written = a.tones.map((n) => n + o.shift);
+  const missing = written.filter((n) => !p.bars.includes(n));
+  const playable = fits(a.tones, p.bars).filter(
+    (v, i, all) => all.findIndex((d) => mod(d) === mod(v)) === i,
+  );
+  const status = t(missing.length ? "incompatible" : "playable");
   const tones = (
     ns: number[],
     active: number[],
@@ -540,7 +553,7 @@ function Panel({ s, o, edit, print }: PanelProps) {
           aria-pressed={active.includes(n)}
           onClick={() => action(n)}
         >
-          {toneName(n, p.en)}
+          {pitchName(n, p.en)}
         </button>
       ))}
     </div>
@@ -554,7 +567,30 @@ function Panel({ s, o, edit, print }: PanelProps) {
     k: "above" | "numbers" | "motif" | "title" | "composer" | "color",
     text: Word = k,
   ) => <Switch title={t(text)} value={o[k]} change={(v) => edit({ [k]: v })} />;
-  const soundLabels = range(73, 36).map((n) => toneName(n, p.en));
+  const soundLabels = range(73, 36).map((n) => pitchName(n, p.en));
+  const bounds = (
+    <>
+      {" "}
+      <Choice
+        title={t("from")}
+        value={o.from}
+        items={range(count, 1)}
+        change={(from) => edit({ from, to: Math.max(from, o.to) })}
+      />
+      <Choice
+        title={t("to")}
+        value={o.to}
+        items={range(count, 1)}
+        change={(to) => edit({ to, from: Math.min(to, o.from) })}
+      />
+      {(o.from > 0 || o.to < count - 1) && (
+        <button onClick={() => edit({ from: 0, to: count - 1 })}>
+          <RotateCcw />
+          {t("all")}
+        </button>
+      )}
+    </>
+  );
   return (
     <div className="panel">
       {print && (
@@ -582,141 +618,160 @@ function Panel({ s, o, edit, print }: PanelProps) {
           {flag("title", "heading")}
           {flag("composer")}
           {flag("color")}
+          <h3>{t("printRange")}</h3>
+          {bounds}
         </details>
       )}
-      <details open={!print}>
-        <summary>{t("practice")}</summary>
+      {!print && (
+        <details open={!showRange}>
+          <summary>{t("practice")}</summary>
+          <Choice
+            title={t("part")}
+            items={[
+              t("all"),
+              ...sections,
+              ...s.phrases.map(
+                (f, i) => t("phrase") + " " + (i + 1) + " · " + (f.from + 1),
+              ),
+            ]}
+            value={(() => {
+              if (!o.from && o.to === count - 1) return 0;
+              const idx = s.phrases.findIndex((f) => f.from === o.from);
+              if (idx < 0) return 0;
+              if ((s.phrases[idx + 1]?.from ?? count) - 1 === o.to)
+                return sections.length + 1 + idx;
+              return sections.indexOf(s.phrases[idx].section) + 1;
+            })()}
+            change={(i) => {
+              if (!i) edit({ from: 0, to: count - 1 });
+              else if (i <= sections.length) {
+                const match = (f: Song["phrases"][number]) =>
+                  f.section === sections[i - 1];
+                rangeEdit(
+                  s.phrases.findIndex(match),
+                  s.phrases.findLastIndex(match) + 1,
+                );
+              } else rangeEdit(i - 1 - sections.length, i - sections.length);
+            }}
+          />
+          {bounds}
+          {!print && (
+            <>
+              <Switch
+                title={t("follow")}
+                value={p.follow}
+                change={(follow) => set({ follow })}
+              />
+              <Switch
+                title={t("highlight")}
+                value={p.highlight}
+                change={(highlight) => set({ highlight })}
+              />
+            </>
+          )}
+        </details>
+      )}
+      <details open={showRange} className="key-panel">
+        <summary>{t("key")}</summary>
         <Choice
-          title={t("part")}
-          items={[
-            t("all"),
-            ...sections,
-            ...s.phrases.map(
-              (f, i) => t("phrase") + " " + (i + 1) + " · " + (f.from + 1),
-            ),
-          ]}
-          value={(() => {
-            if (!o.from && o.to === count - 1) return 0;
-            const idx = s.phrases.findIndex((f) => f.from === o.from);
-            if (idx < 0) return 0;
-            if ((s.phrases[idx + 1]?.from ?? count) - 1 === o.to)
-              return sections.length + 1 + idx;
-            return sections.indexOf(s.phrases[idx].section) + 1;
-          })()}
-          change={(i) => {
-            if (!i) edit({ from: 0, to: count - 1 });
-            else if (i <= sections.length) {
-              const match = (f: Song["phrases"][number]) =>
-                f.section === sections[i - 1];
-              rangeEdit(
-                s.phrases.findIndex(match),
-                s.phrases.findLastIndex(match) + 1,
-              );
-            } else rangeEdit(i - 1 - sections.length, i - sections.length);
+          title={t("key")}
+          items={range(12).map((k) =>
+            keyName(keyAt(s.key, k - tonic(s.key)), p.en, t),
+          )}
+          value={mod(tonic(s.key) + o.shift)}
+          change={(v) => {
+            let shift =
+              playable.find((d) => mod(tonic(s.key) + d) === v) ??
+              o.shift + mod(v - tonic(s.key) - o.shift + 6) - 6;
+            if (a.low + shift < 36) shift += 12;
+            if (a.high + shift > 108) shift -= 12;
+            edit({ shift });
           }}
         />
-        <Choice
-          title={t("from")}
-          value={o.from}
-          items={range(count, 1)}
-          change={(from) => edit({ from, to: Math.max(from, o.to) })}
-        />
-        <Choice
-          title={t("to")}
-          value={o.to}
-          items={range(count, 1)}
-          change={(to) => edit({ to, from: Math.min(to, o.from) })}
-        />
-        {(o.from > 0 || o.to < count - 1) && (
-          <button onClick={() => edit({ from: 0, to: count - 1 })}>
-            <RotateCcw />
-            {t("all")}
-          </button>
-        )}
-        {!print && (
+        <button className="restore" onClick={() => edit({ shift: 0 })}>
+          <RotateCcw />
+          {t("reset")} · {keyName(s.key, p.en, t)}
+        </button>
+        <div
+          className={"comparison" + (missing.length ? " warning" : "")}
+          role="status"
+        >
+          <strong>
+            {missing.length ? <TriangleAlert /> : <Check />}
+            {status}
+          </strong>
+          <p>
+            {t("scoreRange")} <b>{pitchRange(written, p.en)}</b>
+          </p>
+          <p>
+            {t("instrument")}{" "}
+            <b>{p.bars.length ? pitchRange(p.bars, p.en) : t("emptyBars")}</b>
+          </p>
+          {!!missing.length && (
+            <div>{missing.map((n) => pitchName(n, p.en)).join(", ")}</div>
+          )}
+        </div>
+        {playable.length ? (
           <>
-            <Switch
-              title={t("follow")}
-              value={p.follow}
-              change={(follow) => set({ follow })}
-            />
-            <Switch
-              title={t("highlight")}
-              value={p.highlight}
-              change={(highlight) => set({ highlight })}
-            />
+            <button
+              className="primary"
+              onClick={() => edit({ shift: playable[0] })}
+            >
+              {t("best")}
+            </button>
+            <p>{t("match")}</p>
+            <div className="tones">
+              {playable.map((v) => (
+                <button
+                  key={v}
+                  aria-pressed={v === o.shift}
+                  onClick={() => edit({ shift: v })}
+                >
+                  {keyName(keyAt(s.key, v), p.en, t)}
+                </button>
+              ))}
+            </div>
           </>
+        ) : (
+          t("none")
         )}
+        <Choice
+          title={t("instrument")}
+          items={t("types").split(",")}
+          value={p.kind}
+          change={(kind) =>
+            set({
+              kind,
+              low: kind === 3 ? Math.min(73, p.low) : p.low,
+              bars:
+                kind === 4
+                  ? p.bars
+                  : instrument(kind, kind === 3 ? Math.min(73, p.low) : p.low),
+            })
+          }
+        />
+        {(p.kind === 3 || p.kind === 2) && (
+          <Choice
+            title={t("low")}
+            items={soundLabels.slice(0, p.kind === 2 ? 49 : 38)}
+            value={p.low - 36}
+            change={(i) =>
+              set({ low: i + 36, bars: instrument(p.kind, i + 36) })
+            }
+          />
+        )}
+        <details className="bar-editor">
+          <summary>{t("barEditor")}</summary>
+          {tones(p.kind === 4 ? range(73, 36) : p.bars, p.bars, (n) =>
+            set({
+              kind: 4,
+              bars: toggle(p.bars, n).sort((a, b) => a - b),
+            }),
+          )}
+        </details>
       </details>
       {(p.teacher || print) && (
         <>
-          <details>
-            <summary>{t("key")}</summary>
-            <Choice
-              title={t("key")}
-              items={range(12).map((k) =>
-                keyName(keyAt(s.key, k - tonic(s.key)), p.en, t),
-              )}
-              value={mod(tonic(s.key) + o.shift)}
-              change={(v) => {
-                let shift = o.shift + mod(v - tonic(s.key) - o.shift + 6) - 6;
-                if (a.low + shift < 36) shift += 12;
-                if (a.high + shift > 108) shift -= 12;
-                edit({ shift });
-              }}
-            />
-            <div className="actions">
-              {[-12, -1, 1, 12].map((n) => (
-                <button
-                  className="outline"
-                  key={n}
-                  disabled={
-                    a.low + o.shift + n < 36 || a.high + o.shift + n > 108
-                  }
-                  onClick={() => edit({ shift: o.shift + n })}
-                >
-                  {n > 0 ? "+" : ""}
-                  {n}
-                </button>
-              ))}
-              <Icon
-                title={t("reset")}
-                icon={RotateCcw}
-                action={() => edit({ shift: 0 })}
-              />
-            </div>
-            <p>
-              {t("range")} · {toneName(a.low + o.shift, p.en)} –{" "}
-              {toneName(a.high + o.shift, p.en)}
-            </p>
-            {!!missing.length && (
-              <p role="alert">
-                {t("missing")} ·{" "}
-                {missing.map((n) => toneName(n, p.en)).join(", ")}
-              </p>
-            )}
-            {playable.length ? (
-              <>
-                <button
-                  className="primary"
-                  onClick={() => edit({ shift: playable[0] })}
-                >
-                  {t("best")}
-                </button>
-                <p>{t("match")}</p>
-                <div className="tones">
-                  {playable.map((v) => (
-                    <button key={v} onClick={() => edit({ shift: v })}>
-                      {keyName(keyAt(s.key, v), p.en, t)} ({v > 0 ? "+" : ""}
-                      {v})
-                    </button>
-                  ))}
-                </div>
-              </>
-            ) : (
-              t("none")
-            )}
-          </details>
           <details>
             <summary>{t("mode")}</summary>
             <Choice
@@ -864,38 +919,11 @@ function Panel({ s, o, edit, print }: PanelProps) {
             {p.teacher && (
               <>
                 <Choice
-                  title={t("instrument")}
-                  items={t("types").split(",")}
-                  value={p.kind}
-                  change={(kind) =>
-                    set({
-                      kind,
-                      bars: kind === 4 ? p.bars : instrument(kind, p.low),
-                    })
-                  }
-                />
-                {(p.kind === 3 || p.kind === 2) && (
-                  <Choice
-                    title={t("low")}
-                    items={soundLabels.slice(0, 38)}
-                    value={p.low - 36}
-                    change={(i) =>
-                      set({ low: i + 36, bars: instrument(p.kind, i + 36) })
-                    }
-                  />
-                )}
-                <Choice
                   title={t("oct")}
                   items={[-2, -1, 0, 1, 2]}
                   value={p.oct + 2}
                   change={(i) => set({ oct: i - 2 })}
                 />
-                {tones(p.kind === 4 ? range(73, 36) : p.bars, p.bars, (n) =>
-                  set({
-                    kind: 4,
-                    bars: toggle(p.bars, n).sort((a, b) => a - b),
-                  }),
-                )}
               </>
             )}
           </details>
@@ -980,7 +1008,8 @@ function Practice({
   const p = useStore(),
     t = useT(),
     o = options(s, p),
-    [side, D] = useState(false),
+    [side, D] = useState<false | true | "range">(false),
+    [more, setMore] = useState(false),
     [full, F] = useState(false);
   const [cursor, U] = useState({ index: 0, beat: 0, playing: false, count: 0 });
   const engine = useMemo(() => player(s, U), [s, o.from, o.to, p.division]);
@@ -1007,6 +1036,7 @@ function Practice({
     wake(false);
   }
   async function toggleFull() {
+    setMore(false);
     if (full) {
       leave();
       return;
@@ -1025,10 +1055,17 @@ function Practice({
       wake(false);
     }
     function keys(e: KeyboardEvent) {
+      if (e.key === "Escape" && more) {
+        setMore(false);
+        return;
+      }
+      if (e.key === "Escape" && side) {
+        D(false);
+        return;
+      }
       if (!full) return;
       if (e.key === "Escape") {
-        if (side) D(false);
-        else leave();
+        leave();
       }
       if (e.key === "Tab") reveal();
       if (
@@ -1053,7 +1090,7 @@ function Practice({
       document.removeEventListener("fullscreenchange", sync);
       document.removeEventListener("keydown", keys);
     };
-  }, [full, side, cursor.playing, engine]);
+  }, [full, side, more, cursor.playing, engine]);
   useEffect(() => () => clearTimeout(idle.current), []);
   const e = engine.events[cursor.index] ?? engine.events[0],
     tones = analyze(s).tones.map((n) => n + o.shift);
@@ -1062,18 +1099,44 @@ function Practice({
   const star = p.stars.includes(s.id);
   const playing = cursor.playing;
   const currentTones = e.n.pitches.map((q) => midi(q) + o.shift);
+  const [compact, setCompact] = useState(
+    () => matchMedia("(max-width: 470px)").matches,
+  );
+  useEffect(() => {
+    const query = matchMedia("(max-width: 470px)");
+    const resize = () => setCompact(query.matches);
+    query.addEventListener("change", resize);
+    return () => query.removeEventListener("change", resize);
+  }, []);
+  const previous = (
+    <Icon
+      icon={SkipBack}
+      title={t("prev")}
+      action={() => engine.jump(cursor.index - 1)}
+    />
+  );
+  const next = (
+    <Icon
+      icon={SkipForward}
+      title={t("next")}
+      action={() => engine.jump(cursor.index + 1)}
+    />
+  );
   const notFound = tones.filter((n) => !p.bars.includes(n));
   return (
     <main
       className={
         "wrap practice" +
         (full ? " presentation" : "") +
-        (awake || side ? " awake" : "")
+        (awake || side || more ? " awake" : "")
       }
       onPointerMove={(e) => {
         if (e.pointerType === "mouse" && !e.buttons) reveal();
       }}
-      onPointerDown={reveal}
+      onPointerDown={(e) => {
+        reveal();
+        if (!(e.target as Element).closest(".extras,.more")) setMore(false);
+      }}
     >
       <div className="navigation">
         <div className="heading">
@@ -1086,119 +1149,153 @@ function Practice({
               back();
             }}
           />
-          <div className="song">
+          <div className="song" title={s.title}>
             <h2>{s.title}</h2>
             <span>
               {keyName(keyAt(s.key, o.shift), p.en, t)} ·{" "}
               {s.measures[e.i].meter} · {t("bar")} {e.i + 1}/{s.measures.length}
             </span>
           </div>
-          <div className="actions">
-            <div className="voice">
-              <Voice />
+          <button
+            className={"compat" + (notFound.length ? " warning" : "")}
+            title={
+              t(notFound.length ? "incompatible" : "playable") +
+              " · " +
+              pitchRange(p.bars, p.en)
+            }
+            aria-label={
+              t(notFound.length ? "incompatible" : "playable") +
+              " · " +
+              pitchRange(p.bars, p.en)
+            }
+            onClick={() => D("range")}
+          >
+            {notFound.length ? <TriangleAlert /> : <Check />}
+            <span>
+              {p.bars.length ? pitchRange(p.bars, p.en) : t("emptyBars")}
+            </span>
+          </button>
+          <div className="controls">
+            <div>
+              {!compact && previous}{" "}
+              <Icon
+                style="primary play"
+                icon={playing ? Pause : Play}
+                title={t(playing ? "pause" : "play")}
+                action={() => (playing ? engine.stop(false) : engine.play())}
+              />
+              {!compact && next}{" "}
+              <Icon icon={Square} title="Stop" action={() => engine.stop()} />
             </div>
-            <button
-              className="fit"
-              title={t("fitScore")}
-              aria-label={t("fitScore")}
-              onClick={() => editSong(s, { zoom: 100 })}
-            >
-              <Scan />
-              {o.zoom}%
-            </button>
-            <Icon
-              icon={Heart}
-              title={t("fav")}
-              on={star}
-              action={() => set({ stars: toggle(p.stars, s.id) })}
-            />
-            <Icon
-              title={t("print")}
-              icon={Printer}
-              action={() => {
-                leave();
-                print();
-              }}
-            />
-            <Icon
-              icon={full ? Minimize : Maximize}
-              title={t("full")}
-              action={toggleFull}
-            />
-            <Icon
-              title={t("settings")}
-              icon={Settings2}
-              on={side}
-              action={() => D(!side)}
-            />
           </div>
-        </div>
-        <div className="controls">
-          <div>
-            <Icon
-              icon={SkipBack}
-              title={t("prev")}
-              action={() => engine.jump(cursor.index - 1)}
-            />
-            <Icon
-              style="primary play"
-              icon={playing ? Pause : Play}
-              title={t(playing ? "pause" : "play")}
-              action={() => (playing ? engine.stop(false) : engine.play())}
-            />
-            <Icon
-              icon={SkipForward}
-              title={t("next")}
-              action={() => engine.jump(cursor.index + 1)}
-            />
-            <Icon icon={Square} title="Stop" action={() => engine.stop()} />
+          <button
+            className="more icon"
+            aria-label={t("more")}
+            aria-expanded={more}
+            onClick={() => setMore(!more)}
+          >
+            <Ellipsis />
+          </button>
+          <div className={"extras" + (more ? " expanded" : "")}>
+            <div className="controls">
+              <div className="speed">
+                <Icon
+                  title="−5"
+                  icon={Minus}
+                  action={() => tempo(o.tempo - 5)}
+                />
+                <button title={t("reset")} onClick={() => tempo(s.tempo)}>
+                  {o.tempo} BPM
+                </button>
+                <Icon
+                  title="+5"
+                  icon={Plus}
+                  action={() => tempo(o.tempo + 5)}
+                />
+                <input
+                  aria-label={t("tempo")}
+                  type="range"
+                  min="30"
+                  max="240"
+                  value={o.tempo}
+                  onChange={(e) => tempo(+e.target.value)}
+                />
+              </div>
+              <div>
+                {compact && (
+                  <>
+                    {previous}
+                    {next}
+                  </>
+                )}
+                <Icon
+                  icon={Repeat}
+                  title={t("loop")}
+                  on={p.loop}
+                  action={() => set({ loop: !p.loop })}
+                />
+                <Icon
+                  icon={Metronome}
+                  title={t("metro")}
+                  style={
+                    playing && (p.click || p.alone) && cursor.beat % 2
+                      ? "pulse"
+                      : ""
+                  }
+                  on={p.click || p.alone}
+                  action={() =>
+                    set({ click: !(p.click || p.alone), alone: false })
+                  }
+                />
+                <Icon
+                  icon={Piano}
+                  title={t("instrument")}
+                  on={p.keys}
+                  action={() => set({ keys: !p.keys })}
+                />
+              </div>
+            </div>
+            <div className="actions">
+              <div className="voice">
+                <Voice />
+              </div>
+              <button
+                className="fit"
+                title={t("fitScore")}
+                aria-label={t("fitScore")}
+                onClick={() => editSong(s, { zoom: 100 })}
+              >
+                <Scan />
+                {o.zoom}%
+              </button>
+              <Icon
+                icon={Heart}
+                title={t("fav")}
+                on={star}
+                action={() => set({ stars: toggle(p.stars, s.id) })}
+              />
+              <Icon
+                title={t("print")}
+                icon={Printer}
+                action={() => {
+                  leave();
+                  print();
+                }}
+              />
+            </div>
           </div>
-          <div className="speed">
-            <Icon title="−5" icon={Minus} action={() => tempo(o.tempo - 5)} />
-            <button title={t("reset")} onClick={() => tempo(s.tempo)}>
-              {o.tempo} BPM
-            </button>
-            <Icon title="+5" icon={Plus} action={() => tempo(o.tempo + 5)} />
-            <input
-              aria-label={t("tempo")}
-              type="range"
-              min="30"
-              max="240"
-              value={o.tempo}
-              onChange={(e) => tempo(+e.target.value)}
-            />
-          </div>
-          <div>
-            <Icon
-              icon={Repeat}
-              title={t("loop")}
-              on={p.loop}
-              action={() => set({ loop: !p.loop })}
-            />
-            <Icon
-              icon={Metronome}
-              title={t("metro")}
-              style={
-                playing && (p.click || p.alone) && cursor.beat % 2
-                  ? "pulse"
-                  : ""
-              }
-              on={p.click || p.alone}
-              action={() => set({ click: !(p.click || p.alone), alone: false })}
-            />
-            <Icon
-              icon={Piano}
-              title={t("instrument")}
-              on={p.keys}
-              action={() => set({ keys: !p.keys })}
-            />
-          </div>
-        </div>
-        {p.teacher && !!notFound.length && (
-          <p role="alert">
-            {t("missing")} · {notFound.map((n) => toneName(n, p.en)).join(", ")}
-          </p>
-        )}
+          <Icon
+            icon={full ? Minimize : Maximize}
+            title={t("full")}
+            action={toggleFull}
+          />
+          <Icon
+            title={t("settings")}
+            icon={Settings2}
+            on={!!side}
+            action={() => D(!side)}
+          />
+        </div>{" "}
       </div>
       <div className="sheet">
         <Score
@@ -1230,7 +1327,12 @@ function Practice({
               <h2>{t("settings")}</h2>
               <Icon title={t("close")} icon={X} action={() => D(false)} />
             </div>
-            <Panel s={s} o={o} edit={(v) => editSong(s, v)} />
+            <Panel
+              showRange={side === "range"}
+              s={s}
+              o={o}
+              edit={(v) => editSong(s, v)}
+            />
           </aside>
         </>
       )}
@@ -1242,6 +1344,13 @@ function PrintView({ songs, back }: { songs: Song[]; back: () => void }) {
     t = useT(),
     [i, I] = useState(0),
     s = songs[i];
+  const [ranges, setRanges] = useState<
+    Record<string, { from: number; to: number }>
+  >({});
+  const printOptions = (song: Song) => ({
+    ...options(song, p),
+    ...(ranges[song.id] ?? { from: 0, to: song.measures.length - 1 }),
+  });
   const landscape =
     p.orientation === 2 ||
     (!p.orientation &&
@@ -1274,11 +1383,20 @@ function PrintView({ songs, back }: { songs: Song[]; back: () => void }) {
             value={i}
             change={I}
           />
-          <Panel print s={s} o={options(s, p)} edit={(v) => editSong(s, v)} />
+          <Panel
+            print
+            s={s}
+            o={printOptions(s)}
+            edit={(v) => {
+              if (v.from !== undefined && v.to !== undefined)
+                setRanges({ ...ranges, [s.id]: { from: v.from, to: v.to } });
+              else editSong(s, v);
+            }}
+          />
         </div>
         <div>
           {songs.map((a) => {
-            const o = options(a, p);
+            const o = printOptions(a);
             return (
               <section
                 className="paper"
@@ -1339,7 +1457,7 @@ export default function App() {
   }
   return (
     <>
-      <Header tab={tab} go={go} />
+      {(!s || batch.length > 0) && <Header tab={tab} go={go} />}
       {batch.length ? (
         <PrintView songs={batch} back={() => B([])} />
       ) : s ? (
