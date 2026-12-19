@@ -23,7 +23,7 @@ import {
   Q,
 } from "./music";
 import { useStore, type Options } from "./settings";
-import { staffRows, spacing } from "./layout";
+import { staffRows, spacing, measureWidths } from "./layout";
 import { useZoom } from "./zoom";
 type Props = {
   song: Song;
@@ -50,12 +50,11 @@ function draw(
   const visible = rows
     .map((r) => r.filter((i) => !print || (i >= o.from && i <= o.to)))
     .filter((r) => r.length);
-  const widths: number[] = [],
-    slots: number[][] = [];
+  const slots: number[][] = [];
   const captions = new Map<string, string[]>(),
     seen = new Set<number>();
   visible.forEach((row) =>
-    row.forEach((i, j) => {
+    row.forEach((i) => {
       const b = song.measures[i],
         axis = (slots[i] = [] as number[]);
 
@@ -95,14 +94,13 @@ function draw(
           ),
         );
       });
-      const room = axis.reduce((sum, n) => sum + n, 0) + Math.max(...axis) + 22;
-      widths[j] = Math.max(widths[j] ?? 0, room);
     }),
   );
   const lead = print
     ? 88 + sig.filter(Boolean).length * 13
     : 80 + sig.filter(Boolean).length * 13;
-  const width = lead + widths.reduce((a, b) => a + b);
+  const { widths, total, indent } = measureWidths(song, visible, slots);
+  const width = lead + total;
   const pitches = song.measures.flatMap((b) =>
     b.notes.flatMap((n) =>
       n.pitches.map((p) => transpose(p, song.key, o.shift).step),
@@ -114,12 +112,9 @@ function draw(
   const top =
     Math.max(0, Math.max(...pitches) - 12) * 5 +
     (o.above ? o.size + 8 + extra : 0);
+  const below = Math.max(0, -Math.min(...pitches)) * 5;
   const h =
-    156 +
-    (o.above ? 0 : extra) +
-    top +
-    Math.max(0, -Math.min(...pitches)) * 5 +
-    (o.mode ? o.size - 12 : 0);
+    156 + (o.above ? 0 : extra) + top + below + (o.mode ? o.size - 12 : 0);
   root.replaceChildren();
   const crop =
     print ||
@@ -172,12 +167,12 @@ function draw(
       svg.append(a);
       return a;
     }
-    const scale = (width - lead) / widths.reduce((a, b) => a + b);
-    let x = 2,
+
+    let x = 2 + indent[row[0]],
       prev: StaveNote | undefined;
     row.forEach((i, j) => {
       const b = song.measures[i],
-        w = widths[j] * scale + (j ? 0 : lead);
+        w = widths[i] + (j ? 0 : lead);
       const stave = new Stave(x, top + 14, w).setContext(ctx);
       if (!j) stave.addClef("treble").addKeySignature(key);
       if (i === 0 || song.measures[i - 1]?.meter !== b.meter || (print && !j))
@@ -207,7 +202,7 @@ function draw(
       const positions = spacing(
         b.notes.map((n) => n.ticks),
         slots[i],
-        widths[j] * scale,
+        widths[i],
       );
       let tick = 0;
       const notes = b.notes.map((n, index) => {
@@ -238,7 +233,11 @@ function draw(
         });
         for (let a = 0; a < n.dots; a++)
           Dot.buildAndAttach([sn], { all: true });
-        const left = start + positions[index];
+        const left =
+          start +
+          (!n.pitches.length && !n.percussion && b.notes.length === 1
+            ? widths[i] / 2 - 6
+            : positions[index]);
         const tc = new TickContext().addTickable(sn).preFormat().setX(0);
         tc.setX(left - sn.getAbsoluteX());
         const rec = { sn, n, left, tick };
@@ -302,7 +301,9 @@ function draw(
         words.forEach((v, a) => {
           const word = text(
             left + 6,
-            o.above ? top + 20 - a * o.size : top + 139 + a * (o.size + 2),
+            o.above
+              ? top + 20 - a * o.size
+              : top + 139 + below + a * (o.size + 2),
             v,
             o.size,
           );

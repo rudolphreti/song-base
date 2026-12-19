@@ -33,3 +33,9 @@ Wersja bazowa zawiera proste jednogłosowe melodie tradycyjne i historyczne uzna
 - Hallo du! ma uproszczone dźwięki perkusyjne. Nie rozróżniamy klaśnięcia i uderzenia w uda. Oznaczenie Fine wymaga ręcznego zakończenia.
 - W Eine kleine Nachtmusik i Der Hölle Rache sprawdzić szczególnie szybkie grupy, znaki przygodne i oktawy. W He’s a Pirate obraz 115 kończy się niepełnym taktem. Nie uzupełniano go domyślną pauzą.
 - W The Pink Panther i Popcorn granice niektórych obrazów dzielą takt. W danych zachowano krótkie fragmenty, co wpływa na numerację i akcenty. W Axel F należy zweryfikować rytm synkop i dwudźwięków.
+
+## Kontrola składu
+
+Przejrzano 144 obrazy i porównano dane 19 melodii z ABC oraz transkrypcjami ręcznymi. Kontrola objęła 577 taktów i fragmentów oraz 2645 zdarzeń, łącznie z pauzami. Zgodność z transkrypcją roboczą nie przesądza o jej poprawności muzycznej. Pozostają wskazane powyżej niejednoznaczne fragmenty i ograniczenia wykonawcze.
+
+W Adeste fideles obrazy 26–30 zawierają ćwierćnutowy przedtakt C, pięć wierszy po cztery takty i końcową półnutę C z kropką. Zachowano wysokości, rytm i granice fraz. Wyrównano kreski taktowe i oddzielono podpisy od dolnych linii dodanych. Testy sprawdzają układ na ekranie i w druku.

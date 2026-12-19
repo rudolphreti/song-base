@@ -19,6 +19,7 @@ import {
   keyAt,
   tonic,
 } from "../src/music";
+import { spacing, staffRows, measureWidths } from "../src/layout";
 import { readABC, loadSongs } from "../src/import";
 import { pulses, position } from "../src/audio";
 import { instrument } from "../src/settings";
@@ -100,7 +101,7 @@ it("clock and tempo", () => {
   expect(pulses("3/4", 2)).toHaveLength(6);
   expect(pulses("4/4", 1)).toHaveLength(4);
 });
-import { spacing, staffRows } from "../src/layout";
+
 it("spaces quarter notes evenly regardless of subdivisions in other rows", () => {
   const x = spacing([1, 1, 1, 1], [42, 42, 42, 42], 260);
   expect(x[2] - x[1]).toBeCloseTo(x[1] - x[0]);
@@ -121,4 +122,49 @@ it("keeps pickups with four measures and respects phrase boundaries at every wid
       expect(rows.some((r) => r[0] === 5)).toBe(true);
       expect(rows.flat()).toEqual(song.measures.map((_, i) => i));
     }
+});
+it("sets Adeste fideles with a compact pickup and four aligned columns", () => {
+  const s = songs.find((s) => s.id === "song-07")!;
+  expect(sum(s.measures[0])).toBe(Q);
+  expect(sum(s.measures.at(-1)!)).toBe(3 * Q);
+  for (const print of [false, true]) {
+    const rows = staffRows(s, 0, [], 1366, print);
+    expect(rows.map((r) => r.length)).toEqual([5, 4, 4, 4, 4]);
+    const { widths, indent } = measureWidths(
+      s,
+      rows,
+      s.measures.map((b) => b.notes.map(() => 42)),
+    );
+    expect(widths[0]).toBeLessThan(widths[1] / 3);
+    for (const row of rows.slice(1)) {
+      expect(indent[row[0]]).toBe(widths[0]);
+      expect(row.map((i) => widths[i])).toEqual(widths.slice(1, 5));
+    }
+  }
+});
+it("keeps every measure and justifies each system at phone, tablet and desktop widths", () => {
+  for (const s of songs) {
+    const slots = s.measures.map((b) =>
+      b.notes.map((n) => (n.den < 8 ? 42 : 36)),
+    );
+    for (const screen of [390, 760, 1366]) {
+      const rows = staffRows(s, 0, [], screen, false);
+      expect(rows.flat()).toEqual(s.measures.map((_, i) => i));
+      const { widths, total, indent } = measureWidths(s, rows, slots);
+      for (const row of rows) {
+        expect(row.reduce((x, i) => x + widths[i], indent[row[0]])).toBeCloseTo(
+          total,
+        );
+        for (const i of row) {
+          const xs = spacing(
+            s.measures[i].notes.map((n) => n.ticks),
+            slots[i],
+            widths[i],
+          );
+          expect(xs[0]).toBeGreaterThan(0);
+          expect(xs.at(-1)! + 12).toBeLessThan(widths[i]);
+        }
+      }
+    }
+  }
 });
