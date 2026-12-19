@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 test("built-in library, SVG, player and printing", async ({
   page: p,
@@ -47,7 +47,7 @@ test("built-in library, SVG, player and printing", async ({
       await p.locator('[title="+5"]').click();
       await p.locator(".play").click();
       await p.locator('[title="Instrument"]').click();
-      await expect(p.locator(".keys button")).toHaveCount(5);
+      await expect(p.locator(".keys button")).toHaveCount(6);
       await p.locator('[title="Instrument"]').click();
       await p.locator('[title="Vollbild"]').click();
       await expect
@@ -433,9 +433,7 @@ test("seasons combine with category and search, reset and persist teacher assign
   }
 });
 
-test("guitar switch plays only on chord changes and persists", async ({
-  page: p,
-}) => {
+async function countSamples(p: Page) {
   await p.addInitScript(() => {
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (...args) {
@@ -446,6 +444,24 @@ test("guitar switch plays only on chord changes and persists", async ({
       start.apply(this, args);
     };
   });
+}
+
+// Snapshot the count at the note boundary before another attack can be scheduled.
+async function attacksAt(page: Page, id: string) {
+  const count = await page.waitForFunction(
+    (id) =>
+      document.querySelector(".hit.current")?.getAttribute("data-note") ===
+        id && document.body.dataset.attacks,
+    id,
+    { timeout: 8000, polling: "raf" },
+  );
+  return Number(await count.jsonValue());
+}
+
+test("guitar switch plays only on chord changes and persists", async ({
+  page: p,
+}) => {
+  await countSamples(p);
   await p.goto("/");
   await p.locator(".card").filter({ hasText: "Jingle Bells" }).click();
   const toggle = p.getByRole("switch", { name: "Akkorde" });
@@ -466,7 +482,7 @@ test("guitar switch plays only on chord changes and persists", async ({
   await toggle.click();
   await p.locator(".play").click();
   await expect(p.locator("body")).toHaveAttribute("data-attacks", "10");
-  await expect(p.locator("body")).toHaveAttribute("data-attacks", "11");
+  expect(await attacksAt(p, "m0n1")).toBe(11);
   await toggle.click();
   await expect(p.locator(".chord")).toHaveCount(0);
   await expect(p.locator(".play")).toHaveAttribute("title", "Pause");
@@ -493,7 +509,7 @@ test("only Christmas songs show the switch and aligned chord symbols", async ({
   await page.locator(".practice .heading button").first().click();
   const counts = new Map([
     ["Adeste fideles", 45],
-    ["Kling, Glöckchen, klingelingeling", 14],
+    ["Kling, Glöckchen, klingelingeling", 17],
     ["In der Weihnachtsbäckerei", 28],
     ["Jingle Bells", 21],
   ]);
@@ -544,15 +560,16 @@ test("Kling, Glöckchen keeps the suspension and return in practice and print", 
   async function checkScore() {
     await expect(page.locator('.chord[data-note="m10n2"]')).toHaveText("D");
     await expect(page.locator('.chord[data-note="m10n3"]')).toHaveCount(0);
-    await expect(page.locator(".staff").first()).toContainText("Fine");
-    await expect(page.locator(".staff").last()).toContainText("D.C. al Fine");
+    await expect(page.locator(".staff")).toHaveCount(4);
+    await expect(page.locator(".score")).not.toContainText(/Fine|D\.C\./);
+    await expect(page.locator('.chord[data-note="m12n0"]')).toHaveText("C");
   }
   await checkScore();
   await page.locator('.hit[data-note="m11n1"]').click();
   await page.locator('[title="Nächste Note"]').click();
   await expect(page.locator(".hit.current")).toHaveAttribute(
     "data-note",
-    "m0n0",
+    "m12n0",
   );
   await page.locator(".practice .heading button").first().click();
   await page.locator(".library .actions button").last().click();
@@ -566,12 +583,16 @@ test("Kling, Glöckchen keeps the suspension and return in practice and print", 
   await expect(ducks.locator(".chord")).toHaveCount(0);
   await expect(ducks.locator(".staff")).toHaveCount(2);
   const bells = page.locator(".paper").filter({ hasText: "Kling, Glöckchen" });
-  await expect(bells.locator(".chord")).toHaveCount(14);
-  await expect(bells.locator(".staff").first()).toContainText("Fine");
-  await expect(bells.locator(".staff").last()).toContainText("D.C. al Fine");
+  await expect(bells.locator(".chord")).toHaveCount(17);
+  await expect(bells.locator(".staff")).toHaveCount(4);
+  await expect(bells).not.toContainText(/Fine|D\.C\./);
+  await expect(bells.locator(".staff").last()).toHaveAttribute(
+    "data-measures",
+    "12,13,14,15",
+  );
 });
 
-test("old practice ranges survive the repeat in Alle meine Entchen", async ({
+test("v2 practice ranges and bookmarks keep their written positions", async ({
   page,
 }) => {
   await page.goto("/");
@@ -597,16 +618,16 @@ test("old practice ranges survive the repeat in Alle meine Entchen", async ({
   await page.reload();
   await expect(page.locator(".hit.current")).toHaveAttribute(
     "data-note",
-    "m2n0",
+    "m4n0",
   );
   await expect(page.locator(".staff")).toHaveCount(2);
   await expect(page.locator(".staff").first()).toHaveAttribute(
     "data-measures",
-    "0,1,2,3",
+    "0,1,2,3,4,5",
   );
   await expect(page.locator(".staff").last()).toHaveAttribute(
     "data-measures",
-    "4,5,6,7",
+    "6,7,8,9",
   );
   await page.locator('[title="Vorige Note"]').click();
   await expect(page.locator(".hit.current")).toHaveAttribute(
@@ -616,6 +637,153 @@ test("old practice ranges survive the repeat in Alle meine Entchen", async ({
   const opts = await page.evaluate(
     () => JSON.parse(localStorage.getItem("glockenspiel-v1")!).state.options,
   );
-  expect(opts["song-04"].to).toBe(7);
+  expect(opts["song-04"].to).toBe(9);
   expect(opts["song-17"]).toEqual({ from: 5, to: 16, breaks: [9] });
+});
+
+test("v3 bookmarks follow written returns and merged rests", async ({
+  page,
+}) => {
+  for (const [song, index, note, updated] of [
+    ["song-04", 11, "m2n0", "m4n0"],
+    ["song-08", 37, "m0n0", "m12n0"],
+    ["song-05", 9, "m3n1", "m3n0"],
+    ["song-09", 102, "m26n2", "m26n1"],
+  ] as const) {
+    await page.goto("/");
+    await page.locator(".hit,.card").first().waitFor();
+    await page.evaluate(
+      (bookmark) => {
+        localStorage.setItem(
+          "glockenspiel-v1",
+          JSON.stringify({
+            version: 3,
+            state: {
+              options: {
+                "song-04": { from: 0, to: 7, breaks: [4] },
+                "song-08": { from: 0, to: 11, breaks: [] },
+                "song-16": { shift: -2 },
+              },
+            },
+          }),
+        );
+        localStorage.setItem(
+          "glockenspiel-practice-v1",
+          JSON.stringify(bookmark),
+        );
+      },
+      { song, index, note },
+    );
+    await page.reload();
+    await expect(page.locator(".hit.current")).toHaveAttribute(
+      "data-note",
+      updated,
+    );
+    const opts = await page.evaluate(
+      () => JSON.parse(localStorage.getItem("glockenspiel-v1")!).state.options,
+    );
+    expect(opts["song-04"]).toEqual({ from: 0, to: 9, breaks: [6] });
+    expect(opts["song-08"].to).toBe(15);
+    expect(opts["song-16"].shift).toBe(2);
+  }
+});
+
+test("Space toggles play once per keypress, in both views, at up to 400 BPM", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const search = page.locator(".search input");
+  await search.fill("Axel");
+  await search.press("Space");
+  await expect(search).toHaveValue("Axel ");
+  await page.locator(".card").click();
+  const play = page.locator(".play");
+  const speed = page.locator(".speed input");
+  await speed.press("End");
+  await expect(speed).toHaveValue("400");
+  await page.locator('[title="+5"]').click();
+  await expect(speed).toHaveValue("400");
+  await page.keyboard.down("Space");
+  await expect(play).toHaveAttribute("title", "Pause");
+  await page.keyboard.down("Space");
+  await page.keyboard.up("Space");
+  await expect(page.locator(".hit.current")).not.toHaveAttribute(
+    "data-note",
+    "m0n0",
+  );
+  await expect(play).toHaveAttribute("title", "Pause");
+  await page.keyboard.press("Space");
+  await expect(play).toHaveAttribute("title", "Abspielen");
+  await page.reload();
+  await expect(speed).toHaveValue("400");
+  await page.locator("[title=Vollbild]").click();
+  await expect(page.locator(".practice")).toHaveClass(/presentation/);
+  await page.keyboard.press("Space");
+  await expect(play).toHaveAttribute("title", "Pause");
+  await page.keyboard.press("Space");
+  await expect(play).toHaveAttribute("title", "Abspielen");
+});
+
+test("library restores tab, filters, list and scroll; each score keeps its own cursor", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1150, height: 560 });
+  await page.goto("/");
+  await page.locator(".views button").last().click();
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.scrollTo(0, 320));
+  const top = await page.evaluate(() => window.scrollY);
+  expect(top).toBeGreaterThan(0);
+  await page.reload();
+  await expect(page.locator(".grid.list")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(top);
+  const back = page.locator(".practice .heading button").first();
+  for (const [title, id] of [
+    ["Kling, Glöckchen", "m13n1"],
+    ["Adeste", "m7n0"],
+  ]) {
+    await page.locator(".card").filter({ hasText: title }).click();
+    await page.locator('.hit[data-note="' + id + '"]').click();
+    await expect(page.locator(".hit.current")).toHaveAttribute("data-note", id);
+    await back.click();
+  }
+  await page.locator("nav button").last().click();
+  await page.getByLabel("Jahreszeiten").selectOption({ label: "Winter" });
+  await page.locator(".search input").fill("Kling");
+  await page.locator('[title="Filter"]').click();
+  await page.locator(".filters input").check();
+  await page.locator(".filters select").first().selectOption("1");
+  await page.reload();
+  await expect(page.locator("nav .active")).toHaveText("Zuletzt gespielt");
+  await expect(page.locator(".search input")).toHaveValue("Kling");
+  await expect(page.getByLabel("Jahreszeiten")).toHaveValue("4");
+  await expect(page.locator(".filters input")).toBeChecked();
+  await expect(page.locator(".filters select").first()).toHaveValue("1");
+  await page.locator(".card").click();
+  await expect(page.locator(".hit.current")).toHaveAttribute(
+    "data-note",
+    "m13n1",
+  );
+  await expect(page.locator(".play")).toHaveAttribute("title", "Abspielen");
+  await back.click();
+  await expect(page.locator(".search input")).toHaveValue("Kling");
+  await page.locator(".filters button").click();
+  await expect(page.locator(".card")).toHaveCount(2);
+});
+
+test("Axel F shows the upper voice above the lower and plays through tied notes once", async ({
+  page,
+}) => {
+  await countSamples(page);
+  await page.goto("/");
+  await page.locator(".card").filter({ hasText: "Axel F" }).click();
+  await expect(page.locator(".song")).toContainText("F-Moll");
+  await expect(page.locator(".compat")).not.toHaveClass(/warning/);
+  await expect(page.locator('text[data-note="m8n1"]')).toHaveText(["C", "F"]);
+  await expect(page.locator('text[data-note="m0n2-tie"]')).toHaveCount(0);
+  await page.locator(".speed input").press("Home");
+  await page.keyboard.press("Space");
+  expect(await attacksAt(page, "m0n2-tie")).toBe(3);
+  expect(await attacksAt(page, "m0n3")).toBe(4);
 });

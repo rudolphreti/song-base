@@ -70,7 +70,70 @@ it("Ode", () => {
       .slice(0, 4)
       .map((e) => midi(e.n.pitches[0])),
   ).toEqual([64, 64, 65, 67]);
-  expect(analyze(songs[0]).tones).toEqual([60, 62, 64, 65, 67]);
+  expect(analyze(songs[0]).tones).toEqual([55, 60, 62, 64, 65, 67]);
+  expect(sequence(songs[0], 10, 11).map(({ n }) => midi(n.pitches[0]))).toEqual(
+    [62, 64, 65, 64, 62, 60, 62, 55],
+  );
+});
+it("Augustin alternates upper G and the two lower Gs after D", () => {
+  const song = songs.find((s) => s.id === "song-03")!;
+  for (const i of [1, 5]) {
+    expect(midi(song.measures[i].notes[0].pitches[0])).toBe(67);
+    expect(song.measures[i + 2].notes.map((n) => midi(n.pitches[0]))).toEqual([
+      62, 55, 55,
+    ]);
+  }
+});
+it("combines adjacent quarter rests without moving a beat", () => {
+  for (const [id, bars, offset] of [
+    ["song-05", [1, 4, 7], 0],
+    ["song-09", [19, 27, 28], 1],
+  ] as const) {
+    const song = songs.find((s) => s.id === id)!;
+    for (const bar of bars) {
+      const events = sequence(song, bar - 1, bar - 1);
+      expect(events[offset]).toMatchObject({
+        tick: offset * Q,
+        n: { den: 2, ticks: 2 * Q, pitches: [] },
+      });
+      if (bar !== 28) expect(events[offset + 1].tick).toBe((offset + 2) * Q);
+    }
+  }
+});
+it("Axel F keeps the lead, both voices and sixteenth-note attacks in both passes", () => {
+  const song = songs.find((s) => s.id === "song-16")!;
+  expect(song.key).toBe("Fm");
+  expect(analyze(song)).toMatchObject({ low: 60, high: 77 });
+  const events = sequence(song);
+  const attacks = events.filter(
+    ({ n }, j) => n.pitches.length && !events[j - 1]?.n.tie,
+  );
+  const bar = (i: number) =>
+    attacks
+      .filter((e) => e.i === i)
+      .map(({ tick, n }) => [tick / (Q / 4), ...n.pitches.map(midi)].join(":"))
+      .join(" ");
+  const theme = [
+    "0:65 4:68 7:65 9:65 10:70 12:65 14:63",
+    "0:65 4:72 7:65 9:65 10:73 12:72 14:68",
+    "0:65 2:72 4:77 6:65 7:63 9:63 10:60 12:67 14:65",
+    "",
+  ];
+  const bridge = [
+    "2:65:72 4:65:72 6:65:72 7:67:75 9:67:75 11:67:75 12:65:74 14:65:74",
+    "2:65:72 4:65:72 6:65:72 7:67:75 9:67:75 10:65:74 12:65:72",
+    "2:61:68 4:61:68 6:61:68 8:61:68 9:63:70 11:63:70 13:63:70 15:63:70",
+    "0:63:70 2:65:72 4:65:72 6:65:72 8:63:70 9:65:72 11:65:72",
+  ];
+  expect(song.measures.map((_, i) => bar(i))).toEqual([
+    ...theme,
+    ...theme,
+    ...bridge,
+    ...bridge,
+  ]);
+  events.forEach(({ n }, i) => {
+    if (n.tie) expect(events[i + 1].n.pitches).toEqual(n.pitches);
+  });
 });
 it("stable spelling", () => {
   expect(name(chromatic(71))).toBe("H");
@@ -103,6 +166,9 @@ it("pickup, tuplets, repeat endings and validation", () => {
   expect(() => schema.parse(s)).toThrow();
 });
 it("clock and tempo", () => {
+  expect(schema.parse({ ...songs[0], tempo: 400 }).tempo).toBe(400);
+  expect(() => schema.parse({ ...songs[0], tempo: 401 })).toThrow();
+  expect(position(0, 0.15, 400, Q)).toBe(Q);
   const start = position(0, 1.25, 120, Q);
   expect(position(start, 0.5, 60, Q)).toBe(3 * Q);
   expect(pulses("6/8", 1)).toEqual([0, Q * 1.5]);
@@ -178,7 +244,7 @@ it("keeps every measure and justifies each system at phone, tablet and desktop w
   }
 });
 
-it("prints Alle meine Entchen as 4 + 4 while playing the repeated two bars", () => {
+it("writes out all ten bars of Alle meine Entchen in complete pairs", () => {
   const song = songs.find((s) => s.id === "song-04")!;
   for (const [screen, print] of [
     [1366, false],
@@ -186,18 +252,20 @@ it("prints Alle meine Entchen as 4 + 4 while playing the repeated two bars", () 
     [390, true],
   ] as const)
     expect(staffRows(song, 0, [], screen, print)).toEqual([
-      [0, 1, 2, 3],
-      [4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5],
+      [6, 7, 8, 9],
     ]);
   expect(staffRows(song, 0, [], 390, false)).toEqual([
     [0, 1],
     [2, 3],
     [4, 5],
     [6, 7],
+    [8, 9],
   ]);
+  expect(song.measures.some((b) => b.start || b.repeat)).toBe(false);
   const events = sequence(song);
   expect(events.filter((e) => !e.tick).map((e) => e.i)).toEqual([
-    0, 1, 2, 3, 2, 3, 4, 5, 6, 7,
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
   ]);
   expect(events.map((e) => name(e.n.pitches[0])).join("")).toBe(
     "CDEFGG" + "AAAAG".repeat(2) + "FFFFEE" + "DDDDC",
@@ -290,11 +358,15 @@ describe("chord checks", () => {
       "1C7",
       "1Dm 3G",
       "3C7",
+      "1F",
+      "",
+      "1C7",
+      "1F",
     ]);
     const song = songs.find((s) => s.id === "song-08")!;
     const events = sequence(song);
     expect(events.filter((e) => !e.tick).map((e) => e.i)).toEqual([
-      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
     ]);
     expect(
       events
@@ -313,7 +385,15 @@ describe("chord checks", () => {
     ]);
     expect(sequence(song, 8, 11).at(-1)?.i).toBe(11);
     expect(sequence(song, 0, 3).filter((e) => !e.tick)).toHaveLength(4);
-    expect(() => schema.parse({ ...song, daCapoAlFine: 13 })).toThrow();
+    expect(song.daCapoAlFine).toBeUndefined();
+    const refrain = (start: number) =>
+      sequence(song, start, start + 3).map(({ n }) => [
+        n.pitches,
+        n.ticks,
+        n.chord,
+      ]);
+    expect(refrain(12)).toEqual(refrain(0));
+    expect(() => schema.parse({ ...song, daCapoAlFine: 16 })).toThrow();
   });
   it("Weihnachtsbäckerei follows the G major chart, including both pickups", () => {
     expect(chart("song-09", -5)).toEqual([

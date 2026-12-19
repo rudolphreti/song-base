@@ -8,7 +8,7 @@ Silnik music.ts jest niezależny od Reacta, VexFlow i Tone.js. Score.tsx rysuje 
 
 Przykład zawiera [song-01.json](../src/data/song-01.json). Skopiuj go poza repozytorium, zmień id i title. Ustaw publish oraz verified na false. Zaimportuj go lokalnie. Podczas przygotowywania publicznej wersji dopiero po sprawdzeniu praw ustaw publish na true i umieść osobny plik JSON w src/data. Prebuild sprawdza schemat i unikalność id utworów. Nie trzeba zmieniać komponentów.
 
-- Utwór ma version 1, id, title, aliases, composer, category (0 dziecięce, 1 świąteczne, 2 klasyka, 3 film, 4 pop), opcjonalne difficulty 1–3, key w angielskiej pisowni, tempo 30–240, unit w tickach, source, verified, publish, measures i phrases.
+- Utwór ma version 1, id, title, aliases, composer, category (0 dziecięce, 1 świąteczne, 2 klasyka, 3 film, 4 pop), opcjonalne difficulty 1–3, key w angielskiej pisowni, tempo 30–400, unit w tickach, source, verified, publish, measures i phrases.
 - Takt ma unikalne w utworze id, meter i notes. start i repeat wskazują początek i koniec repetycji, ending początek wolty 1 lub 2. partial oznacza jawny fragment. Krótszy pierwszy takt może być przedtaktem.
 - Opcjonalne pole utworu `daCapoAlFine` podaje liczbę początkowych taktów do ponownego wykonania na końcu całości. Przykładowo wartość 4 umieszcza „Fine” przy końcu taktu 4 i „D.C. al Fine” przy końcu zapisu. Powrót wykonuje się raz, bez kolejnych repetycji. Przy wyborze krótszego zakresu ćwiczeń aplikacja pomija powrót.
 - Opcjonalne pole zdarzenia `chord` opisuje zmianę harmonii. [Źródła i sposób sprawdzania akordów](akordy.md) podają miejsca zmian względem melodii.

@@ -61,26 +61,30 @@ function draw(
 
       const phrase = song.phrases.findLastIndex((f) => f.from <= i);
       b.notes.forEach((n) => {
-        const names = n.pitches.map((p) => {
-          const q = transpose(p, song.key, o.shift),
-            v = midi(q);
-          const visible = [
-            true,
-            !seen.has(v),
-            phrase === 0,
-            o.selected.includes(v),
-            q.alter !== 0,
-            b.notes.indexOf(n) %
-              (1 +
-                song.phrases
-                  .slice(0, phrase)
-                  .filter((f) => f.motif === song.phrases[phrase].motif)
-                  .length) ===
-              0,
-          ][o.show];
-          seen.add(v);
-          return visible ? label(q, o.mode, key, bars, en) : "";
-        });
+        const names = [...n.pitches]
+          .sort((a, b) => a.step - b.step)
+          .map((p) => {
+            const q = transpose(p, song.key, o.shift),
+              v = midi(q);
+            const visible = [
+              true,
+              !seen.has(v),
+              phrase === 0,
+              o.selected.includes(v),
+              q.alter !== 0,
+              b.notes.indexOf(n) %
+                (1 +
+                  song.phrases
+                    .slice(0, phrase)
+                    .filter((f) => f.motif === song.phrases[phrase].motif)
+                    .length) ===
+                0,
+            ][o.show];
+            seen.add(v);
+            return visible ? label(q, o.mode, key, bars, en) : "";
+          });
+        // The higher pitch belongs above the lower one on either side of the staff.
+        if (!o.above) names.reverse();
         captions.set(n.id, n.percussion ? ["×"] : names);
         const symbol =
           harmony && n.chord ? chordLabel(n.chord, song.key, o.shift, en) : "";
@@ -333,7 +337,9 @@ function draw(
         if (n.tie && j === row.length - 1 && k === notes.length - 1)
           new StaveTie({ firstNote: sn }).setContext(ctx).draw();
         prev = sn;
-        const words = captions.get(n.id)!.filter(Boolean);
+        // A tie continues the same strike unless practice starts on this note.
+        const attack = !ended.has(n.id) || (!print && i === o.from && k === 0);
+        const words = attack ? captions.get(n.id)!.filter(Boolean) : [];
         words.forEach((v, a) => {
           const word = text(
             left + 6,

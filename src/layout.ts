@@ -27,13 +27,12 @@ export function staffRows(
         ? 2
         : 4);
   return lines(song, limit, breaks).flatMap((row) => {
-    // A short five-bar system (for example 3/8 with an opening rest)
-    // can stay intact on wide paper or screens.
+    // Keep sparse systems intact, including three pairs of short motifs.
     if (
       row.length <= chunk ||
       (!limit &&
         chunk === 4 &&
-        row.length === 5 &&
+        (row.length === 5 || (simple && row.length === 6)) &&
         row.reduce((n, i) => n + song.measures[i].notes.length, 0) <= 18)
     )
       return [row];

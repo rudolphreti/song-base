@@ -613,6 +613,210 @@
           "percussion": false
         }
       ]
+    },
+    {
+      "id": "m12",
+      "meter": "4/4",
+      "notes": [
+        {
+          "id": "m12n0",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 10080,
+          "den": 2,
+          "dots": 0,
+          "tie": false,
+          "chord": "C",
+          "percussion": false
+        },
+        {
+          "id": "m12n1",
+          "pitches": [
+            {
+              "step": 2,
+              "alter": 0
+            }
+          ],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m12n2",
+          "pitches": [
+            {
+              "step": 3,
+              "alter": 0
+            }
+          ],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m13",
+      "meter": "4/4",
+      "notes": [
+        {
+          "id": "m13n0",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m13n1",
+          "pitches": [
+            {
+              "step": 5,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m13n2",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m13n3",
+          "pitches": [
+            {
+              "step": 5,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m13n4",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 10080,
+          "den": 2,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m14",
+      "meter": "4/4",
+      "notes": [
+        {
+          "id": "m14n0",
+          "pitches": [
+            {
+              "step": 3,
+              "alter": 0
+            }
+          ],
+          "ticks": 10080,
+          "den": 2,
+          "dots": 0,
+          "tie": false,
+          "chord": "G7",
+          "percussion": false
+        },
+        {
+          "id": "m14n1",
+          "pitches": [
+            {
+              "step": 1,
+              "alter": 0
+            }
+          ],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m14n2",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m15",
+      "meter": "4/4",
+      "notes": [
+        {
+          "id": "m15n0",
+          "pitches": [
+            {
+              "step": 2,
+              "alter": 0
+            }
+          ],
+          "ticks": 15120,
+          "den": 2,
+          "dots": 1,
+          "tie": false,
+          "chord": "C",
+          "percussion": false
+        },
+        {
+          "id": "m15n1",
+          "pitches": [],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
     }
   ],
   "phrases": [
@@ -634,7 +838,13 @@
       "section": "",
       "motif": "C",
       "related": "p1"
+    },
+    {
+      "id": "p3",
+      "from": 12,
+      "section": "",
+      "motif": "A",
+      "related": "p0"
     }
-  ],
-  "daCapoAlFine": 4
+  ]
 }

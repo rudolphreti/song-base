@@ -202,7 +202,7 @@
           "id": "m3n1",
           "pitches": [
             {
-              "step": 4,
+              "step": -3,
               "alter": 0
             }
           ],
@@ -216,7 +216,7 @@
           "id": "m3n2",
           "pitches": [
             {
-              "step": 4,
+              "step": -3,
               "alter": 0
             }
           ],
@@ -422,7 +422,7 @@
           "id": "m7n1",
           "pitches": [
             {
-              "step": 4,
+              "step": -3,
               "alter": 0
             }
           ],
@@ -436,7 +436,7 @@
           "id": "m7n2",
           "pitches": [
             {
-              "step": 4,
+              "step": -3,
               "alter": 0
             }
           ],

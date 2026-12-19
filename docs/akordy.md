@@ -9,7 +9,7 @@ Każdy utwór korzysta z jednego opracowania. Linki wskazują konkretne wersje p
 | Utwór | Źródło | Tonacja źródła | Liczba symboli w nutach |
 |---|---|---|---:|
 | Adeste fideles | [Musikpiraten, Herbei, o ihr Gläub’gen, głos z akordami][adeste] | A-dur | 45 |
-| Kling, Glöckchen, klingelingeling | [Musikpiraten, Kling, Glöckchen, klingelingeling][kling] | F-dur | 14 |
+| Kling, Glöckchen, klingelingeling | [Musikpiraten, Kling, Glöckchen, klingelingeling][kling] | F-dur | 17 |
 | In der Weihnachtsbäckerei | [wudwor, Akkordy, akordy nad tekstem][back] | G-dur | 28 |
 | Jingle Bells | [John Chambers, Jingle Bells, zapis ABC][jingle] | G-dur | 21 |
 
@@ -19,7 +19,7 @@ W głosie `Akkorde` początkowe `s4` zostawia przedtakt bez gitary. Długości a
 
 ### Kling, Glöckchen, klingelingeling
 
-W takcie 11 na trzecią miarę wchodzi D-dur pod G w melodii. G rozwiązuje się na Fis bez ponownego uderzenia gitary. W takcie 12 na trzecią miarę wchodzi G7. Wydanie wypisuje na końcu ponownie takty 1–4. Aplikacja zachowuje 12 taktów z dokumentu i zaznacza ten sam powrót przez „D.C. al Fine”. Przy odtwarzaniu całości refren wraca raz i kończy się na C-dur. Ćwiczenie wybranego fragmentu pozostaje w jego granicach.
+W takcie 11 na trzecią miarę wchodzi D-dur pod G w melodii. G rozwiązuje się na Fis bez ponownego uderzenia gitary. W takcie 12 na trzecią miarę wchodzi G7. W taktach 13–16 aplikacja powtarza cały zapis refrenu z taktów 1–4, zgodnie z wydaniem. Powrót zawiera trzy zmiany harmonii (C, G7, C). Każdy z tych taktów można wybrać do ćwiczenia osobno.
 
 ### In der Weihnachtsbäckerei
 

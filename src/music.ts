@@ -1,5 +1,7 @@
 import { z } from "zod";
 export const Q = 5040;
+export const minTempo = 30;
+export const maxTempo = 400;
 export const mod = (a: number, n = 12) => ((a % n) + n) % n;
 const natural = [0, 2, 4, 5, 7, 9, 11];
 export const letters = "CDEFGAB";
@@ -167,7 +169,7 @@ export const schema = z
       .refine((k) =>
         [...keys, ...minor, "Cb", "Gb", "C#", "Abm", "D#m", "A#m"].includes(k),
       ),
-    tempo: z.number().min(30).max(240),
+    tempo: z.number().min(minTempo).max(maxTempo),
     unit: z.number().positive(),
     source: z.string(),
     verified: z.boolean(),

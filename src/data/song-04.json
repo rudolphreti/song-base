@@ -169,8 +169,7 @@
           "tie": false,
           "percussion": false
         }
-      ],
-      "start": true
+      ]
     },
     {
       "id": "m3",
@@ -190,8 +189,89 @@
           "tie": false,
           "percussion": false
         }
-      ],
-      "repeat": true
+      ]
+    },
+    {
+      "id": "m4",
+      "meter": "4/4",
+      "notes": [
+        {
+          "id": "m4n0",
+          "pitches": [
+            {
+              "step": 5,
+              "alter": 0
+            }
+          ],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m4n1",
+          "pitches": [
+            {
+              "step": 5,
+              "alter": 0
+            }
+          ],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m4n2",
+          "pitches": [
+            {
+              "step": 5,
+              "alter": 0
+            }
+          ],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m4n3",
+          "pitches": [
+            {
+              "step": 5,
+              "alter": 0
+            }
+          ],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "meter": "4/4",
+      "notes": [
+        {
+          "id": "m5n0",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 20160,
+          "den": 1,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
     },
     {
       "id": "m6",
@@ -381,7 +461,7 @@
     },
     {
       "id": "p1",
-      "from": 4,
+      "from": 6,
       "section": "",
       "motif": "B",
       "related": "p0"

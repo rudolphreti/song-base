@@ -1,6 +1,6 @@
 // Keep frequent position updates separate from the persisted repertoire.
 const key = "glockenspiel-practice-v1";
-type Bookmark = { song: string; index: number; note: string };
+export type Bookmark = { song: string; index: number; note: string };
 
 export function readSession(): Bookmark | undefined {
   try {
@@ -23,5 +23,23 @@ export function saveSession(bookmark?: Bookmark) {
     else localStorage.removeItem(key);
   } catch {
     // A storage restriction must not interrupt practice.
+  }
+}
+
+// Save the library offset separately so closing a tab does not overwrite
+// the settings or imported scores changed in another one.
+const scrollKey = "glockenspiel-library-scroll-";
+export function saveScroll(tab: number) {
+  try {
+    localStorage.setItem(scrollKey + tab, String(window.scrollY));
+  } catch {
+    // Scrolling still works without storage.
+  }
+}
+export function readScroll(tab: number) {
+  try {
+    return Number(localStorage.getItem(scrollKey + tab)) || 0;
+  } catch {
+    return 0;
   }
 }

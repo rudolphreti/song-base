@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Ellipsis,
   TriangleAlert,
@@ -40,6 +40,8 @@ import {
 } from "lucide-react";
 import {
   schema,
+  minTempo,
+  maxTempo,
   seasons,
   label,
   analyze,
@@ -54,11 +56,19 @@ import {
   type Song,
 } from "./music";
 import { loadSongs } from "./import";
-import { useStore, set, options, instrument, type Options } from "./settings";
+import {
+  useStore,
+  set,
+  options,
+  instrument,
+  filters,
+  editLibrary,
+  type Options,
+} from "./settings";
 import { translate, type Word } from "./i18n";
 import { Art } from "./Artwork";
 import { Score } from "./Score";
-import { readSession, saveSession } from "./session";
+import { readSession, saveSession, readScroll, saveScroll } from "./session";
 import { player, preview } from "./audio";
 import "./style.css";
 
@@ -293,19 +303,27 @@ function Library({
 }) {
   const p = useStore(),
     t = useT(),
-    [q, Q] = useState(""),
-    [level, L] = useState(0),
-    [cat, C] = useState(0),
-    [season, setSeason] = useState(0),
-    [filter, F] = useState(false),
-    [fit, M] = useState(false),
-    [low, A] = useState(36),
-    [high, B] = useState(108),
-    [list, V] = useState(false),
+    { q, level, cat, season, filter, fit, low, high, list } = p.library,
     [select, S] = useState(false),
     [picked, P] = useState<string[]>([]),
     [error, E] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  useLayoutEffect(() => {
+    const scroll = readScroll(tab);
+    window.scrollTo(0, scroll);
+    // The local font can change row heights on a cold reload.
+    let active = true;
+    if (scroll && document.fonts.status === "loading")
+      void document.fonts.ready.then(() => {
+        if (active) window.scrollTo(0, scroll);
+      });
+    const remember = () => saveScroll(tab);
+    window.addEventListener("pagehide", remember);
+    return () => {
+      active = false;
+      window.removeEventListener("pagehide", remember);
+    };
+  }, [tab]);
   const categories = t("categories").split(","),
     levels = t("levels").split(",");
   const normalize = (s: string) =>
@@ -335,13 +353,7 @@ function Library({
   if (tab === 2)
     show.sort((a, b) => p.recent.indexOf(a.id) - p.recent.indexOf(b.id));
   function reset() {
-    Q("");
-    L(0);
-    C(0);
-    setSeason(0);
-    M(false);
-    A(36);
-    B(108);
+    editLibrary(filters);
   }
   async function add(files: File[]) {
     try {
@@ -433,46 +445,52 @@ function Library({
           <input
             placeholder={t("search")}
             value={q}
-            onChange={(e) => Q(e.target.value)}
+            onChange={(e) => editLibrary({ q: e.target.value })}
           />
-          {q && <Icon icon={X} action={() => Q("")} title={t("reset")} />}
+          {q && (
+            <Icon
+              icon={X}
+              action={() => editLibrary({ q: "" })}
+              title={t("reset")}
+            />
+          )}
         </label>
         <Choice
           title={t("level")}
           items={[t("level"), ...levels]}
           value={level}
-          change={L}
+          change={(level) => editLibrary({ level })}
         />
         <Choice
           title={t("category")}
           items={[t("category"), ...categories]}
           value={cat}
-          change={C}
+          change={(cat) => editLibrary({ cat })}
         />
         <Choice
           title={t("season")}
           items={[t("season"), ...seasons.map(t), t("yearRound")]}
           value={season}
-          change={setSeason}
+          change={(season) => editLibrary({ season })}
         />
         <Icon
           icon={SlidersHorizontal}
           title={t("filter")}
           on={filter || fit || low !== 36 || high !== 108}
-          action={() => F(!filter)}
+          action={() => editLibrary({ filter: !filter })}
         />
         <div className="views">
           <Icon
             icon={LayoutGrid}
             title={t("grid")}
             on={!list}
-            action={() => V(false)}
+            action={() => editLibrary({ list: false })}
           />
           <Icon
             icon={List}
             title={t("list")}
             on={list}
-            action={() => V(true)}
+            action={() => editLibrary({ list: true })}
           />
         </div>
       </div>
@@ -483,15 +501,19 @@ function Library({
             title={t("min")}
             items={range(high - 35, 36).map((n) => toneName(n, p.en))}
             value={low - 36}
-            change={(i) => A(i + 36)}
+            change={(i) => editLibrary({ low: i + 36 })}
           />
           <Choice
             title={t("max")}
             items={range(109 - low, low).map((n) => toneName(n, p.en))}
             value={high - low}
-            change={(i) => B(i + low)}
+            change={(i) => editLibrary({ high: i + low })}
           />
-          <Switch title={t("fit")} value={fit} change={M} />
+          <Switch
+            title={t("fit")}
+            value={fit}
+            change={(fit) => editLibrary({ fit })}
+          />
           <button onClick={reset}>
             <RotateCcw />
             {t("reset")}
@@ -702,7 +724,7 @@ function Panel({ s, o, edit, print, showRange }: PanelProps) {
           <Switch
             title={t("resume")}
             value={p.resume}
-            change={(resume) => set({ resume })}
+            change={(resume) => set({ resume, bookmarks: {} })}
           />
           <Switch
             title={t("follow")}
@@ -1083,11 +1105,16 @@ function Practice({
   const once = useRef(auto);
   useEffect(() => {
     const saved = useStore.getState().resume ? readSession() : undefined;
-    // Keep repeated passages distinct and reject a stale practice range.
-    const index =
-      saved?.song === s.id && engine.events[saved.index]?.n.id === saved.note
-        ? saved.index
-        : 0;
+    // Prefer the exact occurrence. Editing rests can move a note's index.
+    let index = 0;
+    if (saved?.song === s.id)
+      index =
+        engine.events[saved.index]?.n.id === saved.note
+          ? saved.index
+          : Math.max(
+              0,
+              engine.events.findIndex((e) => e.n.id === saved.note),
+            );
     engine.jump(index, false);
     if (once.current) {
       once.current = false;
@@ -1142,18 +1169,23 @@ function Practice({
         D(false);
         return;
       }
-      if (!full) return;
-      if (e.key === "Escape") {
-        leave();
-      }
-      if (e.key === "Tab") reveal();
+      if (full && e.key === "Escape") leave();
+      if (full && e.key === "Tab") reveal();
       if (
-        e.code === "Space" &&
+        (e.code === "Space" || e.key === " ") &&
+        !e.defaultPrevented &&
+        !e.isComposing &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !e.shiftKey &&
         !side &&
+        !more &&
         !(
-          e.target instanceof HTMLInputElement ||
-          e.target instanceof HTMLSelectElement ||
-          e.target instanceof HTMLButtonElement
+          e.target instanceof Element &&
+          e.target.closest(
+            'input:not([type="range"]), select, textarea, [contenteditable], button:not(.play)',
+          )
         )
       ) {
         e.preventDefault();
@@ -1174,7 +1206,7 @@ function Practice({
   const e = engine.events[cursor.index] ?? engine.events[0],
     tones = analyze(s).tones.map((n) => n + o.shift);
   const tempo = (n: number) =>
-    editSong(s, { tempo: Math.min(240, Math.max(30, n)) });
+    editSong(s, { tempo: Math.min(maxTempo, Math.max(minTempo, n)) });
   const star = p.stars.includes(s.id);
   const playing = cursor.playing;
   const currentTones = e.n.pitches.map((q) => midi(q) + o.shift);
@@ -1217,7 +1249,15 @@ function Practice({
         if (!(e.target as Element).closest(".extras,.more")) setMore(false);
       }}
     >
-      <div className="navigation">
+      <div
+        className="navigation"
+        onClick={(event) => {
+          // A pointer click must not redirect the next Space to e.g. +5.
+          // Keep native activation for buttons reached with the keyboard.
+          if (event.detail > 0)
+            (event.target as Element).closest("button")?.blur();
+        }}
+      >
         <div className="heading">
           <Icon
             title={t("back")}
@@ -1294,8 +1334,8 @@ function Practice({
                 <input
                   aria-label={t("tempo")}
                   type="range"
-                  min="30"
-                  max="240"
+                  min={minTempo}
+                  max={maxTempo}
                   value={o.tempo}
                   onChange={(e) => tempo(+e.target.value)}
                 />
@@ -1513,7 +1553,7 @@ function PrintView({ songs, back }: { songs: Song[]; back: () => void }) {
 export default function App() {
   const p = useStore(),
     songs = useMemo(() => mergeSongs(built, p.songs), [p.songs]),
-    [tab, T] = useState(0),
+    { tab } = p.library,
     [s, S] = useState<Song | undefined>(() => {
       const saved = p.resume ? readSession() : undefined;
       return saved && songs.find((song) => song.id === saved.song);
@@ -1524,7 +1564,8 @@ export default function App() {
     document.documentElement.lang = ["de-AT", "pl", "en"][p.language];
   }, [p.language]);
   function open(song: Song, play: boolean) {
-    saveSession();
+    saveScroll(tab);
+    saveSession(p.resume ? p.bookmarks[song.id] : undefined);
     set({
       recent: [song.id, ...p.recent.filter((x) => x !== song.id)].slice(0, 20),
     });
@@ -1533,12 +1574,17 @@ export default function App() {
     window.scrollTo(0, 0);
   }
   function go(i: number) {
+    if (!s && !batch.length) saveScroll(tab);
     B([]);
+    const last = p.resume ? readSession() : undefined;
+    if (last && last.song === s?.id)
+      set({ bookmarks: { ...p.bookmarks, [last.song]: last } });
     saveSession();
     S(undefined);
-    T(i);
+    if (i !== tab) editLibrary({ tab: i });
   }
   function print(songs: Song[]) {
+    if (!s) saveScroll(tab);
     A(false);
     B(songs);
     window.scrollTo(0, 0);

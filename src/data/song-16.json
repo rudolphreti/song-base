@@ -5,10 +5,10 @@
   "aliases": [],
   "composer": "Harold Faltermeyer",
   "category": 3,
-  "key": "Am",
+  "key": "Fm",
   "tempo": 112,
   "unit": 5040,
-  "source": "DOCX 131–134",
+  "source": "DOCX 131–134 · korekta według źródeł w docs/repertuar.md",
   "verified": false,
   "publish": true,
   "measures": [
@@ -20,12 +20,21 @@
           "id": "m0n0",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
-          "ticks": 5040,
-          "den": 4,
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m0n0-rest",
+          "pitches": [],
+          "ticks": 2520,
+          "den": 8,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -34,8 +43,8 @@
           "id": "m0n1",
           "pitches": [
             {
-              "step": 7,
-              "alter": 0
+              "step": 5,
+              "alter": -1
             }
           ],
           "ticks": 3780,
@@ -48,12 +57,26 @@
           "id": "m0n2",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": true,
+          "percussion": false
+        },
+        {
+          "id": "m0n2-tie",
+          "pitches": [
+            {
+              "step": 3,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -62,7 +85,7 @@
           "id": "m0n3",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -76,8 +99,8 @@
           "id": "m0n4",
           "pitches": [
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -90,7 +113,7 @@
           "id": "m0n5",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -104,8 +127,8 @@
           "id": "m0n6",
           "pitches": [
             {
-              "step": 4,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -124,12 +147,21 @@
           "id": "m1n0",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
-          "ticks": 5040,
-          "den": 4,
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m1n0-rest",
+          "pitches": [],
+          "ticks": 2520,
+          "den": 8,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -152,12 +184,26 @@
           "id": "m1n2",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": true,
+          "percussion": false
+        },
+        {
+          "id": "m1n2-tie",
+          "pitches": [
+            {
+              "step": 3,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -166,7 +212,7 @@
           "id": "m1n3",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -180,8 +226,8 @@
           "id": "m1n4",
           "pitches": [
             {
-              "step": 10,
-              "alter": 0
+              "step": 8,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -194,7 +240,7 @@
           "id": "m1n5",
           "pitches": [
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -209,7 +255,7 @@
           "pitches": [
             {
               "step": 5,
-              "alter": 0
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -228,7 +274,7 @@
           "id": "m2n0",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -256,7 +302,7 @@
           "id": "m2n2",
           "pitches": [
             {
-              "step": 12,
+              "step": 10,
               "alter": 0
             }
           ],
@@ -270,7 +316,7 @@
           "id": "m2n3",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -284,12 +330,26 @@
           "id": "m2n4",
           "pitches": [
             {
-              "step": 4,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": true,
+          "percussion": false
+        },
+        {
+          "id": "m2n4-tie",
+          "pitches": [
+            {
+              "step": 2,
+              "alter": -1
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -298,8 +358,8 @@
           "id": "m2n5",
           "pitches": [
             {
-              "step": 4,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -312,7 +372,7 @@
           "id": "m2n6",
           "pitches": [
             {
-              "step": 2,
+              "step": 0,
               "alter": 0
             }
           ],
@@ -326,7 +386,7 @@
           "id": "m2n7",
           "pitches": [
             {
-              "step": 6,
+              "step": 4,
               "alter": 0
             }
           ],
@@ -340,7 +400,7 @@
           "id": "m2n8",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -360,12 +420,30 @@
           "id": "m3n0",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
-          "ticks": 20160,
-          "den": 1,
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m3n1",
+          "pitches": [],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m3n2",
+          "pitches": [],
+          "ticks": 10080,
+          "den": 2,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -380,12 +458,21 @@
           "id": "m4n0",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
-          "ticks": 5040,
-          "den": 4,
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m4n0-rest",
+          "pitches": [],
+          "ticks": 2520,
+          "den": 8,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -394,8 +481,8 @@
           "id": "m4n1",
           "pitches": [
             {
-              "step": 7,
-              "alter": 0
+              "step": 5,
+              "alter": -1
             }
           ],
           "ticks": 3780,
@@ -408,12 +495,26 @@
           "id": "m4n2",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": true,
+          "percussion": false
+        },
+        {
+          "id": "m4n2-tie",
+          "pitches": [
+            {
+              "step": 3,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -422,7 +523,7 @@
           "id": "m4n3",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -436,8 +537,8 @@
           "id": "m4n4",
           "pitches": [
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -450,7 +551,7 @@
           "id": "m4n5",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -464,8 +565,8 @@
           "id": "m4n6",
           "pitches": [
             {
-              "step": 4,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -484,12 +585,21 @@
           "id": "m5n0",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
-          "ticks": 5040,
-          "den": 4,
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m5n0-rest",
+          "pitches": [],
+          "ticks": 2520,
+          "den": 8,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -512,12 +622,26 @@
           "id": "m5n2",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": true,
+          "percussion": false
+        },
+        {
+          "id": "m5n2-tie",
+          "pitches": [
+            {
+              "step": 3,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -526,7 +650,7 @@
           "id": "m5n3",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -540,8 +664,8 @@
           "id": "m5n4",
           "pitches": [
             {
-              "step": 10,
-              "alter": 0
+              "step": 8,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -554,7 +678,7 @@
           "id": "m5n5",
           "pitches": [
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -569,7 +693,7 @@
           "pitches": [
             {
               "step": 5,
-              "alter": 0
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -588,7 +712,7 @@
           "id": "m6n0",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -616,7 +740,7 @@
           "id": "m6n2",
           "pitches": [
             {
-              "step": 12,
+              "step": 10,
               "alter": 0
             }
           ],
@@ -630,7 +754,7 @@
           "id": "m6n3",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -644,12 +768,26 @@
           "id": "m6n4",
           "pitches": [
             {
-              "step": 4,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": true,
+          "percussion": false
+        },
+        {
+          "id": "m6n4-tie",
+          "pitches": [
+            {
+              "step": 2,
+              "alter": -1
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -658,8 +796,8 @@
           "id": "m6n5",
           "pitches": [
             {
-              "step": 4,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -672,7 +810,7 @@
           "id": "m6n6",
           "pitches": [
             {
-              "step": 2,
+              "step": 0,
               "alter": 0
             }
           ],
@@ -686,7 +824,7 @@
           "id": "m6n7",
           "pitches": [
             {
-              "step": 6,
+              "step": 4,
               "alter": 0
             }
           ],
@@ -700,7 +838,7 @@
           "id": "m6n8",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
@@ -720,12 +858,30 @@
           "id": "m7n0",
           "pitches": [
             {
-              "step": 5,
+              "step": 3,
               "alter": 0
             }
           ],
-          "ticks": 20160,
-          "den": 1,
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m7n1",
+          "pitches": [],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m7n2",
+          "pitches": [],
+          "ticks": 10080,
+          "den": 2,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -749,16 +905,25 @@
           "id": "m8n1",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m8n1-rest",
+          "pitches": [],
+          "ticks": 1260,
+          "den": 16,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -767,11 +932,11 @@
           "id": "m8n2",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -785,11 +950,11 @@
           "id": "m8n3",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -803,12 +968,12 @@
           "id": "m8n4",
           "pitches": [
             {
-              "step": 8,
+              "step": 4,
               "alter": 0
             },
             {
-              "step": 11,
-              "alter": 0
+              "step": 9,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -821,12 +986,12 @@
           "id": "m8n5",
           "pitches": [
             {
-              "step": 8,
+              "step": 4,
               "alter": 0
             },
             {
-              "step": 11,
-              "alter": 0
+              "step": 9,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -839,12 +1004,12 @@
           "id": "m8n6",
           "pitches": [
             {
-              "step": 8,
+              "step": 4,
               "alter": 0
             },
             {
-              "step": 11,
-              "alter": 0
+              "step": 9,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -857,12 +1022,12 @@
           "id": "m8n7",
           "pitches": [
             {
-              "step": 8,
+              "step": 3,
               "alter": 0
             },
             {
-              "step": 10,
-              "alter": 1
+              "step": 8,
+              "alter": 0
             }
           ],
           "ticks": 2520,
@@ -875,12 +1040,12 @@
           "id": "m8n8",
           "pitches": [
             {
-              "step": 8,
+              "step": 3,
               "alter": 0
             },
             {
-              "step": 10,
-              "alter": 1
+              "step": 8,
+              "alter": 0
             }
           ],
           "ticks": 2520,
@@ -908,16 +1073,25 @@
           "id": "m9n1",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m9n1-rest",
+          "pitches": [],
+          "ticks": 1260,
+          "den": 16,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -926,11 +1100,11 @@
           "id": "m9n2",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -944,11 +1118,11 @@
           "id": "m9n3",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -962,12 +1136,12 @@
           "id": "m9n4",
           "pitches": [
             {
-              "step": 8,
+              "step": 4,
               "alter": 0
             },
             {
-              "step": 11,
-              "alter": 0
+              "step": 9,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -980,12 +1154,12 @@
           "id": "m9n5",
           "pitches": [
             {
-              "step": 8,
+              "step": 4,
               "alter": 0
             },
             {
-              "step": 11,
-              "alter": 0
+              "step": 9,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -998,12 +1172,12 @@
           "id": "m9n6",
           "pitches": [
             {
-              "step": 8,
+              "step": 3,
               "alter": 0
             },
             {
-              "step": 10,
-              "alter": 1
+              "step": 8,
+              "alter": 0
             }
           ],
           "ticks": 2520,
@@ -1016,11 +1190,11 @@
           "id": "m9n7",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1049,12 +1223,12 @@
           "id": "m10n1",
           "pitches": [
             {
-              "step": 5,
-              "alter": 0
+              "step": 1,
+              "alter": -1
             },
             {
-              "step": 7,
-              "alter": 0
+              "step": 5,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1067,12 +1241,12 @@
           "id": "m10n2",
           "pitches": [
             {
-              "step": 5,
-              "alter": 0
+              "step": 1,
+              "alter": -1
             },
             {
-              "step": 7,
-              "alter": 0
+              "step": 5,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1085,12 +1259,12 @@
           "id": "m10n3",
           "pitches": [
             {
-              "step": 5,
-              "alter": 0
+              "step": 1,
+              "alter": -1
             },
             {
-              "step": 7,
-              "alter": 0
+              "step": 5,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1103,12 +1277,12 @@
           "id": "m10n4",
           "pitches": [
             {
-              "step": 5,
-              "alter": 0
+              "step": 1,
+              "alter": -1
             },
             {
-              "step": 7,
-              "alter": 0
+              "step": 5,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -1121,12 +1295,12 @@
           "id": "m10n5",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1139,12 +1313,12 @@
           "id": "m10n6",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1157,12 +1331,12 @@
           "id": "m10n7",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1175,12 +1349,12 @@
           "id": "m10n8",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -1199,12 +1373,12 @@
           "id": "m11n0",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1217,11 +1391,11 @@
           "id": "m11n1",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1235,11 +1409,11 @@
           "id": "m11n2",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1253,11 +1427,11 @@
           "id": "m11n3",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1271,12 +1445,12 @@
           "id": "m11n4",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -1289,11 +1463,11 @@
           "id": "m11n5",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1307,26 +1481,26 @@
           "id": "m11n6",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
+          "ticks": 3780,
           "den": 8,
-          "dots": 0,
+          "dots": 1,
           "tie": false,
           "percussion": false
         },
         {
           "id": "m11n7",
           "pitches": [],
-          "ticks": 3780,
+          "ticks": 2520,
           "den": 8,
-          "dots": 1,
+          "dots": 0,
           "tie": false,
           "percussion": false
         }
@@ -1349,16 +1523,25 @@
           "id": "m12n1",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m12n1-rest",
+          "pitches": [],
+          "ticks": 1260,
+          "den": 16,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -1367,11 +1550,11 @@
           "id": "m12n2",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1385,11 +1568,11 @@
           "id": "m12n3",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1403,12 +1586,12 @@
           "id": "m12n4",
           "pitches": [
             {
-              "step": 8,
+              "step": 4,
               "alter": 0
             },
             {
-              "step": 11,
-              "alter": 0
+              "step": 9,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1421,12 +1604,12 @@
           "id": "m12n5",
           "pitches": [
             {
-              "step": 8,
+              "step": 4,
               "alter": 0
             },
             {
-              "step": 11,
-              "alter": 0
+              "step": 9,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1439,12 +1622,12 @@
           "id": "m12n6",
           "pitches": [
             {
-              "step": 8,
+              "step": 4,
               "alter": 0
             },
             {
-              "step": 11,
-              "alter": 0
+              "step": 9,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -1457,12 +1640,12 @@
           "id": "m12n7",
           "pitches": [
             {
-              "step": 8,
+              "step": 3,
               "alter": 0
             },
             {
-              "step": 10,
-              "alter": 1
+              "step": 8,
+              "alter": 0
             }
           ],
           "ticks": 2520,
@@ -1475,12 +1658,12 @@
           "id": "m12n8",
           "pitches": [
             {
-              "step": 8,
+              "step": 3,
               "alter": 0
             },
             {
-              "step": 10,
-              "alter": 1
+              "step": 8,
+              "alter": 0
             }
           ],
           "ticks": 2520,
@@ -1508,16 +1691,25 @@
           "id": "m13n1",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
-          "den": 8,
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m13n1-rest",
+          "pitches": [],
+          "ticks": 1260,
+          "den": 16,
           "dots": 0,
           "tie": false,
           "percussion": false
@@ -1526,11 +1718,11 @@
           "id": "m13n2",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1544,11 +1736,11 @@
           "id": "m13n3",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1562,12 +1754,12 @@
           "id": "m13n4",
           "pitches": [
             {
-              "step": 8,
+              "step": 4,
               "alter": 0
             },
             {
-              "step": 11,
-              "alter": 0
+              "step": 9,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1580,12 +1772,12 @@
           "id": "m13n5",
           "pitches": [
             {
-              "step": 8,
+              "step": 4,
               "alter": 0
             },
             {
-              "step": 11,
-              "alter": 0
+              "step": 9,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -1598,12 +1790,12 @@
           "id": "m13n6",
           "pitches": [
             {
-              "step": 8,
+              "step": 3,
               "alter": 0
             },
             {
-              "step": 10,
-              "alter": 1
+              "step": 8,
+              "alter": 0
             }
           ],
           "ticks": 2520,
@@ -1616,11 +1808,11 @@
           "id": "m13n7",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1649,12 +1841,12 @@
           "id": "m14n1",
           "pitches": [
             {
-              "step": 5,
-              "alter": 0
+              "step": 1,
+              "alter": -1
             },
             {
-              "step": 7,
-              "alter": 0
+              "step": 5,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1667,12 +1859,12 @@
           "id": "m14n2",
           "pitches": [
             {
-              "step": 5,
-              "alter": 0
+              "step": 1,
+              "alter": -1
             },
             {
-              "step": 7,
-              "alter": 0
+              "step": 5,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1685,12 +1877,12 @@
           "id": "m14n3",
           "pitches": [
             {
-              "step": 5,
-              "alter": 0
+              "step": 1,
+              "alter": -1
             },
             {
-              "step": 7,
-              "alter": 0
+              "step": 5,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1703,12 +1895,12 @@
           "id": "m14n4",
           "pitches": [
             {
-              "step": 5,
-              "alter": 0
+              "step": 1,
+              "alter": -1
             },
             {
-              "step": 7,
-              "alter": 0
+              "step": 5,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -1721,12 +1913,12 @@
           "id": "m14n5",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1739,12 +1931,12 @@
           "id": "m14n6",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1757,12 +1949,12 @@
           "id": "m14n7",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1775,12 +1967,12 @@
           "id": "m14n8",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -1799,12 +1991,12 @@
           "id": "m15n0",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 2520,
@@ -1817,11 +2009,11 @@
           "id": "m15n1",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1835,11 +2027,11 @@
           "id": "m15n2",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1853,11 +2045,11 @@
           "id": "m15n3",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1871,12 +2063,12 @@
           "id": "m15n4",
           "pitches": [
             {
-              "step": 6,
-              "alter": 0
+              "step": 2,
+              "alter": -1
             },
             {
-              "step": 8,
-              "alter": 0
+              "step": 6,
+              "alter": -1
             }
           ],
           "ticks": 1260,
@@ -1889,11 +2081,11 @@
           "id": "m15n5",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
@@ -1907,26 +2099,26 @@
           "id": "m15n6",
           "pitches": [
             {
-              "step": 7,
-              "alter": 1
+              "step": 3,
+              "alter": 0
             },
             {
-              "step": 9,
+              "step": 7,
               "alter": 0
             }
           ],
-          "ticks": 2520,
+          "ticks": 3780,
           "den": 8,
-          "dots": 0,
+          "dots": 1,
           "tie": false,
           "percussion": false
         },
         {
           "id": "m15n7",
           "pitches": [],
-          "ticks": 3780,
+          "ticks": 2520,
           "den": 8,
-          "dots": 1,
+          "dots": 0,
           "tie": false,
           "percussion": false
         }
@@ -1951,13 +2143,13 @@
       "id": "p2",
       "from": 8,
       "section": "",
-      "motif": "C"
+      "motif": "B"
     },
     {
       "id": "p3",
       "from": 12,
       "section": "",
-      "motif": "C",
+      "motif": "B",
       "related": "p2"
     }
   ]
