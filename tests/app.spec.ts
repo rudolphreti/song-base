@@ -199,7 +199,7 @@ test("metronome, loop, practice range and step mode", async ({ page: p }) => {
   await p.locator('[title="Vorige Note"]').click();
   await expect(p.locator(".hit.current")).toHaveAttribute("data-note", "m1n0");
 });
-test("GM samples, wheel, pinch and fullscreen controls", async ({
+test("GM samples, scrolling, Ctrl+wheel, pinch and fullscreen controls", async ({
   page: p,
 }) => {
   await p.addInitScript(() => {
@@ -218,6 +218,7 @@ test("GM samples, wheel, pinch and fullscreen controls", async ({
   await expect(p.locator("body")).toHaveAttribute("data-sample", /\d+/);
   await p.locator(".play").click();
   await voice.selectOption({ label: "Marimba" });
+  await p.setViewportSize({ width: 1280, height: 580 });
   const rows = p.locator(".score .staff");
   const groups = () =>
     rows.evaluateAll((els) => els.map((e) => e.getAttribute("data-measures")));
@@ -225,7 +226,14 @@ test("GM samples, wheel, pinch and fullscreen controls", async ({
   const width = () => rows.first().evaluate((e) => e.clientWidth);
   const initial = await width();
   await p.mouse.move(480, 380);
+  await p.mouse.wheel(0, 120);
+  await expect
+    .poll(() => p.locator(".score").evaluate((e) => e.scrollTop))
+    .toBeGreaterThan(0);
+  expect(await width()).toBe(initial);
+  await p.keyboard.down("Control");
   await p.mouse.wheel(0, -120);
+  await p.keyboard.up("Control");
   await expect.poll(width).toBeGreaterThan(initial);
   await expect(p.locator(".fit")).not.toHaveText("100%");
   expect(await groups()).toEqual(original);

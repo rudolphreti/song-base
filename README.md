@@ -17,7 +17,7 @@ Otwórz adres podany przez Vite. Tryb offline działa w wersji produkcyjnej po z
 
 Domyślnie usłyszysz MIDI Glockenspiel (General MIDI, program 10). Na liście nad nutami możesz wybrać także fortepian, marimbę lub wibrafon. Próbki działają offline. Źródło i licencję znajdziesz w [public/credits.txt](public/credits.txt).
 
-Powiększaj nuty rolką myszy lub dwoma palcami. Przeciągaj zapis, aby go przesuwać. Kliknięcie przycisku z procentami przywraca dopasowanie do ekranu. Na pełnym ekranie porusz myszą lub dotknij ekranu, aby pokazać sterowanie. Przy imporcie ABC i MusicXML aplikacja korzysta z podziałów na systemy. Gdy ich brak, grupuje po cztery takty, dołączając przedtakt do pierwszej grupy.
+Rolka myszy przewija nuty. Aby zmienić powiększenie, przytrzymaj Ctrl (Strg) i obróć rolkę. Na ekranie dotykowym użyj dwóch palców. Przeciągaj zapis, aby go przesuwać. Kliknięcie przycisku z procentami przywraca dopasowanie do ekranu. Na pełnym ekranie porusz myszą lub dotknij ekranu, aby pokazać sterowanie. Przy imporcie ABC i MusicXML aplikacja korzysta z podziałów na systemy. Gdy ich brak, grupuje po cztery takty, dołączając przedtakt do pierwszej grupy.
 
 Wybierz kartę lub przycisk odtwarzania. Kliknięcie nuty ustawia pozycję i odtwarza dźwięk. Podczas gry przenosi odtwarzanie we wskazane miejsce. Użyj strzałek przy odtwarzaczu, żeby ćwiczyć krokowo. Kliknij BPM, aby przywrócić tempo. Ustawienia zawierają zakres taktów, wybór fraz i części, głośność, odliczanie i metronom. Przycisk pętli odnosi się do aktywnego zakresu. W trybie nauczyciela dostępne są dodatkowo tonacja, oznaczenia, podziały, ocena trudności i zestaw sztabek. Numery sztabek rosną według wysokości.
 

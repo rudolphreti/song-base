@@ -62,13 +62,11 @@ export function useZoom(
       );
     }
     function wheel(e: WheelEvent) {
-      if (e.shiftKey || !e.deltaY) return;
+      if (!e.ctrlKey || e.shiftKey || !e.deltaY) return;
       e.preventDefault();
       const delta = e.deltaMode ? e.deltaY * 24 : e.deltaY;
       zoomAt(
-        Math.exp(
-          -Math.max(-200, Math.min(200, delta)) * (e.ctrlKey ? 0.009 : 0.0016),
-        ),
+        Math.exp(-Math.max(-200, Math.min(200, delta)) * 0.0016),
         e.clientX,
         e.clientY,
       );
