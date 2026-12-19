@@ -1,0 +1,102 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync, existsSync } from "node:fs";
+import {
+  schema,
+  sequence,
+  lines,
+  signature,
+  midi,
+  transpose,
+  analyze,
+  chromatic,
+  label,
+  name,
+  fits,
+  capacity,
+  Q,
+  sum,
+  mod,
+  keyAt,
+  tonic,
+} from "../src/music";
+import { readABC, loadSongs } from "../src/import";
+import { pulses, position } from "../src/audio";
+import { instrument } from "../src/settings";
+const dir = "../song-base-sources/repertuar.private.json";
+const songs = Object.values(
+  import.meta.glob("../src/data/*.json", { eager: true, import: "default" }),
+)
+  .map((v) => schema.parse(v))
+  .concat(existsSync(dir) ? loadSongs(readFileSync(dir, "utf8")) : []);
+describe("repertoire", () => {
+  for (const s of songs)
+    it(s.title, () => {
+      expect(lines(s).flat()).toEqual(s.measures.map((_, i) => i));
+      for (const m of s.measures)
+        if (!m.partial) expect(sum(m)).toBe(capacity(m.meter));
+      const events = sequence(s);
+      expect(
+        events.every(
+          (e, i) => !i || events[i - 1].time + events[i - 1].n.ticks === e.time,
+        ),
+      ).toBe(true);
+      for (let d = -12; d <= 12; d++) {
+        const k = keyAt(s.key, d);
+        expect(tonic(k)).toBe(mod(tonic(s.key) + d));
+        expect(k.endsWith("m")).toBe(s.key.endsWith("m"));
+        const pitches = s.measures.flatMap((b) =>
+          b.notes.flatMap((n) => n.pitches),
+        );
+        expect(
+          pitches.every((p) => midi(transpose(p, s.key, d)) === midi(p) + d),
+        ).toBe(true);
+      }
+    });
+});
+it("Ode", () => {
+  expect(lines(songs[0]).map((r) => r.length)).toEqual([4, 4, 4, 4]);
+  expect(
+    sequence(songs[0])
+      .slice(0, 4)
+      .map((e) => midi(e.n.pitches[0])),
+  ).toEqual([64, 64, 65, 67]);
+  expect(analyze(songs[0]).tones).toEqual([60, 62, 64, 65, 67]);
+});
+it("stable spelling", () => {
+  expect(name(chromatic(71))).toBe("H");
+  expect(name(chromatic(70))).toBe("B");
+  expect(name(chromatic(71), true)).toBe("B");
+  expect(name(chromatic(70), true)).toBe("Bb");
+  expect(name(transpose(chromatic(64), "C", 2))).toBe("Fis");
+  expect(name(transpose(chromatic(71), "C", -1))).toBe("Ais");
+  expect(signature("F")).toEqual([0, 0, 0, 0, 0, 0, -1]);
+  expect(label(transpose(chromatic(60), "C", 12), 3, "C", [])).toBe("C5");
+  expect(label(chromatic(62), 5, "D", [])).toBe("1");
+  expect(label(chromatic(65), 4, "C", [])).toBe("Fa");
+  expect(label(chromatic(65), 6, "C", instrument(0))).toBe("4");
+});
+it("instrument fit", () => {
+  expect(instrument(3, 42).at(-1)).toBe(77);
+  expect(fits([62, 64, 66, 67, 69], instrument(0))).toContain(-2);
+  expect(fits([60, 61, 62], instrument(0))).toEqual([]);
+});
+it("pickup, tuplets, repeat endings and validation", () => {
+  const s = readABC("X:1\nT:Test\nL:1/8\nM:4/4\nK:C\nC2|:(3CDE F6|1G8:|2A6|");
+  expect(schema.parse(s).measures[0].notes[0].ticks).toBe(Q);
+  expect(
+    sequence(s)
+      .filter((e) => e.tick === 0)
+      .map((e) => e.i),
+  ).toEqual([0, 1, 2, 1, 3]);
+  expect(loadSongs(JSON.stringify(s))).toEqual([s]);
+  s.measures[1].notes.pop();
+  expect(() => schema.parse(s)).toThrow();
+});
+it("clock and tempo", () => {
+  const start = position(0, 1.25, 120, Q);
+  expect(position(start, 0.5, 60, Q)).toBe(3 * Q);
+  expect(pulses("6/8", 1)).toEqual([0, Q * 1.5]);
+  expect(pulses("3/8", 1)).toHaveLength(3);
+  expect(pulses("3/4", 2)).toHaveLength(6);
+  expect(pulses("4/4", 1)).toHaveLength(4);
+});

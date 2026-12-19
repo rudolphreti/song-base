@@ -1,0 +1,495 @@
+{
+  "version": 1,
+  "id": "song-03",
+  "title": "O du lieber Augustin",
+  "aliases": [],
+  "composer": "Trad.",
+  "category": 0,
+  "difficulty": 2,
+  "key": "C",
+  "tempo": 92,
+  "unit": 2520,
+  "source": "DOCX 9–10 ABC",
+  "verified": true,
+  "publish": true,
+  "measures": [
+    {
+      "id": "m0",
+      "meter": "3/8",
+      "notes": [
+        {
+          "id": "m0n0",
+          "pitches": [],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m0n1",
+          "pitches": [
+            {
+              "step": 0,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m0n2",
+          "pitches": [
+            {
+              "step": 2,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "meter": "3/8",
+      "notes": [
+        {
+          "id": "m1n0",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m1n1",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m1n2",
+          "pitches": [
+            {
+              "step": 5,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m1n3",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m1n4",
+          "pitches": [
+            {
+              "step": 3,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "meter": "3/8",
+      "notes": [
+        {
+          "id": "m2n0",
+          "pitches": [
+            {
+              "step": 2,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m2n1",
+          "pitches": [
+            {
+              "step": 0,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m2n2",
+          "pitches": [
+            {
+              "step": 0,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "meter": "3/8",
+      "notes": [
+        {
+          "id": "m3n0",
+          "pitches": [
+            {
+              "step": 1,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m3n1",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m3n2",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "meter": "3/8",
+      "notes": [
+        {
+          "id": "m4n0",
+          "pitches": [
+            {
+              "step": 2,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m4n1",
+          "pitches": [
+            {
+              "step": 0,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m4n2",
+          "pitches": [
+            {
+              "step": 0,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "meter": "3/8",
+      "notes": [
+        {
+          "id": "m5n0",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m5n1",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m5n2",
+          "pitches": [
+            {
+              "step": 5,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m5n3",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m5n4",
+          "pitches": [
+            {
+              "step": 3,
+              "alter": 0
+            }
+          ],
+          "ticks": 1260,
+          "den": 16,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "meter": "3/8",
+      "notes": [
+        {
+          "id": "m6n0",
+          "pitches": [
+            {
+              "step": 2,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m6n1",
+          "pitches": [
+            {
+              "step": 0,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m6n2",
+          "pitches": [
+            {
+              "step": 0,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "meter": "3/8",
+      "notes": [
+        {
+          "id": "m7n0",
+          "pitches": [
+            {
+              "step": 1,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m7n1",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m7n2",
+          "pitches": [
+            {
+              "step": 4,
+              "alter": 0
+            }
+          ],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "meter": "3/8",
+      "notes": [
+        {
+          "id": "m8n0",
+          "pitches": [
+            {
+              "step": 0,
+              "alter": 0
+            }
+          ],
+          "ticks": 5040,
+          "den": 4,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        },
+        {
+          "id": "m8n1",
+          "pitches": [],
+          "ticks": 2520,
+          "den": 8,
+          "dots": 0,
+          "tie": false,
+          "percussion": false
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p0",
+      "from": 0,
+      "section": "",
+      "motif": "A"
+    },
+    {
+      "id": "p1",
+      "from": 5,
+      "section": "",
+      "motif": "B"
+    }
+  ]
+}

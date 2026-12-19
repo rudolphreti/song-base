@@ -1,0 +1,197 @@
+import { test, expect } from "@playwright/test";
+import { existsSync } from "node:fs";
+const pack = "../song-base-sources/repertuar.private.json";
+test("library, private import, SVG, player and printing", async ({
+  page: p,
+}, info) => {
+  const errors: string[] = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  await p.goto("/");
+  await p.locator(".mode").click();
+  const all = existsSync(pack);
+  if (all) await p.locator("input[type=file]").setInputFiles(pack);
+  const cards = p.locator(".card");
+  await expect(cards).toHaveCount(all ? 19 : 8);
+  for (let i = 0; i < (await cards.count()); i++) {
+    await cards.nth(i).click();
+    await expect(p.locator(".staff svg").first()).toBeVisible({
+      timeout: 3000,
+    });
+    const count = await p.locator(".hit").count();
+    expect(count).toBeGreaterThan(10);
+    const bad = await p.locator(".staff svg").evaluateAll((svgs) =>
+      svgs.flatMap((s, i) => {
+        const v = (s as SVGSVGElement).viewBox.baseVal;
+        const nodes = Array.from(
+          s.querySelectorAll<SVGGraphicsElement>("text[data-note]"),
+        );
+        return nodes.some((e, j) => {
+          const a = e.getBBox(),
+            b = nodes[j + 1]?.getBBox();
+          return (
+            a.x < 0 ||
+            a.x + a.width > v.width ||
+            a.y + a.height > v.height ||
+            (b && Math.abs(a.y - b.y) < 5 && a.x + a.width > b.x)
+          );
+        })
+          ? [i]
+          : [];
+      }),
+    );
+    expect.soft(bad, "song " + i).toEqual([]);
+    if (i === 0) {
+      await p.locator(".play").click();
+      await expect(p.locator(".hit.current")).not.toHaveAttribute(
+        "data-note",
+        "m0n0",
+      );
+      await p.locator('[title="+5"]').click();
+      await p.locator(".play").click();
+      await p.locator('[title="Instrument"]').click();
+      await expect(p.locator(".keys button")).toHaveCount(5);
+      await p.locator('[title="Instrument"]').click();
+      await p.locator('[title="Vollbild"]').click();
+      await expect
+        .poll(() => p.evaluate(() => !!document.fullscreenElement))
+        .toBe(true);
+      await p.screenshot({ path: info.outputPath("full.png") });
+      await p.locator('[title="Vollbild"]').click();
+    }
+    if ([0, 2, 11, 13, 15].includes(i))
+      await p.screenshot({ path: info.outputPath("song" + i + ".png") });
+    await p.locator(".practice .heading button").first().click();
+  }
+  expect(errors).toEqual([]);
+  await p.locator(".library .actions button").last().click();
+  await cards.first().click();
+  await cards.nth(1).click();
+  await p.locator(".library .primary").click();
+  await expect(p.locator(".paper")).toHaveCount(2);
+  for (const i of [1, 2]) {
+    await p.locator("details select").nth(1).selectOption(String(i));
+    await p.emulateMedia({ media: "print" });
+    await expect(p.locator("header")).toBeHidden();
+    const pdf = await p.pdf({
+      preferCSSPageSize: true,
+      path: info.outputPath("print" + i + ".pdf"),
+    });
+    expect(pdf.length).toBeGreaterThan(5000);
+    expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(2);
+    await p.emulateMedia({ media: "screen" });
+  }
+});
+test("sizes", async ({ page: p }, info) => {
+  await p.goto("/");
+  for (const [width, height] of [
+    [1440, 920],
+    [768, 1024],
+    [390, 844],
+    [844, 390],
+    [320, 640],
+  ]) {
+    await p.setViewportSize({ width, height });
+    for (const view of ["library", "practice"]) {
+      if (view === "practice") await p.locator(".card").first().click();
+      await p.screenshot({ path: info.outputPath(view + width + ".png") });
+      expect
+        .soft(
+          await p.evaluate(() => document.documentElement.scrollWidth),
+          view + width,
+        )
+        .toBeLessThanOrEqual(width);
+    }
+    await p.locator(".practice button").first().click();
+  }
+});
+test("teacher, note selection, fitting, transposition, local storage, partial print", async ({
+  page: p,
+}) => {
+  await p.goto("/");
+  await p.locator(".lang select").selectOption("1");
+  await p.locator(".mode").click();
+  await p.locator(".heart").first().click();
+  await p.reload();
+  await expect(p.locator(".heart").first()).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await p.locator(".card").first().click();
+  await p.locator(".hit").nth(3).click();
+  await expect(p.locator(".hit.current")).toHaveAttribute("data-note", "m0n3");
+  await p.locator('[title="Ustawienia"]').click();
+  const key = p.locator("details").filter({ hasText: "Tonacja" }).first();
+  await key.locator("summary").click();
+  await key.locator("select").first().selectOption("2");
+  await expect(p.locator(".staff text[data-note]").first()).toHaveText("Fis");
+  await key.locator("button.primary").click();
+  await expect(p.locator(".staff text[data-note]").first()).toHaveText("E");
+  await p.locator("aside .icon").first().click();
+  await p.locator('[title="Drukuj"]').click();
+  const part = p.locator("details").filter({ hasText: "Ćwicz" });
+  await part.locator("summary").click();
+  await part.locator("select").nth(1).selectOption("1");
+  await part.locator("select").nth(2).selectOption("2");
+  await expect(p.locator(".paper .hit")).toHaveCount(8);
+  await expect(p.locator(".paper svg")).toHaveCount(1);
+});
+test("ABC and MusicXML local imports", async ({ page: p }) => {
+  await p.goto("/");
+  await p.locator(".mode").click();
+  await p.locator("input[type=file]").setInputFiles([
+    {
+      name: "probe.abc",
+      mimeType: "text/plain",
+      buffer: Buffer.from("X:1\nT:Probe ABC\nL:1/4\nM:4/4\nK:C\nCDEF|G4|"),
+    },
+    {
+      name: "probe.xml",
+      mimeType: "text/xml",
+      buffer: Buffer.from(
+        "<score-partwise><work-title>Probe XML</work-title><part><measure><attributes><divisions>1</divisions></attributes><note><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>4</duration></note></measure></part></score-partwise>",
+      ),
+    },
+  ]);
+  await p.locator(".search input").fill("Probe");
+  await expect(p.locator(".card")).toHaveCount(2);
+  await p.locator(".card").filter({ hasText: "Probe XML" }).click();
+  await expect(p.locator(".staff text[data-note]")).toHaveText("B");
+});
+test("metronome, loop, practice range and step mode", async ({ page: p }) => {
+  await p.goto("/");
+  await p.locator(".card").first().click();
+  await p.locator("[title=Einstellungen]").click();
+  await p
+    .locator("details")
+    .first()
+    .locator("select")
+    .nth(1)
+    .selectOption({ label: "2" });
+  await p
+    .locator("details")
+    .first()
+    .locator("select")
+    .nth(2)
+    .selectOption({ label: "2" });
+  await p.locator("aside .icon").first().click();
+  await p.locator("[title=Wiederholen]").click();
+  await p.locator("[title=Metronom]").click();
+  await p.locator(".speed input").press("End");
+  await p.locator(".play").click();
+  await expect(p.locator(".pulse")).toBeVisible();
+  await p.waitForFunction(
+    () => !!document.querySelector(".hit.current[data-note=m1n3]"),
+    null,
+    { timeout: 4000, polling: "raf" },
+  );
+  await p.waitForFunction(
+    () => !!document.querySelector(".hit.current[data-note=m1n0]"),
+    null,
+    { timeout: 4000, polling: "raf" },
+  );
+  await p.locator("[title=Stop]").click();
+  await p.locator('[title="Nächste Note"]').click();
+  await expect(p.locator(".hit.current")).toHaveAttribute("data-note", "m1n1");
+  await p.locator('[title="Vorige Note"]').click();
+  await expect(p.locator(".hit.current")).toHaveAttribute("data-note", "m1n0");
+});

@@ -1,0 +1,233 @@
+import { Context, start, getContext } from "tone";
+import { sequence, midi, Q, type Song, capacity, sum } from "./music";
+import { useStore, options } from "./settings";
+let context: AudioContext;
+export async function unlock() {
+  await start();
+  context = (getContext() as Context).rawContext as AudioContext;
+  if (context.state === "suspended") await context.resume();
+}
+const scheduled = new Map<OscillatorNode, number>();
+let bus: GainNode;
+function reset() {
+  if (bus) {
+    bus.gain.cancelScheduledValues(context.currentTime);
+    bus.gain.setTargetAtTime(0, context.currentTime, 0.004);
+  }
+  if (context) {
+    bus = context.createGain();
+    bus.connect(context.destination);
+  }
+}
+function tone(
+  hz: number,
+  time: number,
+  length: number,
+  volume: number,
+  type: number,
+) {
+  if (!volume) return;
+  if (!bus) reset();
+  const parts =
+    type === 2 ? [1] : type ? [1, 2, 3, 4, 5] : [1, 2.01, 2.76, 5.4];
+  parts.forEach((f, i) => {
+    if (hz * f > 18000) return;
+    const o = context.createOscillator(),
+      g = context.createGain();
+    o.frequency.value = hz * f;
+    o.connect(g).connect(bus);
+    const end = time + Math.min(length + (type === 0 ? 0.34 : 0.08), 4);
+    g.gain.setValueAtTime(0, time);
+    g.gain.linearRampToValueAtTime(
+      Math.max(0.00002, (0.0024 * volume) / (i * 3 + 1)),
+      time + 0.004,
+    );
+    g.gain.exponentialRampToValueAtTime(0.00001, end);
+    scheduled.set(o, time);
+    o.onended = () => scheduled.delete(o);
+    o.start(time);
+    o.stop(end + 0.01);
+  });
+}
+function hit(n: number, time: number, len: number) {
+  const p = useStore.getState();
+  tone(440 * 2 ** ((n + 12 * p.oct - 69) / 12), time, len, p.volume, p.voice);
+}
+export async function preview(ns: number[]) {
+  await unlock();
+  ns.forEach((n) => hit(n, context.currentTime, 0.6));
+}
+export function pulses(meter: string, division: number) {
+  const [a, b] = meter.split("/").map(Number),
+    beat = (((4 * Q) / b) * (a === 6 && b === 8 ? 3 : 1)) / division;
+  return Array.from(
+    { length: Math.round(capacity(meter) / beat) },
+    (_, i) => i * beat,
+  );
+}
+export const position = (
+  tick: number,
+  seconds: number,
+  bpm: number,
+  unit: number,
+) => tick + (seconds * bpm * unit) / 60;
+export type Cursor = {
+  index: number;
+  beat: number;
+  count: number;
+  playing: boolean;
+};
+export function player(song: Song, update: (s: Cursor) => void) {
+  const { from, to } = options(song, useStore.getState());
+  const events = sequence(song, from, to);
+  const total = events.at(-1)!.time + events.at(-1)!.n.ticks;
+  let progress = 0,
+    at = 0,
+    next = 0,
+    bpm = 0,
+    frame = 0,
+    last = "",
+    generation = 0,
+    playing = false,
+    beat = 0;
+  const meter = song.measures[from].meter;
+  const report = (index: number, count = 0) => {
+    const key = [index, count, beat, playing].join("/");
+    if (key !== last) {
+      last = key;
+      update({ index, count, playing, beat });
+    }
+  };
+  const indexAt = (tick: number) =>
+    Math.max(
+      0,
+      events.findLastIndex((e) => e.time <= tick),
+    );
+  function stop(back = true) {
+    generation++;
+    cancelAnimationFrame(frame);
+    playing = false;
+    reset();
+    if (back) {
+      progress = 0;
+      beat = 0;
+    }
+    report(indexAt(progress));
+  }
+  function jump(index: number, listen = true) {
+    stop(false);
+    const e = events[Math.max(0, Math.min(events.length - 1, index))];
+    progress = e.time;
+    report(indexAt(progress));
+    if (listen)
+      preview(
+        e.n.pitches.map(
+          (p) => midi(p) + options(song, useStore.getState()).shift,
+        ),
+      );
+  }
+  let firstTick = 0;
+  let clicks: { time: number; accent: boolean }[] = [];
+  function step() {
+    const now = context.currentTime,
+      p = useStore.getState(),
+      o = options(song, p);
+    progress = position(progress, now - at, bpm, song.unit);
+    at = now;
+    if (progress >= total) {
+      if (!p.loop && !p.alone) {
+        stop();
+        return;
+      }
+      progress %= total;
+      next = 0;
+      firstTick = 0;
+    }
+    const idx = indexAt(progress);
+    if (o.tempo !== bpm) {
+      // Rebase at the current musical tick. Cancel only future attacks.
+      bpm = o.tempo;
+      for (const [osc, t] of scheduled) if (t > now) osc.stop(now);
+      next = progress;
+    }
+    const rate = (bpm * song.unit) / 60,
+      end = progress + 0.09 * rate;
+    for (const [j, e] of events.entries()) {
+      if (e.time >= end) break;
+      if (e.time < next || p.alone) continue;
+      if (
+        j &&
+        events[j - 1].n.tie &&
+        events[j - 1].i + 1 >= e.i &&
+        firstTick !== e.time
+      )
+        continue;
+      let len = e.n.ticks;
+      for (let k = j; events[k]?.n.tie && events[k + 1]; k++)
+        len += events[k + 1].n.ticks;
+      const when = Math.max(now, now + (e.time - progress) / rate);
+      if (e.n.percussion) tone(350, when, 0.06, p.volume, 2);
+      e.n.pitches.forEach((q) => hit(midi(q) + o.shift, when, len / rate));
+    }
+    for (const c of clicks) {
+      if (c.time >= end) break;
+      if (c.time >= next && (c.time < 0 || p.click || p.alone))
+        tone(
+          c.accent ? 1320 : 820,
+          Math.max(now, now + (c.time - progress) / rate),
+          0.045,
+          p.clickVol,
+          2,
+        );
+    }
+    next = end;
+    beat = clicks.findLastIndex((c) => c.time <= progress);
+    report(
+      idx,
+      Math.max(
+        0,
+        Math.ceil(-progress / (capacity(meter) / pulses(meter, 1).length)),
+      ),
+    );
+    frame = requestAnimationFrame(step);
+  }
+  async function play() {
+    const g = ++generation;
+    await unlock();
+    if (g !== generation) return;
+    reset();
+    const p = useStore.getState();
+    if (progress <= 0) progress = -capacity(meter) * p.count;
+    firstTick = progress;
+    next = progress;
+    at = context.currentTime;
+    playing = true;
+    bpm = options(song, p).tempo;
+    clicks = [];
+    for (let a = p.count; a > 0; a--)
+      pulses(meter, p.division).forEach((t) =>
+        clicks.push({ time: t - a * capacity(meter), accent: t === 0 }),
+      );
+    for (const e of events)
+      if (!e.tick) {
+        const b = song.measures[e.i],
+          offset = e.i === 0 ? capacity(b.meter) - sum(b) : 0;
+        pulses(b.meter, p.division).forEach((t) => {
+          if (t >= offset && t - offset < sum(b))
+            clicks.push({ time: e.time + t - offset, accent: t === 0 });
+        });
+      }
+    step();
+  }
+  return {
+    events,
+    play,
+    stop,
+    jump,
+    dispose() {
+      generation++;
+      cancelAnimationFrame(frame);
+      reset();
+    },
+  };
+}
