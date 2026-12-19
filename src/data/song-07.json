@@ -5,6 +5,7 @@
   "aliases": [],
   "composer": "John Francis Wade",
   "category": 1,
+  "seasons": ["winter"],
   "key": "C",
   "tempo": 88,
   "unit": 5040,

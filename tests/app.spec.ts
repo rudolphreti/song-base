@@ -378,3 +378,43 @@ test("an earlier import doesn't duplicate a bundled song or lose favourites", as
     "true",
   );
 });
+
+test("seasons combine with category and search, reset and persist teacher assignments", async ({
+  page: p,
+}) => {
+  await p.goto("/");
+  const cards = p.locator(".card");
+  const season = p
+    .locator(".tools")
+    .getByRole("combobox", { name: "Pory roku" });
+  await p.locator(".lang select").selectOption("1");
+  await season.selectOption({ label: "Zima" });
+  await expect(cards).toHaveCount(4);
+  await p.locator(".search input").fill("adeste");
+  await expect(cards).toHaveCount(1);
+  await p
+    .locator(".tools")
+    .getByRole("combobox", { name: "Kategoria" })
+    .selectOption({ label: "Filmowe" });
+  await expect(cards).toHaveCount(0);
+  await p.locator(".empty button").click();
+  await expect(season).toHaveValue("0");
+  await expect(cards).toHaveCount(19);
+  await season.selectOption({ label: "Cały rok" });
+  await expect(cards).toHaveCount(15);
+  await p.locator(".mode").click();
+  await cards.first().click();
+  await p.locator('[title="Ustawienia"]').click();
+  const section = p.locator("details").filter({ hasText: "Pory roku" }).first();
+  await section.locator("summary").click();
+  for (const name of ["Wiosna", "Lato"])
+    await section.getByRole("button", { name }).click();
+  await p.locator("aside .icon").first().click();
+  await p.locator(".practice .heading button").first().click();
+  await p.reload();
+  for (const label of ["Wiosna", "Lato"]) {
+    await season.selectOption({ label });
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toContainText("Ode an die Freude");
+  }
+});

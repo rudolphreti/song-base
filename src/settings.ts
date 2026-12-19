@@ -18,6 +18,7 @@ export const defaults = {
   selected: [] as number[],
   breaks: [] as number[],
   level: 0,
+  seasons: undefined as Song["seasons"],
   width: 0,
   numbers: false,
   motif: false,

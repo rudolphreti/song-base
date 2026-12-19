@@ -5,6 +5,7 @@
   "aliases": [],
   "composer": "Rolf Zuckowski",
   "category": 1,
+  "seasons": ["winter"],
   "key": "C",
   "tempo": 100,
   "unit": 5040,

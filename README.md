@@ -13,6 +13,10 @@ npm run dev
 
 Otwórz adres podany przez Vite. Tryb offline działa w wersji produkcyjnej po zakończeniu instalacji service workera na HTTPS lub localhost. Odśwież po pierwszym uruchomieniu. W przeglądarce obsługującej PWA możesz wybrać instalację aplikacji.
 
+## Pory roku
+
+W bibliotece wybierz porę roku obok kategorii. „Cały rok” pokazuje melodie bez oznaczeń sezonowych. Wybierz ponownie „Pory roku”, żeby wyświetlić wszystkie sezony. W trybie nauczyciela otwórz melodię i przejdź do Ustawienia → Pory roku. Możesz zaznaczyć kilka sezonów lub wybrać „Cały rok”, aby usunąć oznaczenia. Przypisania zapisują się w tej przeglądarce i trafiają do eksportu JSON.
+
 ## Ćwiczenie i druk
 
 Po zamknięciu karty aplikacja zapamiętuje melodię i ostatnią nutę w tej samej przeglądarce. Odtwarzanie wznawiasz przyciskiem Graj. Strzałka powrotu do biblioteki kończy sesję. Automatyczny powrót możesz wyłączyć w sekcji Ćwicz w ustawieniach.

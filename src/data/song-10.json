@@ -5,6 +5,7 @@
   "aliases": [],
   "composer": "James Lord Pierpont",
   "category": 1,
+  "seasons": ["winter"],
   "key": "C",
   "tempo": 110,
   "unit": 5040,

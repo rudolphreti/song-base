@@ -147,6 +147,7 @@ export const capacity = (m: string) => {
 };
 export const sum = (m: { notes: { ticks: number }[] }) =>
   m.notes.reduce((v, n) => v + n.ticks, 0);
+export const seasons = ["spring", "summer", "autumn", "winter"] as const;
 export const schema = z
   .object({
     version: z.literal(1),
@@ -154,6 +155,7 @@ export const schema = z
     title: id,
     aliases: z.array(z.string()),
     composer: z.string(),
+    seasons: z.array(z.enum(seasons)).max(4).optional(),
     category: z.number().int().min(0).max(4),
     difficulty: z.number().int().min(1).max(3).optional(),
     key: z

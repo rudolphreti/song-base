@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 import {
   schema,
+  seasons,
   label,
   analyze,
   fits,
@@ -126,7 +127,11 @@ function Choice({
   return (
     <label className="choice">
       <span>{title}</span>
-      <select value={value} onChange={(e) => change(+e.target.value)}>
+      <select
+        aria-label={title}
+        value={value}
+        onChange={(e) => change(+e.target.value)}
+      >
         {items.map((item, i) => (
           <option key={i} value={i}>
             {item}
@@ -280,6 +285,7 @@ function Library({
     [q, Q] = useState(""),
     [level, L] = useState(0),
     [cat, C] = useState(0),
+    [season, setSeason] = useState(0),
     [filter, F] = useState(false),
     [fit, M] = useState(false),
     [low, A] = useState(36),
@@ -294,6 +300,14 @@ function Library({
   const normalize = (s: string) =>
     s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l");
   const show = songs.filter((s) => {
+    const assigned = p.options[s.id]?.seasons ?? s.seasons ?? [];
+    if (
+      season &&
+      (season === seasons.length + 1
+        ? assigned.length > 0
+        : !assigned.includes(seasons[season - 1]))
+    )
+      return false;
     const a = analyze(s);
     return (
       (!tab || (tab === 1 ? p.stars : p.recent).includes(s.id)) &&
@@ -313,6 +327,7 @@ function Library({
     Q("");
     L(0);
     C(0);
+    setSeason(0);
     M(false);
     A(36);
     B(108);
@@ -422,6 +437,12 @@ function Library({
           items={[t("category"), ...categories]}
           value={cat}
           change={C}
+        />
+        <Choice
+          title={t("season")}
+          items={[t("season"), ...seasons.map(t), t("yearRound")]}
+          value={season}
+          change={setSeason}
         />
         <Icon
           icon={SlidersHorizontal}
@@ -553,6 +574,7 @@ function Panel({ s, o, edit, print, showRange }: PanelProps) {
     t = useT(),
     a = analyze(s),
     count = s.measures.length;
+  const assigned = o.seasons ?? s.seasons ?? [];
   const written = a.tones.map((n) => n + o.shift);
   const missing = written.filter((n) => !p.bars.includes(n));
   const playable = fits(a.tones, p.bars).filter(
@@ -940,10 +962,32 @@ function Panel({ s, o, edit, print, showRange }: PanelProps) {
             )}
           </details>
           {p.teacher && (
-            <button onClick={() => download(s)}>
-              <Download />
-              {t("export")} JSON
-            </button>
+            <>
+              <details>
+                <summary>{t("season")}</summary>
+                <div className="tones">
+                  {seasons.map((name) => (
+                    <button
+                      key={name}
+                      aria-pressed={assigned.includes(name)}
+                      onClick={() => edit({ seasons: toggle(assigned, name) })}
+                    >
+                      {t(name)}
+                    </button>
+                  ))}
+                  <button
+                    aria-pressed={!assigned.length}
+                    onClick={() => edit({ seasons: [] })}
+                  >
+                    {t("yearRound")}
+                  </button>
+                </div>
+              </details>
+              <button onClick={() => download({ ...s, seasons: assigned })}>
+                <Download />
+                {t("export")} JSON
+              </button>
+            </>
           )}
         </>
       )}

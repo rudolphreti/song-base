@@ -16,6 +16,12 @@ const words = {
   search:
     "Melodie oder Komponist suchen …|Szukaj melodii lub kompozytora…|Search melodies or composers…",
   level: "Schwierigkeit|Trudność|Difficulty",
+  season: "Jahreszeiten|Pory roku|Seasons",
+  spring: "Frühling|Wiosna|Spring",
+  summer: "Sommer|Lato|Summer",
+  autumn: "Herbst|Jesień|Autumn",
+  winter: "Winter|Zima|Winter",
+  yearRound: "Ganzjährig|Cały rok|Year-round",
   category: "Kategorie|Kategoria|Category",
   levels: "Leicht,Mittel,Schwer|Łatwe,Średnie,Trudne|Easy,Medium,Hard",
   categories:
