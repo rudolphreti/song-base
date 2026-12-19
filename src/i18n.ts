@@ -1,4 +1,6 @@
 const words = {
+  vibes: "Vibraphon|Wibrafon|Vibraphone",
+  fitScore: "Ans Fenster anpassen|Dopasuj do ekranu|Fit to screen",
   library: "Bibliothek|Biblioteka|Library",
   fav: "Favoriten|Ulubione|Favourites",
   recent: "Zuletzt gespielt|Ostatnio grane|Recently played",

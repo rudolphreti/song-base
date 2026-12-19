@@ -509,9 +509,8 @@ footer {
 .hit {
   fill: transparent;
 }
-.hit:hover,
-.hit.current {
-  fill: #13bba32b;
+.practice:not(.presentation) .hit:hover {
+  fill: #13bba312;
 }
 .current,
 .current * {
@@ -997,5 +996,179 @@ summary {
   }
   .keys {
     padding: 3px;
+  }
+}
+.voice .choice span {
+  display: none;
+}
+.voice select {
+  height: 40px;
+  font-size: 14px;
+}
+.fit {
+  font-size: 14px;
+  color: var(--teal);
+  background: var(--mint);
+  min-width: 94px;
+}
+.source {
+  font-size: 13px;
+}
+.source summary {
+  font-size: 14px;
+}
+@media screen {
+  #root:has(.practice) {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  #root:has(.practice) header {
+    flex: none;
+  }
+  .practice {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 8px;
+  }
+  .practice .heading {
+    margin: 12px 0;
+  }
+  .practice .controls {
+    position: static;
+    margin-bottom: 12px;
+  }
+  .practice .sheet {
+    min-height: 155px;
+    flex: 1;
+    padding: 5px;
+  }
+  .practice .score {
+    height: 100%;
+    overflow: auto;
+    touch-action: pan-x pan-y;
+    overscroll-behavior: contain;
+    user-select: none;
+    cursor: grab;
+  }
+  .practice .score:active {
+    cursor: grabbing;
+  }
+  .practice .staff {
+    width: calc(var(--fit, 100%) * var(--magnification, 1));
+  }
+  .practice .keys {
+    position: static;
+    flex-shrink: 0;
+  }
+  #root:has(.presentation) header {
+    display: none;
+  }
+  .practice.presentation {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: white;
+    overflow: hidden;
+  }
+  .presentation .sheet {
+    border: 0;
+    border-radius: 0;
+    padding: 5px;
+  }
+  .presentation .navigation {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: #fffffff5;
+    box-shadow: 0 4px 16px #152b411c;
+    padding: 0 2%;
+    transition:
+      opacity 0.15s,
+      visibility 0.15s;
+    max-height: 80dvh;
+    overflow: auto;
+  }
+  .presentation.awake .navigation {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .presentation .controls {
+    background: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .presentation .keys {
+    max-height: 40dvh;
+  }
+}
+@media (max-width: 980px) {
+  .practice .heading {
+    flex-wrap: wrap;
+  }
+  .practice .heading .actions {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .practice .heading .song {
+    min-width: 45%;
+  }
+  .controls {
+    gap: 6px;
+  }
+}
+@media (max-width: 700px) {
+  #root:has(.practice) header {
+    display: none;
+  }
+  .practice .heading .actions {
+    justify-content: space-between;
+    width: 100%;
+    gap: 0;
+  }
+  .voice select {
+    width: 135px;
+    padding: 0 18px 0 6px;
+    font-size: 12px;
+    background-position: right 3px center;
+  }
+  .practice .actions .icon {
+    width: 35px;
+  }
+  .fit {
+    min-width: 0;
+    font-size: 12px;
+    padding: 0 6px;
+    gap: 4px;
+  }
+  .practice .heading .song {
+    min-width: 70%;
+  }
+  .practice .keys {
+    max-height: 30dvh;
+  }
+}
+@media (max-height: 540px) {
+  #root:has(.practice) header {
+    display: none;
+  }
+  .practice .heading {
+    margin: 2px 0;
+  }
+  .practice .controls {
+    margin-bottom: 3px;
+  }
+  .practice .keys {
+    max-height: 26dvh;
   }
 }

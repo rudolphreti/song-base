@@ -1,13 +1,15 @@
 import { Context, start, getContext } from "tone";
 import { sequence, midi, Q, type Song, capacity, sum } from "./music";
 import { useStore, options } from "./settings";
+import { prepare, strike } from "./soundfont";
 let context: AudioContext;
 export async function unlock() {
   await start();
   context = (getContext() as Context).rawContext as AudioContext;
   if (context.state === "suspended") await context.resume();
+  await prepare(context, useStore.getState().voice);
 }
-const scheduled = new Map<OscillatorNode, number>();
+const scheduled = new Map<AudioScheduledSourceNode, number>();
 let bus: GainNode;
 function reset() {
   if (bus) {
@@ -16,7 +18,11 @@ function reset() {
   }
   if (context) {
     bus = context.createGain();
-    bus.connect(context.destination);
+    const limiter = context.createDynamicsCompressor();
+    limiter.threshold.value = -9;
+    limiter.ratio.value = 5;
+    limiter.knee.value = 6;
+    bus.connect(limiter).connect(context.destination);
   }
 }
 function tone(
@@ -51,7 +57,20 @@ function tone(
 }
 function hit(n: number, time: number, len: number) {
   const p = useStore.getState();
-  tone(440 * 2 ** ((n + 12 * p.oct - 69) / 12), time, len, p.volume, p.voice);
+  if (!bus) reset();
+  const pitch = n + 12 * p.oct;
+  const sample = strike(context, bus, p.voice, pitch, time, len, p.volume);
+  if (sample) {
+    scheduled.set(sample, time);
+    sample.onended = () => scheduled.delete(sample);
+  } else
+    tone(
+      440 * 2 ** ((pitch - 69) / 12),
+      time,
+      len,
+      p.volume,
+      p.voice === 1 ? 1 : 0,
+    );
 }
 export async function preview(ns: number[]) {
   await unlock();

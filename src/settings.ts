@@ -22,6 +22,7 @@ export const defaults = {
   numbers: false,
   motif: false,
   zoom: 100,
+  paperZoom: 100,
   from: 0,
   to: 0,
   title: true,

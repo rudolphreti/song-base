@@ -29,23 +29,27 @@ function finish({
 }: Input): Song {
   const patterns: string[] = [],
     rhythms: string[] = [];
-  const phrases = starts
-    .filter((i, k) => i < bars.length && starts.indexOf(i) === k)
-    .map((from, i) => {
-      const ns = bars.slice(from, starts[i + 1]).flatMap((b) => b.notes);
-      const pat = JSON.stringify(ns.map((n) => [n.pitches, n.ticks])),
-        rh = ns.map((n) => n.ticks).join();
-      const related = rhythms.indexOf(rh);
-      patterns.push(pat);
-      rhythms.push(rh);
-      return {
-        id: "p" + i,
-        from,
-        section: "",
-        motif: String.fromCharCode(65 + (patterns.indexOf(pat) % 26)),
-        related: related >= 0 ? "p" + related : undefined,
-      };
-    });
+  const pickup = bars.length && sum(bars[0]) < capacity(bars[0].meter);
+  if (pickup) bars[0].partial = true;
+  starts = [...new Set(starts.filter((i) => i < bars.length))];
+  if (starts.length === 1) {
+    for (let i = pickup ? 5 : 4; i < bars.length; i += 4) starts.push(i);
+  }
+  const phrases = starts.map((from, i) => {
+    const ns = bars.slice(from, starts[i + 1]).flatMap((b) => b.notes);
+    const pat = JSON.stringify(ns.map((n) => [n.pitches, n.ticks])),
+      rh = ns.map((n) => n.ticks).join();
+    const related = rhythms.indexOf(rh);
+    patterns.push(pat);
+    rhythms.push(rh);
+    return {
+      id: "p" + i,
+      from,
+      section: "",
+      motif: String.fromCharCode(65 + (patterns.indexOf(pat) % 26)),
+      related: related >= 0 ? "p" + related : undefined,
+    };
+  });
   return {
     version: 1,
     id: "local-" + crypto.randomUUID(),
@@ -158,12 +162,6 @@ export function readABC(text: string) {
     starts,
     composer: t.metaText.composer,
   });
-  if (starts.length === 1 && bars.length > 4)
-    return finish({
-      ...song,
-      bars,
-      starts: bars.map((_, i) => i).filter((i) => !(i % 4)),
-    });
   return song;
 }
 export function readXML(text: string) {
@@ -188,8 +186,7 @@ export function readXML(text: string) {
   doc.querySelectorAll("part > measure").forEach((m, i) => {
     if (get(m, "beats")) meter = get(m, "beats") + "/" + get(m, "beat-type");
     div = Number(get(m, "divisions")) || div;
-    if (!i || i - starts.at(-1)! >= 4 || m.querySelector("[new-system=yes]"))
-      starts.push(i);
+    if (!i || m.querySelector("[new-system=yes]")) starts.push(i);
     const b: Bar = {
       id: "m" + i,
       meter,

@@ -31,7 +31,8 @@ test("library, private import, SVG, player and printing", async ({
           return (
             a.x < 0 ||
             a.x + a.width > v.width ||
-            a.y + a.height > v.height ||
+            a.y < v.y ||
+            a.y + a.height > v.y + v.height ||
             (b && Math.abs(a.y - b.y) < 5 && a.x + a.width > b.x)
           );
         })
@@ -55,7 +56,10 @@ test("library, private import, SVG, player and printing", async ({
       await expect
         .poll(() => p.evaluate(() => !!document.fullscreenElement))
         .toBe(true);
+      await expect(p.locator(".navigation")).toBeHidden();
       await p.screenshot({ path: info.outputPath("full.png") });
+      await p.mouse.move(350, 310);
+      await expect(p.locator(".navigation")).toBeVisible();
       await p.locator('[title="Vollbild"]').click();
     }
     if ([0, 2, 11, 13, 15].includes(i))
@@ -194,4 +198,67 @@ test("metronome, loop, practice range and step mode", async ({ page: p }) => {
   await expect(p.locator(".hit.current")).toHaveAttribute("data-note", "m1n1");
   await p.locator('[title="Vorige Note"]').click();
   await expect(p.locator(".hit.current")).toHaveAttribute("data-note", "m1n0");
+});
+test("GM samples, wheel, pinch and fullscreen controls", async ({
+  page: p,
+}) => {
+  await p.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.buffer && this.buffer.duration > 0.5)
+        document.body.dataset.sample = String(this.buffer.length);
+      start.apply(this, args);
+    };
+  });
+  await p.goto("/");
+  await p.locator(".card").first().click();
+  const voice = p.locator(".voice select");
+  await expect(voice.locator("option:checked")).toHaveText("MIDI Glockenspiel");
+  await p.locator(".play").click();
+  await expect(p.locator("body")).toHaveAttribute("data-sample", /\d+/);
+  await p.locator(".play").click();
+  await voice.selectOption({ label: "Marimba" });
+  const rows = p.locator(".score .staff");
+  const groups = () =>
+    rows.evaluateAll((els) => els.map((e) => e.getAttribute("data-measures")));
+  const original = await groups();
+  const width = () => rows.first().evaluate((e) => e.clientWidth);
+  const initial = await width();
+  await p.mouse.move(480, 380);
+  await p.mouse.wheel(0, -120);
+  await expect.poll(width).toBeGreaterThan(initial);
+  await expect(p.locator(".fit")).not.toHaveText("100%");
+  expect(await groups()).toEqual(original);
+  await p.locator(".fit").click();
+  await expect.poll(width).toBe(initial);
+  await p.setViewportSize({ width: 390, height: 844 });
+  const c = await p.context().newCDPSession(p);
+  await c.send("Emulation.setTouchEmulationEnabled", {
+    enabled: true,
+    maxTouchPoints: 3,
+  });
+  await p.locator("[title=Vollbild]").click();
+  await expect(p.locator(".navigation")).toBeHidden();
+  const mobile = await groups(),
+    w = await width();
+  for (const [type, dx] of [
+    ["touchStart", 0],
+    ["touchMove", 35],
+    ["touchEnd", 0],
+  ] as const) {
+    await c.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints:
+        type === "touchEnd"
+          ? []
+          : [
+              { x: 100 - dx, y: 400, id: 1 },
+              { x: 200 + dx, y: 400, id: 2 },
+            ],
+    });
+  }
+  await expect.poll(width).toBeGreaterThan(w * 1.3);
+  expect(await groups()).toEqual(mobile);
+  await expect(p.locator(".navigation")).toBeVisible();
+  await expect(p.locator(".navigation")).toBeHidden();
 });

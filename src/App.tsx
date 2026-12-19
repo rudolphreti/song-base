@@ -14,6 +14,7 @@ import {
   ChevronLeft,
   Settings2,
   Maximize,
+  Scan,
   Minimize,
   Repeat,
   SkipForward,
@@ -780,10 +781,10 @@ function Panel({ s, o, edit, print }: PanelProps) {
             />
             <Slider
               title={t("zoom")}
-              min={60}
-              max={print ? 100 : 170}
-              value={Math.min(o.zoom, print ? 100 : 170)}
-              change={(zoom) => edit({ zoom })}
+              min={50}
+              max={print ? 100 : 300}
+              value={print ? o.paperZoom : o.zoom}
+              change={(zoom) => edit(print ? { paperZoom: zoom } : { zoom })}
             />
             {flag("numbers")}
             {flag("motif")}
@@ -794,12 +795,19 @@ function Panel({ s, o, edit, print }: PanelProps) {
         <>
           <details>
             <summary>{t("sound")}</summary>
-            <Choice
-              title={t("sound")}
-              items={["Glockenspiel", t("piano")]}
-              value={p.voice}
-              change={(voice) => set({ voice })}
-            />
+            <Voice />
+            <details className="source">
+              <summary>FluidR3 GM · CC BY 3.0</summary>
+              Frank Wen · Benjamin Gleitzman ·{" "}
+              <a href="https://github.com/gleitz/midi-js-soundfonts/tree/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM">
+                MIDI.js Soundfonts
+              </a>{" "}
+              ·{" "}
+              <a href="https://creativecommons.org/licenses/by/3.0/us/">
+                CC BY 3.0
+              </a>{" "}
+              · MP3 / EQ
+            </details>
             <Slider
               title={t("volume")}
               min={0}
@@ -943,6 +951,21 @@ function Keys({ used, current }: { used: number[]; current: number[] }) {
     </div>
   );
 }
+function Voice() {
+  const p = useStore(),
+    t = useT();
+  return (
+    <Choice
+      title={t("sound")}
+      items={["MIDI Glockenspiel", t("piano"), "Marimba", t("vibes")]}
+      value={p.voice}
+      change={(voice) => {
+        set({ voice });
+        preview([72]);
+      }}
+    />
+  );
+}
 function Practice({
   s,
   auto,
@@ -970,13 +993,68 @@ function Practice({
     }
     return engine.dispose;
   }, [engine]);
+  const [awake, wake] = useState(false);
+  const idle = useRef(0);
+  function reveal() {
+    if (!full) return;
+    wake(true);
+    clearTimeout(idle.current);
+    idle.current = window.setTimeout(() => wake(false), 2400);
+  }
+  function leave() {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    F(false);
+    wake(false);
+  }
+  async function toggleFull() {
+    if (full) {
+      leave();
+      return;
+    }
+    wake(false);
+    try {
+      await document.documentElement.requestFullscreen();
+    } catch {
+      /* CSS presentation on iOS */
+    }
+    F(true);
+  }
   useEffect(() => {
     function sync() {
       F(!!document.fullscreenElement);
+      wake(false);
     }
+    function keys(e: KeyboardEvent) {
+      if (!full) return;
+      if (e.key === "Escape") {
+        if (side) D(false);
+        else leave();
+      }
+      if (e.key === "Tab") reveal();
+      if (
+        e.code === "Space" &&
+        !side &&
+        !(
+          e.target instanceof HTMLInputElement ||
+          e.target instanceof HTMLSelectElement ||
+          e.target instanceof HTMLButtonElement
+        )
+      ) {
+        e.preventDefault();
+        if (!e.repeat) {
+          if (cursor.playing) engine.stop(false);
+          else engine.play();
+        }
+      }
+    }
+    document.addEventListener("keydown", keys);
     document.addEventListener("fullscreenchange", sync);
-    return () => document.removeEventListener("fullscreenchange", sync);
-  }, []);
+    return () => {
+      document.removeEventListener("fullscreenchange", sync);
+      document.removeEventListener("keydown", keys);
+    };
+  }, [full, side, cursor.playing, engine]);
+  useEffect(() => () => clearTimeout(idle.current), []);
   const e = engine.events[cursor.index] ?? engine.events[0],
     tones = analyze(s).tones.map((n) => n + o.shift);
   const tempo = (n: number) =>
@@ -986,114 +1064,147 @@ function Practice({
   const currentTones = e.n.pitches.map((q) => midi(q) + o.shift);
   const notFound = tones.filter((n) => !p.bars.includes(n));
   return (
-    <main className="wrap practice">
-      <div className="heading">
-        <Icon
-          title={t("back")}
-          icon={ChevronLeft}
-          style="outline"
-          action={back}
-        />
-        <div className="song">
-          <h2>{s.title}</h2>
-          <span>
-            {keyName(keyAt(s.key, o.shift), p.en, t)} · {s.measures[e.i].meter}{" "}
-            · {t("bar")} {e.i + 1}/{s.measures.length}
-          </span>
+    <main
+      className={
+        "wrap practice" +
+        (full ? " presentation" : "") +
+        (awake || side ? " awake" : "")
+      }
+      onPointerMove={(e) => {
+        if (e.pointerType === "mouse" && !e.buttons) reveal();
+      }}
+      onPointerDown={reveal}
+    >
+      <div className="navigation">
+        <div className="heading">
+          <Icon
+            title={t("back")}
+            icon={ChevronLeft}
+            style="outline"
+            action={() => {
+              leave();
+              back();
+            }}
+          />
+          <div className="song">
+            <h2>{s.title}</h2>
+            <span>
+              {keyName(keyAt(s.key, o.shift), p.en, t)} ·{" "}
+              {s.measures[e.i].meter} · {t("bar")} {e.i + 1}/{s.measures.length}
+            </span>
+          </div>
+          <div className="actions">
+            <div className="voice">
+              <Voice />
+            </div>
+            <button
+              className="fit"
+              title={t("fitScore")}
+              aria-label={t("fitScore")}
+              onClick={() => editSong(s, { zoom: 100 })}
+            >
+              <Scan />
+              {o.zoom}%
+            </button>
+            <Icon
+              icon={Heart}
+              title={t("fav")}
+              on={star}
+              action={() => set({ stars: toggle(p.stars, s.id) })}
+            />
+            <Icon
+              title={t("print")}
+              icon={Printer}
+              action={() => {
+                leave();
+                print();
+              }}
+            />
+            <Icon
+              icon={full ? Minimize : Maximize}
+              title={t("full")}
+              action={toggleFull}
+            />
+            <Icon
+              title={t("settings")}
+              icon={Settings2}
+              on={side}
+              action={() => D(!side)}
+            />
+          </div>
         </div>
-        <div className="actions">
-          <Icon
-            icon={Heart}
-            title={t("fav")}
-            on={star}
-            action={() => set({ stars: toggle(p.stars, s.id) })}
-          />
-          <Icon title={t("print")} icon={Printer} action={print} />
-          <Icon
-            icon={full ? Minimize : Maximize}
-            title={t("full")}
-            action={() =>
-              full
-                ? document.exitFullscreen()
-                : document.documentElement.requestFullscreen()
-            }
-          />
-          <Icon
-            title={t("settings")}
-            icon={Settings2}
-            on={side}
-            action={() => D(!side)}
-          />
+        <div className="controls">
+          <div>
+            <Icon
+              icon={SkipBack}
+              title={t("prev")}
+              action={() => engine.jump(cursor.index - 1)}
+            />
+            <Icon
+              style="primary play"
+              icon={playing ? Pause : Play}
+              title={t(playing ? "pause" : "play")}
+              action={() => (playing ? engine.stop(false) : engine.play())}
+            />
+            <Icon
+              icon={SkipForward}
+              title={t("next")}
+              action={() => engine.jump(cursor.index + 1)}
+            />
+            <Icon icon={Square} title="Stop" action={() => engine.stop()} />
+          </div>
+          <div className="speed">
+            <Icon title="−5" icon={Minus} action={() => tempo(o.tempo - 5)} />
+            <button title={t("reset")} onClick={() => tempo(s.tempo)}>
+              {o.tempo} BPM
+            </button>
+            <Icon title="+5" icon={Plus} action={() => tempo(o.tempo + 5)} />
+            <input
+              aria-label={t("tempo")}
+              type="range"
+              min="30"
+              max="240"
+              value={o.tempo}
+              onChange={(e) => tempo(+e.target.value)}
+            />
+          </div>
+          <div>
+            <Icon
+              icon={Repeat}
+              title={t("loop")}
+              on={p.loop}
+              action={() => set({ loop: !p.loop })}
+            />
+            <Icon
+              icon={Metronome}
+              title={t("metro")}
+              style={
+                playing && (p.click || p.alone) && cursor.beat % 2
+                  ? "pulse"
+                  : ""
+              }
+              on={p.click || p.alone}
+              action={() => set({ click: !(p.click || p.alone), alone: false })}
+            />
+            <Icon
+              icon={Piano}
+              title={t("instrument")}
+              on={p.keys}
+              action={() => set({ keys: !p.keys })}
+            />
+          </div>
         </div>
+        {p.teacher && !!notFound.length && (
+          <p role="alert">
+            {t("missing")} · {notFound.map((n) => toneName(n, p.en)).join(", ")}
+          </p>
+        )}
       </div>
-      <div className="controls">
-        <div>
-          <Icon
-            icon={SkipBack}
-            title={t("prev")}
-            action={() => engine.jump(cursor.index - 1)}
-          />
-          <Icon
-            style="primary play"
-            icon={playing ? Pause : Play}
-            title={t(playing ? "pause" : "play")}
-            action={() => (playing ? engine.stop(false) : engine.play())}
-          />
-          <Icon
-            icon={SkipForward}
-            title={t("next")}
-            action={() => engine.jump(cursor.index + 1)}
-          />
-          <Icon icon={Square} title="Stop" action={() => engine.stop()} />
-        </div>
-        <div className="speed">
-          <Icon title="−5" icon={Minus} action={() => tempo(o.tempo - 5)} />
-          <button title={t("reset")} onClick={() => tempo(s.tempo)}>
-            {o.tempo} BPM
-          </button>
-          <Icon title="+5" icon={Plus} action={() => tempo(o.tempo + 5)} />
-          <input
-            aria-label={t("tempo")}
-            type="range"
-            min="30"
-            max="240"
-            value={o.tempo}
-            onChange={(e) => tempo(+e.target.value)}
-          />
-        </div>
-        <div>
-          <Icon
-            icon={Repeat}
-            title={t("loop")}
-            on={p.loop}
-            action={() => set({ loop: !p.loop })}
-          />
-          <Icon
-            icon={Metronome}
-            title={t("metro")}
-            style={
-              playing && (p.click || p.alone) && cursor.beat % 2 ? "pulse" : ""
-            }
-            on={p.click || p.alone}
-            action={() => set({ click: !(p.click || p.alone), alone: false })}
-          />
-          <Icon
-            icon={Piano}
-            title={t("instrument")}
-            on={p.keys}
-            action={() => set({ keys: !p.keys })}
-          />
-        </div>
-      </div>
-      {p.teacher && !!notFound.length && (
-        <p role="alert">
-          {t("missing")} · {notFound.map((n) => toneName(n, p.en)).join(", ")}
-        </p>
-      )}
       <div className="sheet">
         <Score
           song={s}
           o={o}
+          zoomChange={(zoom) => editSong(s, { zoom })}
           active={cursor.count ? undefined : e.n.id}
           onNote={(id) => {
             const index = engine.events.findIndex((a) => a.n.id === id);
@@ -1184,7 +1295,7 @@ function PrintView({ songs, back }: { songs: Song[]; back: () => void }) {
                 </div>
                 <Score
                   song={a}
-                  o={{ ...o, zoom: Math.min(100, o.zoom) }}
+                  o={{ ...o, zoom: o.paperZoom }}
                   ratio={
                     (h - 2 * p.margin - (o.title || o.composer ? 19 : 4)) /
                     (w - 2 * p.margin)

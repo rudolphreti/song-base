@@ -100,3 +100,25 @@ it("clock and tempo", () => {
   expect(pulses("3/4", 2)).toHaveLength(6);
   expect(pulses("4/4", 1)).toHaveLength(4);
 });
+import { spacing, staffRows } from "../src/layout";
+it("spaces quarter notes evenly regardless of subdivisions in other rows", () => {
+  const x = spacing([1, 1, 1, 1], [42, 42, 42, 42], 260);
+  expect(x[2] - x[1]).toBeCloseTo(x[1] - x[0]);
+  expect(x[3] - x[2]).toBeCloseTo(x[1] - x[0]);
+});
+it("keeps pickups with four measures and respects phrase boundaries at every width", () => {
+  const song = readABC(
+    "X:1\nT:Test\nM:4/4\nL:1/4\nK:C\nC|CDEF|GABC|CDEF|GABC|CDEF|GABC|CDEF|GAB|",
+  );
+  expect(lines(song)).toEqual([
+    [0, 1, 2, 3, 4],
+    [5, 6, 7, 8],
+  ]);
+  for (const width of [0, 1, 2, 3, 6])
+    for (const screen of [390, 760, 1440]) {
+      const rows = staffRows(song, width, [], screen, false);
+      expect(rows[0].slice(0, 2)).toEqual([0, 1]);
+      expect(rows.some((r) => r[0] === 5)).toBe(true);
+      expect(rows.flat()).toEqual(song.measures.map((_, i) => i));
+    }
+});

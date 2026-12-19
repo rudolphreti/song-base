@@ -17,8 +17,11 @@ const css = read("dist/" + one(".css")).replace(
 );
 const logo = url("logo.svg", "image/svg+xml");
 const js = read("dist/" + one(".js")).replaceAll("./logo.svg", logo);
+const credits = read("public/credits.txt");
 const html =
-  '<!doctype html><html lang="de-AT"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Glockenspiel</title><link rel="icon" href="' +
+  "<!doctype html><!--" +
+  credits +
+  '--><html lang="de-AT"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Glockenspiel</title><link rel="icon" href="' +
   logo +
   '"><style>' +
   css +

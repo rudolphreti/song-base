@@ -265,7 +265,10 @@ export function lines(s: Song, width = 0, breaks: number[] = []) {
     if (
       !i ||
       breaks.includes(i) ||
-      (width ? i % width === 0 : starts.includes(i))
+      starts.includes(i) ||
+      (width > 0 &&
+        rows.at(-1)!.length >=
+          width + (rows.length === 1 && s.measures[0].partial ? 1 : 0))
     )
       rows.push([]);
     rows.at(-1)!.push(i);

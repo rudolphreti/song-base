@@ -16,7 +16,6 @@ import {
   letters,
   mod,
   keyAt,
-  lines,
   signature,
   midi,
   label,
@@ -24,12 +23,15 @@ import {
   Q,
 } from "./music";
 import { useStore, type Options } from "./settings";
+import { staffRows, spacing } from "./layout";
+import { useZoom } from "./zoom";
 type Props = {
   song: Song;
   o: Options;
   active?: string;
   onNote?: (id: string) => void;
   print?: boolean;
+  zoomChange?: (value: number) => void;
   ratio?: number;
 };
 const ns = "http://www.w3.org/2000/svg";
@@ -44,38 +46,19 @@ function draw(
   const { bars, en, highlight } = useStore.getState();
   const key = keyAt(song.key, o.shift),
     sig = signature(key);
-  const dense =
-    song.measures.some((b) => b.notes.length >= 7) && song.measures.length > 12;
-  const chunk = o.width
-    ? Infinity
-    : print
-      ? dense
-        ? 2
-        : Infinity
-      : screen < 540
-        ? 1
-        : screen < 880 || dense
-          ? 2
-          : Infinity;
-  const rows = lines(song, o.width, o.breaks).flatMap((row) => {
-    if (row.length <= chunk) return [row];
-    const size = Math.ceil(row.length / Math.ceil(row.length / chunk));
-    return Array.from({ length: Math.ceil(row.length / size) }, (_, k) =>
-      row.slice(k * size, (k + 1) * size),
-    );
-  });
+  const rows = staffRows(song, o.width, o.breaks, screen, print);
   const visible = rows
     .map((r) => r.filter((i) => !print || (i >= o.from && i <= o.to)))
     .filter((r) => r.length);
   const widths: number[] = [],
-    axes: Map<number, number>[] = [];
+    slots: number[][] = [];
   const captions = new Map<string, string[]>(),
     seen = new Set<number>();
   visible.forEach((row) =>
     row.forEach((i, j) => {
       const b = song.measures[i],
-        axis = (axes[j] ??= new Map());
-      let t = 0;
+        axis = (slots[i] = [] as number[]);
+
       const phrase = song.phrases.findLastIndex((f) => f.from <= i);
       b.notes.forEach((n) => {
         const names = n.pitches.map((p) => {
@@ -99,10 +82,8 @@ function draw(
           return visible ? label(q, o.mode, key, bars, en) : "";
         });
         captions.set(n.id, n.percussion ? ["×"] : names);
-        axis.set(
-          t,
+        axis.push(
           Math.max(
-            axis.get(t) || 0,
             Math.max(0, ...names.map((a) => a.length)) * o.size * 0.68 + 14,
             n.den < 8 ? 42 : 36,
             n.pitches.some((p) => {
@@ -113,24 +94,15 @@ function draw(
               : 0,
           ),
         );
-        t += n.ticks;
       });
+      const room = axis.reduce((sum, n) => sum + n, 0) + Math.max(...axis) + 22;
+      widths[j] = Math.max(widths[j] ?? 0, room);
     }),
   );
-  axes.forEach((a, j) => {
-    let x = 0;
-    for (const k of [...a.keys()].sort((a, b) => a - b)) {
-      const w = a.get(k)!;
-      a.set(k, x + w / 2);
-      x += w;
-    }
-    widths[j] = Math.max(x + 27, 142);
-  });
-  const lead = 94 + sig.filter(Boolean).length * 13;
-  const width = Math.max(
-    lead + widths.reduce((a, b) => a + b),
-    rows.some((r) => r.length >= 3) ? 890 : chunk === 1 ? 335 : 565,
-  );
+  const lead = print
+    ? 88 + sig.filter(Boolean).length * 13
+    : 80 + sig.filter(Boolean).length * 13;
+  const width = lead + widths.reduce((a, b) => a + b);
   const pitches = song.measures.flatMap((b) =>
     b.notes.flatMap((n) =>
       n.pitches.map((p) => transpose(p, song.key, o.shift).step),
@@ -149,6 +121,17 @@ function draw(
     Math.max(0, -Math.min(...pitches)) * 5 +
     (o.mode ? o.size - 12 : 0);
   root.replaceChildren();
+  const crop =
+    print ||
+    o.above ||
+    o.numbers ||
+    o.motif ||
+    song.phrases.some((f) => f.section) ||
+    song.measures.some((b) => b.ending)
+      ? 0
+      : 16;
+  root.dataset.ratio = String((width + 4) / (h - crop));
+  root.dataset.width = String(width + 4);
   const ended = new Set<string>();
   song.measures
     .flatMap((b) => b.notes)
@@ -163,25 +146,22 @@ function draw(
     r.resize(width + 4, h);
     const ctx = r.getContext(),
       svg = el.querySelector("svg")!;
-    svg.setAttribute("viewBox", "0 0 " + (width + 4) + " " + h);
+    svg.setAttribute(
+      "viewBox",
+      "0 " + crop + " " + (width + 4) + " " + (h - crop),
+    );
     svg.removeAttribute("height");
     svg.removeAttribute("width");
     svg.removeAttribute("style");
     svg.removeAttribute("pointer-events");
     el.style.height = "auto";
+    el.style.removeProperty("width");
     const fit =
       visible.length <= 6
         ? Math.min(1, (ratio * width) / (visible.length * h))
         : 1;
-    el.style.width = print
-      ? o.zoom * fit + "%"
-      : "max(" +
-        o.zoom +
-        "%, " +
-        (Math.min(width * 0.71, Math.max(screen * 0.86, width * 0.55)) *
-          o.zoom) /
-          100 +
-        "px)";
+    el.dataset.measures = row.join(",");
+    if (print) el.style.width = o.zoom * fit + "%";
     function text(x: number, y: number, value: string, size: number) {
       const a = document.createElementNS(ns, "text");
       a.setAttribute("x", String(x));
@@ -224,8 +204,13 @@ function draw(
       )
         text(52, 15, ph.section, 14);
       const acc = new Map<number, number>();
+      const positions = spacing(
+        b.notes.map((n) => n.ticks),
+        slots[i],
+        widths[j] * scale,
+      );
       let tick = 0;
-      const notes = b.notes.map((n) => {
+      const notes = b.notes.map((n, index) => {
         const pitches = n.pitches
           .map((p) => transpose(p, song.key, o.shift))
           .sort((a, b) => a.step - b.step);
@@ -253,7 +238,7 @@ function draw(
         });
         for (let a = 0; a < n.dots; a++)
           Dot.buildAndAttach([sn], { all: true });
-        const left = start + axes[j].get(tick)! * scale + 7;
+        const left = start + positions[index];
         const tc = new TickContext().addTickable(sn).preFormat().setX(0);
         tc.setX(left - sn.getAbsoluteX());
         const rec = { sn, n, left, tick };
@@ -347,6 +332,7 @@ export const Score = memo(function Score({
   o,
   active,
   onNote,
+  zoomChange,
   print = false,
   ratio = 1,
 }: Props) {
@@ -358,10 +344,17 @@ export const Score = memo(function Score({
     window.addEventListener("resize", resize);
     return () => window.removeEventListener("resize", resize);
   }, []);
-  const config = JSON.stringify({ ...o, tempo: 0 });
+  const config = JSON.stringify({ ...o, tempo: 0, zoom: print ? o.zoom : 100 });
   useLayoutEffect(() => {
     draw(root.current!, song, JSON.parse(config), print, ratio, screen);
   }, [song, config, print, bars, en, highlight, ratio, screen]);
+  useZoom(
+    root,
+    zoomChange,
+    o.zoom,
+    config + JSON.stringify([bars, en, highlight, song.id]),
+    screen,
+  );
   useLayoutEffect(() => {
     const el = root.current!;
     el.querySelectorAll(".current").forEach((e) =>
@@ -372,7 +365,15 @@ export const Score = memo(function Score({
         '[data-note="' + CSS.escape(active) + '"]',
       );
       items.forEach((a) => a.classList.add("current"));
-      items[0]?.scrollIntoView({ block: "nearest", inline: "center" });
+      const item = items[0];
+      if (item) {
+        const note = item.getBoundingClientRect(),
+          box = el.getBoundingClientRect();
+        if (note.top < box.top || note.bottom > box.bottom)
+          el.scrollTop += note.top - box.top - (box.height - note.height) / 2;
+        if (note.left < box.left || note.right > box.right)
+          el.scrollLeft += note.left - box.left - box.width * 0.25;
+      }
     }
   }, [active, follow, config, bars, en, highlight, screen]);
   return (
