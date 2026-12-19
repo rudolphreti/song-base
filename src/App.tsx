@@ -68,12 +68,21 @@ const baseSongs = Object.values(
 const localPack = document.getElementById("private-repertoire")?.textContent;
 // Prefer the bundled score when an earlier import has the same ID and title.
 // Keep the original in storage, including any locally edited arrangement.
+function sameSong(existing: Song, imported: Song) {
+  return (
+    existing.id === imported.id &&
+    (existing.title === imported.title ||
+      (existing.id === "song-02" &&
+        existing.title === "Bruder Jakob" &&
+        imported.title === "Bruder Jakob / Panie Janie"))
+  );
+}
 function mergeSongs(base: Song[], imports: Song[]) {
   const catalog = new Map(base.map((song) => [song.id, song]));
   for (const song of imports) {
     const existing = catalog.get(song.id);
     if (!existing) catalog.set(song.id, song);
-    else if (existing.title !== song.title) {
+    else if (!sameSong(existing, song)) {
       let id = "local-" + song.id;
       while (catalog.has(id)) id = "local-" + id;
       catalog.set(id, { ...song, id });
@@ -340,7 +349,7 @@ function Library({
       ).flat();
       const map = new Map(p.songs.map((s) => [s.id, s]));
       for (const s of arr) {
-        if (built.some((b) => b.id === s.id && b.title === s.title)) continue;
+        if (built.some((b) => sameSong(b, s))) continue;
         if (built.some((b) => b.id === s.id))
           s.id = "local-" + crypto.randomUUID();
         map.set(s.id, s);

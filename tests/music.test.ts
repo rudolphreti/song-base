@@ -182,6 +182,11 @@ describe("chord checks", () => {
   it("all built-in changes include a sounding melody pitch", () => {
     for (const song of songs) {
       const changes = sequence(song).filter((e) => e.n.chord);
+      if (song.id === "song-02") {
+        expect(song.title).toBe("Bruder Jakob");
+        expect(changes).toHaveLength(0);
+        continue;
+      }
       expect(changes.length, song.title).toBeGreaterThan(1);
       for (const { n } of changes) {
         const tones = chordNotes(n.chord!, 0).map((v) => mod(v));

@@ -1,10 +1,8 @@
 {
   "version": 1,
   "id": "song-02",
-  "title": "Bruder Jakob / Panie Janie",
+  "title": "Bruder Jakob",
   "aliases": [
-    "Panie Janie",
-    "Bruder Jakob",
     "Frère Jacques"
   ],
   "composer": "Trad.",
@@ -33,7 +31,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -254,7 +251,6 @@
           "den": 8,
           "dots": 0,
           "tie": false,
-          "chord": "G7",
           "percussion": false
         },
         {
@@ -311,7 +307,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {
@@ -346,7 +341,6 @@
           "den": 8,
           "dots": 0,
           "tie": false,
-          "chord": "G7",
           "percussion": false
         },
         {
@@ -403,7 +397,6 @@
           "den": 4,
           "dots": 0,
           "tie": false,
-          "chord": "C",
           "percussion": false
         },
         {

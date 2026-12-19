@@ -11,7 +11,7 @@ Wszystkie wpisy są uproszczonymi opracowaniami dla melodii w tej bibliotece. We
 | Utwór | Podstawa opracowania |
 |---|---|
 | Ode an die Freude | [Fortepian](https://github.com/HoMinhNhat123/GuitarConversion/blob/HEAD/samples/ode-to-joy-piano.ly), początek i powrót tematu. Środkowa fraza opracowana osobno. |
-| Bruder Jakob | [Kanon](https://github.com/TimoWintz/piano-practice/blob/HEAD/repertoire/sources/frere-jacques.ly), własna redukcja do C i G7. |
+| Bruder Jakob | Kanon bez akordów gitarowych. |
 | O du lieber Augustin | [Lewa ręka](https://github.com/arbitrary-dev/piano-sheets/blob/HEAD/src/lieber-augustin.ly), C i G7. |
 | Alle meine Entchen | [Linia basu](https://github.com/hbr/music/blob/HEAD/src/kinderlieder/alle-meine-entchen.ly) w C-dur. |
 | Happy Birthday | [Zapis harmonii](https://github.com/jacques-menu/musicformats/blob/HEAD/musicxmlfiles/harmonies/validated_harmonies/HappyBirthday.ly) dla początkowej frazy, własne zakończenie w układzie 4/4. |

@@ -5,7 +5,7 @@
 | Nr | Utwór | Obrazy | Transkrypcja | Weryfikacja | Dystrybucja |
 |---|---|---|---|---|---|
 | 1 | Ode an die Freude | 1–4 | ABC | porównano | bazowa |
-| 2 | Bruder Jakob / Panie Janie | 5–8 | ABC | porównano | bazowa |
+| 2 | Bruder Jakob | 5–8 | ABC | porównano | bazowa |
 | 3 | O du lieber Augustin | 9–10 | ABC | porównano | bazowa |
 | 4 | Alle meine Entchen | 11–15 | ABC | porównano | bazowa |
 | 5 | Happy Birthday | 16–19 | ABC | porównano | bazowa |

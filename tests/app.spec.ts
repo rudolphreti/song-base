@@ -365,18 +365,26 @@ test("an earlier import doesn't duplicate a bundled song or lose favourites", as
   const count = await cards.count();
   await page.locator(".heart").first().click();
   const old = JSON.parse(readFileSync("src/data/song-19.json", "utf8"));
-  await page.evaluate((song) => {
+  const canon = JSON.parse(readFileSync("src/data/song-02.json", "utf8"));
+  canon.title = "Bruder Jakob / Panie Janie";
+  canon.measures[0].notes[0].chord = "C";
+  await page.evaluate((songs) => {
     const key = "glockenspiel-v1";
     const data = JSON.parse(localStorage.getItem(key)!);
-    data.state.songs = [song];
+    data.state.songs = songs;
+    data.state.chords = true;
     localStorage.setItem(key, JSON.stringify(data));
-  }, old);
+  }, [old, canon]);
   await page.reload();
   await expect(cards).toHaveCount(count);
+  await expect(page.getByText(/Panie Janie/)).toHaveCount(0);
   await expect(page.locator(".heart").first()).toHaveAttribute(
     "aria-pressed",
     "true",
   );
+  await cards.filter({ hasText: "Bruder Jakob" }).click();
+  await expect(page.locator(".hit").first()).toBeVisible();
+  await expect(page.locator(".chord-switch, .chord")).toHaveCount(0);
 });
 
 test("seasons combine with category and search, reset and persist teacher assignments", async ({
