@@ -15,6 +15,8 @@ Otwórz adres podany przez Vite. Tryb offline działa w wersji produkcyjnej po z
 
 ## Ćwiczenie i druk
 
+Po zamknięciu karty aplikacja zapamiętuje melodię i ostatnią nutę w tej samej przeglądarce. Odtwarzanie wznawiasz przyciskiem Graj. Strzałka powrotu do biblioteki kończy sesję. Automatyczny powrót możesz wyłączyć w sekcji Ćwicz w ustawieniach.
+
 Domyślnie usłyszysz MIDI Glockenspiel (General MIDI, program 10). Na liście nad nutami możesz wybrać także fortepian, marimbę lub wibrafon. Próbki działają offline. Źródło i licencję znajdziesz w [public/credits.txt](public/credits.txt).
 
 Rolka myszy przewija nuty. Aby zmienić powiększenie, przytrzymaj Ctrl (Strg) i obróć rolkę. Na ekranie dotykowym użyj dwóch palców. Przeciągaj zapis, aby go przesuwać. Kliknięcie przycisku z procentami przywraca dopasowanie do ekranu. Na pełnym ekranie porusz myszą lub dotknij ekranu, aby pokazać sterowanie. Przy imporcie ABC i MusicXML aplikacja korzysta z podziałów na systemy. Gdy ich brak, grupuje po cztery takty, dołączając przedtakt do pierwszej grupy.

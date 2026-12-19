@@ -42,6 +42,7 @@ export const base = {
   low: 55,
   bars: instrument(2),
   oct: 0,
+  resume: true,
   follow: true,
   keys: false,
   used: true,

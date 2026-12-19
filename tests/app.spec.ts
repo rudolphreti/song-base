@@ -310,6 +310,37 @@ test("instrument range, inner missing bar and playable keys", async ({
   await panel.locator(".restore").click();
   await expect(status).toHaveClass(/warning/);
   await p.reload();
-  await p.locator(".card").filter({ hasText: "Adeste" }).click();
+  await expect(p.locator(".song h2")).toHaveText("Adeste fideles");
   await expect(status).toHaveClass(/warning/);
+});
+
+test("practice reopens paused at the saved note and ends on returning to library", async ({
+  page: p,
+  context,
+}) => {
+  await p.goto("/");
+  await p.locator(".card").first().click();
+  const note = p.locator(".hit").nth(12);
+  await note.click();
+  const id = await note.getAttribute("data-note");
+  await p.close();
+  const reopened = await context.newPage();
+  await reopened.goto("/");
+  await expect(reopened.locator(".hit.current")).toHaveAttribute(
+    "data-note",
+    id!,
+  );
+  await expect(reopened.locator(".play")).toHaveAttribute("title", "Abspielen");
+  await reopened.locator('[title="Nächste Note"]').click();
+  await expect(reopened.locator(".hit").nth(13)).toHaveClass(/current/);
+  await reopened.locator(".practice .heading button").first().click();
+  await reopened.reload();
+  await expect(reopened.locator(".library")).toBeVisible();
+  await reopened.locator(".card").first().click();
+  await reopened.locator("[title=Einstellungen]").click();
+  await reopened
+    .getByLabel("Beim Öffnen an der letzten Note fortsetzen")
+    .uncheck();
+  await reopened.reload();
+  await expect(reopened.locator(".library")).toBeVisible();
 });

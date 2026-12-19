@@ -56,6 +56,7 @@ import { useStore, set, options, instrument, type Options } from "./settings";
 import { translate, type Word } from "./i18n";
 import { Art } from "./Artwork";
 import { Score } from "./Score";
+import { readSession, saveSession } from "./session";
 import { player, preview } from "./audio";
 import "./style.css";
 
@@ -658,6 +659,11 @@ function Panel({ s, o, edit, print, showRange }: PanelProps) {
           {!print && (
             <>
               <Switch
+                title={t("resume")}
+                value={p.resume}
+                change={(resume) => set({ resume })}
+              />
+              <Switch
                 title={t("follow")}
                 value={p.follow}
                 change={(follow) => set({ follow })}
@@ -1015,13 +1021,25 @@ function Practice({
   const engine = useMemo(() => player(s, U), [s, o.from, o.to, p.division]);
   const once = useRef(auto);
   useEffect(() => {
-    U({ index: 0, beat: 0, playing: false, count: 0 });
+    const saved = useStore.getState().resume ? readSession() : undefined;
+    // Keep repeated passages distinct and reject a stale practice range.
+    const index =
+      saved?.song === s.id && engine.events[saved.index]?.n.id === saved.note
+        ? saved.index
+        : 0;
+    engine.jump(index, false);
     if (once.current) {
       once.current = false;
       engine.play();
     }
     return engine.dispose;
-  }, [engine]);
+  }, [engine, s]);
+  useEffect(() => {
+    const event = engine.events[cursor.index];
+    if (!p.resume) saveSession();
+    else if (event)
+      saveSession({ song: s.id, index: cursor.index, note: event.n.id });
+  }, [p.resume, s.id, engine, cursor.index]);
   const [awake, wake] = useState(false);
   const idle = useRef(0);
   function reveal() {
@@ -1431,13 +1449,19 @@ function PrintView({ songs, back }: { songs: Song[]; back: () => void }) {
 export default function App() {
   const p = useStore(),
     [tab, T] = useState(0),
-    [s, S] = useState<Song>(),
+    [s, S] = useState<Song | undefined>(() => {
+      const saved = p.resume ? readSession() : undefined;
+      return (
+        saved && [...built, ...p.songs].find((song) => song.id === saved.song)
+      );
+    }),
     [batch, B] = useState<Song[]>([]),
     [auto, A] = useState(false);
   useEffect(() => {
     document.documentElement.lang = ["de-AT", "pl", "en"][p.language];
   }, [p.language]);
   function open(song: Song, play: boolean) {
+    saveSession();
     set({
       recent: [song.id, ...p.recent.filter((x) => x !== song.id)].slice(0, 20),
     });
@@ -1447,6 +1471,7 @@ export default function App() {
   }
   function go(i: number) {
     B([]);
+    saveSession();
     S(undefined);
     T(i);
   }
@@ -1464,7 +1489,7 @@ export default function App() {
         <Practice
           s={s}
           auto={auto}
-          back={() => S(undefined)}
+          back={() => go(tab)}
           print={() => print([s])}
         />
       ) : (
