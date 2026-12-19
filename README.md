@@ -31,7 +31,7 @@ Wydruk zawsze obejmuje cały utwór, niezależnie od pętli ćwiczeń. W bibliot
 
 [Raport 19 melodii](docs/repertuar.md) · [Architektura i format](docs/model.md) · [TODO](TODO.md)
 
-Bazowa wersja zawiera osiem pozycji. Do wersji z GitHub Pages wczytaj prywatny pakiet przez Nauczyciel → Importuj. Import pozostaje w localStorage konkretnego profilu i adresu. Czyszczenie danych witryny usuwa importy. Zachowaj oryginalny JSON. Nie udostępniaj publicznie prywatnego HTML ani paczki JSON.
+Biblioteka zawiera 19 melodii dostępnych od razu. Dodatkowe utwory można zaimportować w trybie nauczyciela. Import pozostaje w localStorage konkretnego profilu i adresu. Czyszczenie danych witryny usuwa importy. Zachowaj oryginalny JSON. Nie udostępniaj publicznie prywatnego HTML ani paczki JSON.
 
 ## Testy i wydanie
 
@@ -44,6 +44,6 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright użyje systemowego Chromium, jeśli jest dostępny. Testy automatycznie uwzględnią prywatne utwory, gdy obok repozytorium istnieje song-base-sources/repertuar.private.json. Bez tego pliku CI sprawdza osiem bazowych. Wyniki wizualne i wydruki testowe są w test-results. W katalogu dist znajdziesz statyczną witrynę. Vite używa względnych ścieżek, również dla /song-base/. W GitHub Settings → Pages wybierz GitHub Actions. Po kontroli praw oraz przesłaniu kodu na main workflow uruchamia testy i publikuje wyłącznie dist. Pull request tylko sprawdza projekt.
+Playwright użyje systemowego Chromium, jeśli jest dostępny. Testy sprawdzają wszystkie 19 wbudowanych utworów, również po przejściu w tryb offline. Wyniki wizualne i wydruki testowe są w test-results. W katalogu dist znajdziesz statyczną witrynę. Vite używa względnych ścieżek, również dla /song-base/. W GitHub Settings → Pages wybierz GitHub Actions. Po kontroli praw oraz przesłaniu kodu na main workflow uruchamia testy i publikuje wyłącznie dist. Pull request tylko sprawdza projekt.
 
 Opcjonalnie po kompilacji można przygotować prywatny HTML przez `npm run bundle:private -- ../song-base-sources/repertuar.private.json`. Wynikiem jest ignorowany przez Git plik private/Glockenspiel.html. Otwórz pobraną kopię w aktualnej przeglądarce obsługującej moduły JavaScript. W tej wersji nie jest potrzebny service worker. Skrypt `node scripts/offline.mjs` sprawdza prywatną paczkę 19 melodii bez połączenia z siecią.

@@ -9,22 +9,22 @@
 | 3 | O du lieber Augustin | 9–10 | ABC | porównano | bazowa |
 | 4 | Alle meine Entchen | 11–15 | ABC | porównano | bazowa |
 | 5 | Happy Birthday | 16–19 | ABC | porównano | bazowa |
-| 6 | Hallo du! | 20–25 | ręczna | do korekty | prywatna |
+| 6 | Hallo du! | 20–25 | ręczna | do korekty | bazowa |
 | 7 | Adeste fideles | 26–30 | ABC | porównano | bazowa |
 | 8 | Kling, Glöckchen, klingelingeling | 31–33 | ABC | porównano | bazowa |
-| 9 | In der Weihnachtsbäckerei | 34–41 | ABC | porównano | prywatna |
+| 9 | In der Weihnachtsbäckerei | 34–41 | ABC | porównano | bazowa |
 | 10 | Jingle Bells | 42–49 | ABC | porównano | bazowa |
-| 11 | An der schönen blauen Donau | 50–57 | ręczna | do korekty | prywatna |
-| 12 | Eine kleine Nachtmusik – I. Allegro | 58–92 | ręczna | do korekty | prywatna |
-| 13 | Der Hölle Rache | 93–109 | ręczna | do korekty | prywatna |
-| 14 | He’s a Pirate | 110–125 | ręczna | do korekty | prywatna |
-| 15 | The Pink Panther | 126–130 | ręczna | do korekty | prywatna |
-| 16 | Axel F | 131–134 | ręczna | do korekty | prywatna |
-| 17 | Popcorn | 135–138 | ręczna | do korekty | prywatna |
-| 18 | Oxo la Terre | 139–142 | ręczna | do korekty | prywatna |
-| 19 | Universal Theme | 143–145 | ręczna | do korekty | prywatna |
+| 11 | An der schönen blauen Donau | 50–57 | ręczna | do korekty | bazowa |
+| 12 | Eine kleine Nachtmusik – I. Allegro | 58–92 | ręczna | do korekty | bazowa |
+| 13 | Der Hölle Rache | 93–109 | ręczna | do korekty | bazowa |
+| 14 | He’s a Pirate | 110–125 | ręczna | do korekty | bazowa |
+| 15 | The Pink Panther | 126–130 | ręczna | do korekty | bazowa |
+| 16 | Axel F | 131–134 | ręczna | do korekty | bazowa |
+| 17 | Popcorn | 135–138 | ręczna | do korekty | bazowa |
+| 18 | Oxo la Terre | 139–142 | ręczna | do korekty | bazowa |
+| 19 | Universal Theme | 143–145 | ręczna | do korekty | bazowa |
 
-Wersja bazowa zawiera proste jednogłosowe melodie tradycyjne i historyczne uznane na potrzeby projektu za domenę publiczną. Nie zawiera skanów, tekstów ani akompaniamentu. Flaga publish steruje pakowaniem, sama nie jest opinią prawną. Przed publicznym wdrożeniem sprawdź prawa do konkretnych opracowań w kraju dystrybucji. W prywatnym pakiecie pozostają także utwory klasyczne o nieustalonych prawach do aranżacji. Publiczna wersja zawiera osiem melodii. Pozostałe jedenaście można zaimportować lokalnie w trybie nauczyciela.
+Wszystkie 19 transkrypcji jest wbudowanych w aplikację. Dokument źródłowy i obrazy pozostają poza repozytorium. Flaga publish steruje pakowaniem. Nie potwierdza praw do utworu ani jego opracowania.
 
 ## Miejsca do kontroli
 

@@ -1,17 +1,14 @@
 import { test, expect } from "@playwright/test";
-import { existsSync, readFileSync } from "node:fs";
-const pack = "../song-base-sources/repertuar.private.json";
-test("library, private import, SVG, player and printing", async ({
+import { readFileSync } from "node:fs";
+test("built-in library, SVG, player and printing", async ({
   page: p,
 }, info) => {
   const errors: string[] = [];
   p.on("pageerror", (e) => errors.push(e.message));
   await p.goto("/");
   await p.locator(".mode").click();
-  const all = existsSync(pack);
-  if (all) await p.locator("input[type=file]").setInputFiles(pack);
   const cards = p.locator(".card");
-  await expect(cards).toHaveCount(all ? 19 : 8);
+  await expect(cards).toHaveCount(19);
   for (let i = 0; i < (await cards.count()); i++) {
     await cards.nth(i).click();
     await expect(p.locator(".staff svg").first()).toBeVisible({
@@ -367,7 +364,7 @@ test("an earlier import doesn't duplicate a bundled song or lose favourites", as
   await cards.first().waitFor();
   const count = await cards.count();
   await page.locator(".heart").first().click();
-  const old = JSON.parse(readFileSync("src/data/song-01.json", "utf8"));
+  const old = JSON.parse(readFileSync("src/data/song-19.json", "utf8"));
   await page.evaluate((song) => {
     const key = "glockenspiel-v1";
     const data = JSON.parse(localStorage.getItem(key)!);

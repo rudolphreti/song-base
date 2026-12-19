@@ -1,5 +1,4 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync, existsSync } from "node:fs";
 import {
   schema,
   sequence,
@@ -23,12 +22,9 @@ import { spacing, staffRows, measureWidths } from "../src/layout";
 import { readABC, loadSongs } from "../src/import";
 import { pulses, position } from "../src/audio";
 import { instrument } from "../src/settings";
-const dir = "../song-base-sources/repertuar.private.json";
 const songs = Object.values(
   import.meta.glob("../src/data/*.json", { eager: true, import: "default" }),
-)
-  .map((v) => schema.parse(v))
-  .concat(existsSync(dir) ? loadSongs(readFileSync(dir, "utf8")) : []);
+).map((v) => schema.parse(v));
 describe("repertoire", () => {
   for (const s of songs)
     it(s.title, () => {

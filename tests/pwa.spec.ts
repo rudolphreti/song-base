@@ -27,14 +27,19 @@ test("Pages path and offline reload", async ({ page, context }) => {
     const address = server.address();
     if (!address || typeof address === "string") throw Error("port");
     await page.goto("http://127.0.0.1:" + address.port + "/song-base/");
-    await expect(page.locator(".card")).toHaveCount(8);
+    await expect(page.locator(".card")).toHaveCount(19);
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
     });
     await context.setOffline(true);
     await page.reload();
-    await page.locator(".card").first().click();
-    await expect(page.locator(".staff")).toHaveCount(4);
+    const cards = page.locator(".card");
+    await expect(cards).toHaveCount(19);
+    for (let i = 0; i < 19; i++) {
+      await cards.nth(i).click();
+      await expect(page.locator(".staff svg").first()).toBeVisible();
+      await page.locator(".practice .heading button").first().click();
+    }
   } finally {
     server.close();
   }
